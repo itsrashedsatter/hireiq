@@ -7,11 +7,16 @@
  *
  * Author: M M Tariqul Islam Siam (23101118)
  */
+const { nextId } = require('../config/ids');
 const fs = require('fs');
 const path = require('path');
 const { readCollection, writeCollection } = require('../config/database');
 const { extractText, getFileType } = require('../services/textExtractor');
 const { parseResume, toBlindProfile, loadTaxonomy, PARSER_VERSION } = require('../services/resumeParser');
+
+// F14: every resume is linked to a unified candidate profile (lazy require
+// because Candidate also reads resumes).
+const CandidateModel = () => require('./Candidate');
 
 const COLLECTION = 'resumes';
 const ROOT_DIR = path.join(__dirname, '..');
@@ -32,6 +37,7 @@ function toSummary(record) {
   const p = record.parsed || {};
   return {
     id: record.id,
+    candidate_id: record.candidate_id || null,
     candidate_name: p.contact ? p.contact.name : null,
     email: p.contact ? p.contact.email : null,
     original_filename: record.original_filename,
@@ -55,13 +61,16 @@ class Resume {
   }
 
   static nextId(records) {
-    const max = records.reduce((m, r) => Math.max(m, parseInt(String(r.id).replace('RES-', ''), 10) || 1000), 1000);
-    return `RES-${max + 1}`;
+    // Counts up only, so a deleted or merged record's id is never reused
+    return nextId('RES', records);
   }
 
-  static findWithFilters({ search, skill, status, job_posting_id, min_experience } = {}) {
+  static findWithFilters({ search, skill, status, job_posting_id, min_experience, candidate_id } = {}) {
     let results = this.getAll();
 
+    if (candidate_id) {
+      results = results.filter(r => r.candidate_id === candidate_id);
+    }
     if (status && status !== 'All') {
       results = results.filter(r => r.status.toLowerCase() === status.toLowerCase());
     }
@@ -113,7 +122,7 @@ class Resume {
     return result;
   }
 
-  static async createFromUpload({ buffer, originalname, size, job_posting_id }) {
+  static async createFromUpload({ buffer, originalname, size, job_posting_id, actor = null }) {
     const { text, file_type, pages } = await extractText(buffer, originalname);
     const parsed = parseResume(text);
 
@@ -133,10 +142,10 @@ class Resume {
       source: 'upload',
       job_posting_id,
       parsed
-    });
+    }, { actor });
   }
 
-  static createFromText({ text, filename, job_posting_id }) {
+  static createFromText({ text, filename, job_posting_id, actor = null }) {
     const parsed = parseResume(text);
     const records = this.getAll();
     return this.saveNew(records, {
@@ -149,10 +158,10 @@ class Resume {
       source: 'pasted_text',
       job_posting_id,
       parsed
-    });
+    }, { actor });
   }
 
-  static saveNew(records, data) {
+  static saveNew(records, data, { actor = null } = {}) {
     const timestamp = new Date().toISOString();
     const record = {
       id: data.id,
@@ -170,13 +179,15 @@ class Resume {
       created_at: timestamp,
       updated_at: timestamp
     };
+    // F14: find or create the candidate profile (and the job application)
+    record.candidate_id = CandidateModel().linkResume(record, { actor, at: timestamp });
     records.push(record);
     writeCollection(COLLECTION, records);
     return this.findById(record.id);
   }
 
   /** Re-run the parser on the stored original (e.g. after a parser upgrade). */
-  static async reparse(id) {
+  static async reparse(id, { actor = null } = {}) {
     const records = this.getAll();
     const index = records.findIndex(r => r.id === id);
     if (index === -1) return null;
@@ -198,6 +209,7 @@ class Resume {
     record.updated_at = new Date().toISOString();
     records[index] = record;
     writeCollection(COLLECTION, records);
+    CandidateModel().syncFromResume(record, { actor, reason: 'Resume re-parsed' });
     return this.findById(id);
   }
 
@@ -206,7 +218,7 @@ class Resume {
    * text and parser metadata stay untouched. Saving marks it Verified
    * unless another status is given.
    */
-  static updateParsed(id, changes) {
+  static updateParsed(id, changes, { actor = null } = {}) {
     const records = this.getAll();
     const index = records.findIndex(r => r.id === id);
     if (index === -1) return null;
@@ -253,6 +265,7 @@ class Resume {
     if (changes.total_experience_years !== undefined && !isNaN(parseFloat(changes.total_experience_years))) {
       parsed.total_experience_years = parseFloat(changes.total_experience_years);
     }
+    const previousJob = record.job_posting_id;
     if (changes.job_posting_id !== undefined) record.job_posting_id = changes.job_posting_id || null;
 
     if (changes.status !== undefined) {
@@ -268,6 +281,18 @@ class Resume {
     record.updated_at = new Date().toISOString();
     records[index] = record;
     writeCollection(COLLECTION, records);
+
+    // F14: keep the candidate profile in sync, and record the application
+    // when a recruiter links this resume to a job afterwards.
+    CandidateModel().syncFromResume(record, { actor, reason: 'Parsed data corrected' });
+    if (record.candidate_id && record.job_posting_id && record.job_posting_id !== previousJob) {
+      require('./Application').createOrResubmit({
+        candidate_id: record.candidate_id,
+        job_posting_id: record.job_posting_id,
+        resume_id: record.id,
+        actor
+      });
+    }
     return this.findById(id);
   }
 
@@ -278,10 +303,13 @@ class Resume {
     return fs.existsSync(filePath) ? { filePath, filename: record.original_filename } : null;
   }
 
-  static delete(id) {
+  static delete(id, { actor = null } = {}) {
     const records = this.getAll();
     const record = records.find(r => r.id === id);
     if (!record) return false;
+
+    // F14: the candidate profile and its history are kept
+    CandidateModel().unlinkResume(record, { actor });
 
     // Only delete files we stored ourselves (never the seed fixtures)
     if (record.stored_path && record.stored_path.startsWith('uploads/')) {
@@ -317,6 +345,20 @@ class Resume {
       .slice(0, 8)
       .map(([name, count]) => ({ name, count }));
     return metrics;
+  }
+
+  /** F14: used when two candidate profiles are merged. */
+  static reassignCandidate(fromCandidateId, toCandidateId) {
+    const records = this.getAll();
+    let changed = 0;
+    for (const r of records) {
+      if (r.candidate_id === fromCandidateId) {
+        r.candidate_id = toCandidateId;
+        changed++;
+      }
+    }
+    if (changed) writeCollection(COLLECTION, records);
+    return changed;
   }
 
   static getSkillTaxonomy() {

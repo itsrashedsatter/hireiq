@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Job Requisition &amp; Approval Workflow (F1)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>">
+  <style>
+    .role-switcher {
+      display: inline-flex;
+      background: var(--neutral-100);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--neutral-200);
+      gap: 0.35rem;
+    }
+    .role-pill {
+      border: none;
+      background: transparent;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--neutral-600);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .role-pill.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .status-pending {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+    .dot-pending { background: #eab308; }
+    .status-approved {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid var(--success-border);
+    }
+    .dot-approved { background: #10b981; }
+    .status-changes {
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+    }
+    .dot-changes { background: #f97316; }
+    .status-rejected {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid var(--danger-border);
+    }
+    .dot-rejected { background: #ef4444; }
+    .priority-urgent {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .priority-high {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .feedback-callout {
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      margin-bottom: 0.9rem;
+      line-height: 1.45;
+    }
+    .feedback-changes {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+    }
+    .feedback-rejected {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .feedback-approved {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .btn-approve {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+    .btn-approve:hover {
+      background: #d1fae5;
+    }
+    .btn-changes {
+      background: #fff7ed;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+    .btn-changes:hover {
+      background: #ffedd5;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+    }
+    .timeline-item {
+      padding: 0.75rem 0.9rem;
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-200);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+    }
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--neutral-800);
+      margin-bottom: 0.25rem;
+    }
+    .timeline-meta {
+      font-size: 0.75rem;
+      color: var(--neutral-500);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo">
+          <span>⚡</span> Hire<span>IQ</span>
+        </a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📊 Job Postings (F2)</a>
+        <a href="/requisitions.html" class="nav-btn active" style="text-decoration:none; display:inline-flex; align-items:center;">📋 Job Requisitions (F1)</a>
+        <a href="/email-manager.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">✉️ Email Engine (F13)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar">RS</div>
+        <div class="user-info">
+          <span class="user-name">Rashed Satter</span>
+          <span class="user-role">ID: 24241101 &bull; Sprint 2 (F1)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">📋 Job Requisition &amp; Approval Workflow</h1>
+        <p class="page-subtitle">Hiring managers submit vacancy requests with headcount and budget; HR Managers approve, request changes, or reject with a reason. Only approved requisitions can become job postings.</p>
+      </div>
+      <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+        <div class="role-switcher" title="Switch active actor perspective">
+          <button id="roleHR" class="role-pill active">🛡️ HR Manager View</button>
+          <button id="roleHM" class="role-pill">👔 Hiring Manager View</button>
+        </div>
+        <button id="btnNewRequisition" class="btn-primary">
+          <span>➕</span> Submit Vacancy Request
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Metrics Row -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Total Requisitions</span>
+          <span id="metricReqTotal" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">📋</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Pending Review</span>
+          <span id="metricReqPending" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">⏳</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Approved (Postable)</span>
+          <span id="metricReqApproved" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">✅</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Changes Requested</span>
+          <span id="metricReqChanges" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-purple">✏️</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Rejected</span>
+          <span id="metricReqRejected" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-red">❌</div>
+      </div>
+    </div>
+
+    <!-- Filters Toolbar -->
+    <div class="filter-card">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="reqSearchInput" class="search-input" placeholder="Search by ID, title, department, requester, or justification...">
+      </div>
+
+      <select id="reqStatusFilter" class="filter-select">
+        <option value="All">All Statuses</option>
+        <option value="Pending">Pending Approval</option>
+        <option value="Approved">Approved</option>
+        <option value="Changes Requested">Changes Requested</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+
+      <select id="reqDeptFilter" class="filter-select">
+        <option value="All">All Departments</option>
+        <option value="Engineering">Engineering</option>
+        <option value="AI & Data">AI & Data</option>
+        <option value="Design">Design</option>
+        <option value="Human Resources">Human Resources</option>
+        <option value="Product">Product</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Finance">Finance</option>
+      </select>
+
+      <select id="reqPriorityFilter" class="filter-select">
+        <option value="All">All Priorities</option>
+        <option value="Urgent">Urgent</option>
+        <option value="High">High</option>
+        <option value="Normal">Normal</option>
+      </select>
+    </div>
+
+    <!-- Requisitions Grid -->
+    <div id="requisitionsContainer" class="postings-grid"></div>
+  </main>
+
+  <!-- Create / Edit Requisition Modal -->
+  <div id="reqModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="reqModalTitle" class="modal-title">Submit Vacancy Requisition</h3>
+        <button id="btnCloseReqModal" class="btn-close">&times;</button>
+      </div>
+      <form id="reqForm">
+        <input type="hidden" id="editReqId" value="">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label class="form-label" for="reqTitle">Position / Role Title *</label>
+              <input type="text" id="reqTitle" class="form-input" placeholder="e.g. Senior Backend Engineer" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reqDepartment">Department *</label>
+              <select id="reqDepartment" class="form-select" required>
+                <option value="Engineering">Engineering</option>
+                <option value="AI & Data">AI & Data</option>
+                <option value="Design">Design</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Product">Product</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Finance">Finance</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reqHeadcount">Headcount Needed *</label>
+              <input type="number" id="reqHeadcount" class="form-input" min="1" max="50" value="1" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reqBudget">Budget / Salary Range *</label>
+              <input type="text" id="reqBudget" class="form-input" placeholder="e.g. $85,000 - $110,000" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reqPriority">Urgency / Priority</label>
+              <select id="reqPriority" class="form-select">
+                <option value="Normal" selected>Normal</option>
+                <option value="High">High</option>
+                <option value="Urgent">Urgent</option>
+              </select>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="reqRequestedBy">Hiring Manager Name &amp; Role *</label>
+              <input type="text" id="reqRequestedBy" class="form-input" value="Alex Morgan (Engineering Manager)" required>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="reqJustification">Business Justification *</label>
+              <textarea id="reqJustification" class="form-textarea" placeholder="Explain why this vacancy is required, workload impact, and team objectives..." required></textarea>
+            </div>
+
+            <div id="resubmitNoteGroup" class="form-group form-full" style="display:none;">
+              <label class="form-label" for="reqResubmitNote">Response to HR Feedback (Optional)</label>
+              <input type="text" id="reqResubmitNote" class="form-input" placeholder="e.g. Adjusted headcount and budget per HR review">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelReqModal" class="btn-secondary">Cancel</button>
+          <button type="submit" id="btnSubmitReq" class="btn-primary">Submit Requisition</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HR Manager Review Modal -->
+  <div id="reviewModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 id="reviewModalTitle" class="modal-title">HR Manager Review</h3>
+        <button id="btnCloseReviewModal" class="btn-close">&times;</button>
+      </div>
+      <form id="reviewForm">
+        <input type="hidden" id="reviewReqId" value="">
+        <input type="hidden" id="reviewActionType" value="">
+        <div class="modal-body">
+          <div id="reviewSummary" style="background: var(--neutral-100); padding: 0.9rem; border-radius: var(--radius-md); margin-bottom: 1rem; font-size: 0.875rem;"></div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label" for="reviewerName">Reviewing HR Manager *</label>
+            <input type="text" id="reviewerName" class="form-input" value="Elena Rostova (HR Manager)" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="reviewReasonLabel" for="reviewReasonInput">Review Notes</label>
+            <textarea id="reviewReasonInput" class="form-textarea" placeholder="Enter your review decision notes..."></textarea>
+            <span id="reviewReasonHelp" class="form-help"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelReviewModal" class="btn-secondary">Cancel</button>
+          <button type="submit" id="btnConfirmReview" class="btn-primary">Confirm Decision</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Requisition Details & History Modal -->
+  <div id="reqDetailsModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 720px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Requisition Details &amp; Audit History</h3>
+        <button id="btnCloseReqDetails" class="btn-close">&times;</button>
+      </div>
+      <div id="reqDetailsBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="document.getElementById('reqDetailsModal').classList.remove('active')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment &amp; Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering Project &bull; Group 10 &bull; Feature F1: Job Requisition &amp; Approval Workflow (Sprint 2) &bull; MVC Architecture</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/requisitions.js"></script>
+</body>
+</html>

@@ -3,11 +3,14 @@ const cors = require('cors');
 const path = require('path');
 const jobPostingRoutes = require('./routes/jobPostingRoutes');
 const requisitionRoutes = require('./routes/requisitionRoutes');
+const emailRoutes = require('./routes/emailRoutes');
 const resumeRoutes = require('./routes/resumeRoutes');
+const candidateRoutes = require('./routes/candidateRoutes');
+const currentUser = require('./middleware/currentUser');
 const JobPosting = require('./models/JobPosting');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8000;
 
 // Middleware
 app.use(cors());
@@ -20,19 +23,24 @@ app.use(express.static(path.join(__dirname, 'public')));
 // API Routes
 app.use('/api/job-postings', jobPostingRoutes);
 app.use('/api/requisitions', requisitionRoutes);
+app.use('/api/email', emailRoutes);
+app.use('/api', currentUser); // who is acting (recorded in candidate timelines)
 app.use('/api/resumes', resumeRoutes); // F4: Resume Parsing & Data Extraction
+app.use('/api/candidates', candidateRoutes.candidates); // F14: Candidate Profile, Search & History
+app.use('/api/applications', candidateRoutes.applications); // F14 (minimal; extended by F3/F8)
 
 // System Health & Info
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'online',
-    project: 'HireIQ',
-    feature: 'F2: Job Posting Management',
-    sprint: 'Sprint 1',
-    author: 'Rashed Satter (24241101)',
+    project: 'HireIQ - AI-Powered Recruitment & ATS',
+    sprint: 'Sprint 1 & Sprint 2',
     features: [
-      'F2: Job Posting Management (Rashed Satter)',
-      'F4: Resume Parsing & Data Extraction (M M Tariqul Islam Siam)'
+      { id: 'F1', name: 'Job Requisition & Approval Workflow', author: 'Rashed Satter (24241101)' },
+      { id: 'F2', name: 'Job Posting Management', author: 'Rashed Satter (24241101)' },
+      { id: 'F4', name: 'Resume Parsing & Data Extraction', author: 'M M Tariqul Islam Siam (23101118)' },
+      { id: 'F14', name: 'Candidate Profile, Search & History', author: 'M M Tariqul Islam Siam (23101118)' },
+      { id: 'F13', name: 'Automated Email Notification Engine', author: 'Mehrab Arefin (22301510)' }
     ]
   });
 });
@@ -49,6 +57,16 @@ setInterval(() => {
 // Initial check on startup
 JobPosting.checkAndCloseExpired();
 
+// Serve Job Requisitions & Approval Workflow UI explicitly (F1)
+app.get('/requisitions', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'requisitions.html'));
+});
+
+// Serve Email Management UI explicitly (F13)
+app.get('/email-manager', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'email-manager.html'));
+});
+
 // Unknown API routes return JSON instead of the HTML page
 app.use('/api', (req, res) => {
   res.status(404).json({ success: false, message: 'API endpoint not found' });
@@ -64,10 +82,18 @@ if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
     console.log(`====================================================`);
     console.log(` HireIQ Recruitment Platform Server is running!    `);
-    console.log(` Course: CSE470 Software Engineering                `);
-    console.log(` Feature F2: Job Posting Management (Sprint 1)      `);
-    console.log(` Assigned To: Rashed Satter (ID: 24241101)          `);
+    console.log(` Course: CSE470 Software Engineering (BRACU)        `);
+    console.log(` Implemented Features:                              `);
+    console.log(`  - F1: Job Requisition Workflow (Rashed Satter)    `);
+    console.log(`  - F2: Job Posting Management (Rashed Satter)      `);
+    console.log(`  - F4: Resume Parsing (M M Tariqul Islam Siam)     `);
+    console.log(`  - F14: Candidate Profiles (M M Tariqul Islam Siam)`);
+    console.log(`  - F13: Automated Email Engine (Mehrab Arefin)     `);
     console.log(` Local URL: http://localhost:${PORT}                 `);
+    console.log(` Requisitions UI: http://localhost:${PORT}/requisitions.html`);
+    console.log(` Email Engine UI: http://localhost:${PORT}/email-manager.html`);
+    console.log(` Resume Parser UI: http://localhost:${PORT}/resumes.html`);
+    console.log(` Candidates UI: http://localhost:${PORT}/candidates.html`);
     console.log(`====================================================`);
   });
 }

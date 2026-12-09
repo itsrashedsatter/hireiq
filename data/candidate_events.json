@@ -1,0 +1,348 @@
+[
+  {
+    "id": "EVT-1001",
+    "candidate_id": "CAN-1001",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume nadia_rahman_cv_2026.txt",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1001"
+    },
+    "at": "2026-08-20T09:10:00.000Z"
+  },
+  {
+    "id": "EVT-1002",
+    "candidate_id": "CAN-1001",
+    "type": "resume_added",
+    "title": "Resume added: nadia_rahman_cv_2026.txt",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1001"
+    },
+    "at": "2026-08-20T09:10:00.000Z"
+  },
+  {
+    "id": "EVT-1003",
+    "candidate_id": "CAN-1001",
+    "type": "application_created",
+    "title": "Applied for Junior QA Automation Engineer",
+    "details": "Engineering · source: Referral",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1001",
+      "job_posting_id": "JOB-1004",
+      "resume_id": "RES-1001"
+    },
+    "at": "2026-08-20T09:10:00.000Z"
+  },
+  {
+    "id": "EVT-1004",
+    "candidate_id": "CAN-1001",
+    "type": "stage_changed",
+    "title": "Junior QA Automation Engineer: Applied → Screening",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1001",
+      "job_posting_id": "JOB-1004",
+      "from": "Applied",
+      "to": "Screening"
+    },
+    "at": "2026-08-27T11:00:00.000Z"
+  },
+  {
+    "id": "EVT-1005",
+    "candidate_id": "CAN-1001",
+    "type": "stage_changed",
+    "title": "Junior QA Automation Engineer: Screening → Rejected",
+    "details": "Needs more hands-on test automation experience",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1001",
+      "job_posting_id": "JOB-1004",
+      "from": "Screening",
+      "to": "Rejected"
+    },
+    "at": "2026-09-04T15:30:00.000Z"
+  },
+  {
+    "id": "EVT-1006",
+    "candidate_id": "CAN-1001",
+    "type": "resume_added",
+    "title": "New resume added: resume_software_engineer.txt",
+    "details": "Matched to this existing profile by email.",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1002"
+    },
+    "at": "2026-11-08T10:00:00.000Z"
+  },
+  {
+    "id": "EVT-1007",
+    "candidate_id": "CAN-1001",
+    "type": "application_created",
+    "title": "Applied for Senior Full Stack Engineer",
+    "details": "Engineering · source: LinkedIn",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1002",
+      "job_posting_id": "JOB-1001",
+      "resume_id": "RES-1002"
+    },
+    "at": "2026-11-08T10:00:00.000Z"
+  },
+  {
+    "id": "EVT-1008",
+    "candidate_id": "CAN-1002",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume resume_ui_designer.docx",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1003"
+    },
+    "at": "2026-11-09T11:30:00.000Z"
+  },
+  {
+    "id": "EVT-1009",
+    "candidate_id": "CAN-1002",
+    "type": "resume_added",
+    "title": "Resume added: resume_ui_designer.docx",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1003"
+    },
+    "at": "2026-11-09T11:30:00.000Z"
+  },
+  {
+    "id": "EVT-1010",
+    "candidate_id": "CAN-1002",
+    "type": "application_created",
+    "title": "Applied for Lead UI/UX Designer",
+    "details": "Design · source: Company Career Page",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1003",
+      "job_posting_id": "JOB-1002",
+      "resume_id": "RES-1003"
+    },
+    "at": "2026-11-09T11:30:00.000Z"
+  },
+  {
+    "id": "EVT-1011",
+    "candidate_id": "CAN-1003",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume resume_ml_engineer.pdf",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1004"
+    },
+    "at": "2026-11-10T09:15:00.000Z"
+  },
+  {
+    "id": "EVT-1012",
+    "candidate_id": "CAN-1003",
+    "type": "resume_added",
+    "title": "Resume added: resume_ml_engineer.pdf",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1004"
+    },
+    "at": "2026-11-10T09:15:00.000Z"
+  },
+  {
+    "id": "EVT-1013",
+    "candidate_id": "CAN-1003",
+    "type": "application_created",
+    "title": "Applied for Machine Learning Engineer",
+    "details": "AI & Data · source: BDJobs",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1004",
+      "job_posting_id": "JOB-1003",
+      "resume_id": "RES-1004"
+    },
+    "at": "2026-11-10T09:15:00.000Z"
+  },
+  {
+    "id": "EVT-1014",
+    "candidate_id": "CAN-1001",
+    "type": "stage_changed",
+    "title": "Senior Full Stack Engineer: Applied → Screening",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1002",
+      "job_posting_id": "JOB-1001",
+      "from": "Applied",
+      "to": "Screening"
+    },
+    "at": "2026-11-11T08:45:00.000Z"
+  },
+  {
+    "id": "EVT-1015",
+    "candidate_id": "CAN-1002",
+    "type": "stage_changed",
+    "title": "Lead UI/UX Designer: Applied → Screening",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1003",
+      "job_posting_id": "JOB-1002",
+      "from": "Applied",
+      "to": "Screening"
+    },
+    "at": "2026-11-11T10:00:00.000Z"
+  },
+  {
+    "id": "EVT-1016",
+    "candidate_id": "CAN-1002",
+    "type": "stage_changed",
+    "title": "Lead UI/UX Designer: Screening → Interview",
+    "details": "Portfolio review passed",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "application_id": "APP-1003",
+      "job_posting_id": "JOB-1002",
+      "from": "Screening",
+      "to": "Interview"
+    },
+    "at": "2026-11-13T12:20:00.000Z"
+  },
+  {
+    "id": "EVT-1017",
+    "candidate_id": "CAN-1002",
+    "type": "tags_updated",
+    "title": "Tags: Design lead, Strong portfolio",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "tags": [
+        "Design lead",
+        "Strong portfolio"
+      ]
+    },
+    "at": "2026-11-12T09:00:00.000Z"
+  },
+  {
+    "id": "EVT-1018",
+    "candidate_id": "CAN-1003",
+    "type": "tags_updated",
+    "title": "Tags: Remote, NLP",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "tags": [
+        "Remote",
+        "NLP"
+      ]
+    },
+    "at": "2026-11-12T09:00:00.000Z"
+  },
+  {
+    "id": "EVT-1019",
+    "candidate_id": "CAN-1001",
+    "type": "tags_updated",
+    "title": "Tags: Repeat applicant",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "tags": [
+        "Repeat applicant"
+      ]
+    },
+    "at": "2026-11-12T09:00:00.000Z"
+  },
+  {
+    "id": "EVT-1020",
+    "candidate_id": "CAN-1004",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume farhan_personal_cv.txt",
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1005"
+    },
+    "at": "2026-11-14T07:40:00.000Z"
+  },
+  {
+    "id": "EVT-1021",
+    "candidate_id": "CAN-1004",
+    "type": "resume_added",
+    "title": "Resume added: farhan_personal_cv.txt",
+    "details": null,
+    "actor": {
+      "id": null,
+      "name": "Recruiter"
+    },
+    "related": {
+      "resume_id": "RES-1005"
+    },
+    "at": "2026-11-14T07:40:00.000Z"
+  }
+]

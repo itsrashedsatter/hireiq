@@ -30,6 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
     setupModal();
     await Promise.all([loadJobs(), loadTaxonomy()]);
     await refresh();
+    // F14: candidate profiles link here as /resumes.html#RES-1001
+    const fromHash = decodeURIComponent(location.hash.replace('#', ''));
+    if (/^RES-\d+$/.test(fromHash)) openDetails(fromHash);
   }
 
   /* ---------------- Data loading ---------------- */
@@ -42,11 +45,10 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await API.getPostings();
       state.jobs = res.success ? res.data : [];
-      const options = state.jobs
-        .map(j => `<option value="${escapeAttr(j.id)}">${escapeHtml(j.id)} — ${escapeHtml(j.title)}${j.status !== 'Published' ? ` (${escapeHtml(j.status)})` : ''}</option>`)
-        .join('');
-      $('uploadJob').insertAdjacentHTML('beforeend', options);
-      $('jobFilter').insertAdjacentHTML('beforeend', options);
+      const option = j => `<option value="${escapeAttr(j.id)}">${escapeHtml(j.id)} — ${escapeHtml(j.title)}${j.status !== 'Published' ? ` (${escapeHtml(j.status)})` : ''}</option>`;
+      // Closed postings stay in the filter but can't receive new applications
+      $('uploadJob').insertAdjacentHTML('beforeend', state.jobs.filter(j => j.status !== 'Closed').map(option).join(''));
+      $('jobFilter').insertAdjacentHTML('beforeend', state.jobs.map(option).join(''));
     } catch (e) {
       console.error(e);
     }
@@ -141,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ${r.warnings_count ? `<div class="warning-note">⚠️ ${r.warnings_count} warning${r.warnings_count > 1 ? 's' : ''} to review</div>` : ''}
         <div class="card-actions">
           <button class="btn-card btn-card-primary" data-open="${escapeAttr(r.id)}">🔍 View parsed data</button>
+          ${r.candidate_id ? `<a class="btn-card" href="/candidates.html#${encodeURIComponent(r.candidate_id)}">👤 Profile</a>` : ''}
         </div>
       </article>`;
   }
@@ -377,7 +380,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderDetails() {
     const r = state.current;
     $('detailsTitle').textContent = r.parsed.contact.name || 'Unknown candidate';
-    $('detailsSubtitle').textContent = `${r.id} · ${r.original_filename} · ${r.status}${r.manually_corrected ? ' · corrected by recruiter' : ''}`;
+    $('detailsSubtitle').textContent = `${r.id} · ${r.original_filename} · ${r.status}${r.manually_corrected ? ' · corrected by recruiter' : ''}${r.candidate_id && !state.blind ? ` · profile ${r.candidate_id}` : ''}`;
     document.querySelectorAll('.detail-tab').forEach(t => {
       t.classList.toggle('active', t.dataset.tab === state.tab);
       t.disabled = state.blind && t.dataset.tab === 'edit';

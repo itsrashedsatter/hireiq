@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Candidates</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/resumes.css">
+  <link rel="stylesheet" href="css/candidates.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👥</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo">
+          <span>⚡</span> Hire<span>IQ</span>
+        </a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-btn nav-link">📊 Job Postings (F2)</a>
+        <a href="/resumes.html" class="nav-btn nav-link">📄 Resume Parser (F4)</a>
+        <a href="/candidates.html" class="nav-btn nav-link active">👥 Candidates (F14)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar">TS</div>
+        <div class="user-info">
+          <span class="user-name">M M Tariqul Islam Siam</span>
+          <span class="user-role">ID: 23101118 &bull; Recruiter</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">👥 Candidate Profiles, Search & History</h1>
+        <p class="page-subtitle">One profile per person, built from every resume they sent. Search by skill, experience and education, and see each candidate's full application history.</p>
+      </div>
+      <a href="/resumes.html" class="btn-primary" style="text-decoration: none;">📄 Add a resume</a>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Candidates</span>
+          <span id="metricTotal" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">👥</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">New (last 30 days)</span>
+          <span id="metricNew" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">🆕</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Repeat Applicants</span>
+          <span id="metricRepeat" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-purple">🔁</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Open Applications</span>
+          <span id="metricOpen" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">📂</div>
+      </div>
+    </div>
+
+    <!-- Search & filters -->
+    <section class="search-panel">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search name, email, skill, company, university or tag (e.g. react brac)">
+        </div>
+        <select id="sortSelect" class="filter-select" aria-label="Sort results">
+          <option value="">Sort: best match / recent</option>
+          <option value="recent">Most recent activity</option>
+          <option value="experience">Most experience</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+      </div>
+
+      <div class="filter-grid">
+        <div class="form-group">
+          <label class="form-label" for="skillInput">Must have skills</label>
+          <div class="skill-filter">
+            <div id="skillChips" class="skills-tags-wrap"></div>
+            <input type="text" id="skillInput" class="form-input" list="skillList" placeholder="Add a skill and press Enter">
+            <datalist id="skillList"></datalist>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="minExp">Experience (years)</label>
+          <div class="range-row">
+            <input type="number" id="minExp" class="form-input" min="0" step="0.5" placeholder="Min">
+            <span>–</span>
+            <input type="number" id="maxExp" class="form-input" min="0" step="0.5" placeholder="Max">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eduFilter">Minimum education</label>
+          <select id="eduFilter" class="form-select">
+            <option value="">Any</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="stageFilter">Application stage</label>
+          <select id="stageFilter" class="form-select">
+            <option value="All">Any stage</option>
+            <option>Applied</option><option>Screening</option><option>Interview</option>
+            <option>Offer</option><option>Hired</option><option>Rejected</option><option>Withdrawn</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="jobFilter">Applied to</label>
+          <select id="jobFilter" class="form-select">
+            <option value="All">Any job</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tagFilter">Tag</label>
+          <select id="tagFilter" class="form-select">
+            <option value="All">Any tag</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="locationFilter">Location</label>
+          <input type="text" id="locationFilter" class="form-input" placeholder="e.g. Dhaka">
+        </div>
+        <div class="form-group filter-reset">
+          <button type="button" id="btnReset" class="btn-secondary">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <span id="resultsCount" class="results-count"></span>
+      <div class="pager">
+        <button type="button" id="btnPrev" class="btn-card" disabled>← Prev</button>
+        <span id="pageInfo"></span>
+        <button type="button" id="btnNext" class="btn-card" disabled>Next →</button>
+      </div>
+    </div>
+
+    <div id="candidatesContainer" class="candidate-list"></div>
+  </main>
+
+  <!-- Candidate profile modal -->
+  <div id="profileModal" class="modal-overlay">
+    <div class="modal-container resume-modal profile-modal">
+      <div class="modal-header">
+        <div class="profile-head">
+          <div id="profileAvatar" class="profile-avatar"></div>
+          <div>
+            <h3 id="profileName" class="modal-title"></h3>
+            <span id="profileHeadline" class="details-subtitle"></span>
+          </div>
+        </div>
+        <button id="btnCloseProfile" class="btn-close" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="detail-tabs" role="tablist">
+        <button class="detail-tab active" data-tab="overview">Overview</button>
+        <button class="detail-tab" data-tab="applications">Applications</button>
+        <button class="detail-tab" data-tab="resumes">Resumes</button>
+        <button class="detail-tab" data-tab="timeline">History</button>
+        <button class="detail-tab" data-tab="edit">✏️ Edit</button>
+      </div>
+
+      <div id="profileBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment & Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering Project &bull; Group 10 &bull; Feature F14 (Sprint 2): Candidate Profile, Search & History &bull; MVC Architecture</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/candidateApi.js"></script>
+  <script src="js/candidates.js"></script>
+</body>
+</html>
