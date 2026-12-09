@@ -3,8 +3,7 @@
  * Automated verification suite
  *
  * Run: node test/test_f4.js
- * The suite backs up data/resumes.json and data/job_postings.json and
- * restores them at the end, and
+ * The suite snapshots every file in data/ and restores it at the end, and
  * removes every file it uploads, so it leaves the repository unchanged.
  *
  * Author: M M Tariqul Islam Siam (23101118)
@@ -14,10 +13,9 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
-// Starting the server auto-closes expired postings (F2), which rewrites
-// data/job_postings.json, so it is backed up before the server is loaded.
-const POSTINGS_FILE = path.join(__dirname, '..', 'data', 'job_postings.json');
-const postingsBackup = fs.readFileSync(POSTINGS_FILE);
+// Snapshot all data before the server loads (it writes on startup)
+const snapshot = require('./helpers/dataSnapshot').take();
+require('./helpers/openJobs')(); // seed deadlines move with real time
 
 const app = require('../server');
 const { parseResume, toBlindProfile } = require('../services/resumeParser');
@@ -163,7 +161,7 @@ async function apiTests() {
   const created = [];
 
   const health = await request('GET', '/api/health');
-  check('Health endpoint lists F4', health.body.features.some(f => f.startsWith('F4')));
+  check('Health endpoint lists F4', health.body.features.some(f => (f.id || f) === 'F4' || String(f).startsWith('F4')));
 
   const taxonomy = await request('GET', '/api/resumes/skills/taxonomy');
   check('Skill taxonomy endpoint', taxonomy.status === 200 && taxonomy.body.count > 50);
@@ -275,7 +273,6 @@ async function apiTests() {
 /* ------------------------------------------------------------------ */
 async function run() {
   console.log('--- HireIQ F4: Resume Parsing & Data Extraction — Verification Suite ---');
-  const backup = fs.existsSync(RESUMES_FILE) ? fs.readFileSync(RESUMES_FILE) : null;
   const server = app.listen(PORT);
 
   try {
@@ -286,8 +283,7 @@ async function run() {
     console.error('\n✗ Suite crashed:', err);
   } finally {
     server.close();
-    if (backup) fs.writeFileSync(RESUMES_FILE, backup);
-    fs.writeFileSync(POSTINGS_FILE, postingsBackup);
+    snapshot.restore();
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);

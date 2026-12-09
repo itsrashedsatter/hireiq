@@ -6,20 +6,25 @@
  */
 const Resume = require('../models/Resume');
 const JobPosting = require('../models/JobPosting');
+const Candidate = require('../models/Candidate');
 
 const MIN_TEXT_LENGTH = 50;
 const MAX_TEXT_LENGTH = 50000;
 
 function validateJobPosting(jobPostingId) {
   if (!jobPostingId) return null;
-  return JobPosting.findById(jobPostingId) ? null : `Job posting ${jobPostingId} does not exist`;
+  const job = JobPosting.getAll().find(j => j.id === jobPostingId);
+  if (!job) return `Job posting ${jobPostingId} does not exist`;
+  // F14: a closed posting no longer takes new applications
+  if (job.status === 'Closed') return `Job posting ${jobPostingId} is closed and no longer accepts applications`;
+  return null;
 }
 
 // GET /api/resumes
 exports.getResumes = async (req, res) => {
   try {
-    const { search, skill, status, job_posting_id, min_experience } = req.query;
-    const resumes = Resume.findWithFilters({ search, skill, status, job_posting_id, min_experience });
+    const { search, skill, status, job_posting_id, min_experience, candidate_id } = req.query;
+    const resumes = Resume.findWithFilters({ search, skill, status, job_posting_id, min_experience, candidate_id });
     return res.status(200).json({ success: true, count: resumes.length, data: resumes });
   } catch (error) {
     console.error('Error fetching resumes:', error);
@@ -93,7 +98,8 @@ exports.uploadResume = async (req, res) => {
       buffer: req.file.buffer,
       originalname: req.file.originalname,
       size: req.file.size,
-      job_posting_id: req.body.job_posting_id || null
+      job_posting_id: req.body.job_posting_id || null,
+      actor: req.actor
     });
 
     return res.status(201).json({
@@ -123,7 +129,7 @@ exports.parseText = async (req, res) => {
     const jobError = validateJobPosting(job_posting_id);
     if (jobError) return res.status(400).json({ success: false, message: jobError });
 
-    const resume = Resume.createFromText({ text, filename, job_posting_id: job_posting_id || null });
+    const resume = Resume.createFromText({ text, filename, job_posting_id: job_posting_id || null, actor: req.actor });
     return res.status(201).json({ success: true, message: 'Resume text parsed successfully', data: resume });
   } catch (error) {
     console.error('Error parsing resume text:', error);
@@ -134,7 +140,7 @@ exports.parseText = async (req, res) => {
 // POST /api/resumes/:id/reparse
 exports.reparseResume = async (req, res) => {
   try {
-    const resume = await Resume.reparse(req.params.id);
+    const resume = await Resume.reparse(req.params.id, { actor: req.actor });
     if (!resume) {
       return res.status(404).json({ success: false, message: 'Resume not found' });
     }
@@ -161,7 +167,16 @@ exports.updateResume = async (req, res) => {
     const jobError = validateJobPosting(req.body.job_posting_id);
     if (jobError) return res.status(400).json({ success: false, message: jobError });
 
-    const updated = Resume.updateParsed(req.params.id, req.body);
+    // F14: two candidate profiles must never share one email address
+    if (contact && contact.email) {
+      const current = Resume.findById(req.params.id, { includeRawText: false });
+      const other = current && Candidate.findByEmail(contact.email, current.candidate_id);
+      if (other) {
+        return res.status(409).json({ success: false, message: `This email belongs to another candidate (${other.id}). Merge the two profiles instead.` });
+      }
+    }
+
+    const updated = Resume.updateParsed(req.params.id, req.body, { actor: req.actor });
     if (!updated) {
       return res.status(404).json({ success: false, message: 'Resume not found' });
     }
@@ -175,7 +190,7 @@ exports.updateResume = async (req, res) => {
 // DELETE /api/resumes/:id
 exports.deleteResume = async (req, res) => {
   try {
-    const deleted = Resume.delete(req.params.id);
+    const deleted = Resume.delete(req.params.id, { actor: req.actor });
     if (!deleted) {
       return res.status(404).json({ success: false, message: 'Resume not found' });
     }

@@ -1,0 +1,500 @@
+[
+  {
+    "id": "CAN-1001",
+    "full_name": "Nadia Rahman",
+    "email": "nadia.rahman.dev@example.com",
+    "phone": "+8801712345678",
+    "location": "Mirpur 10, Dhaka, Bangladesh",
+    "linkedin": "https://linkedin.com/in/nadia-rahman-dev",
+    "github": "https://github.com/nadiarahman",
+    "portfolio": "https://nadiarahman.vercel.app",
+    "headline": "Software Engineer at Brain Station 23 Ltd",
+    "summary": "Full stack developer with 3+ years of experience building REST APIs and dashboards with Node.js, Express and React. Comfortable with PostgreSQL, Docker and CI/CD pipelines.",
+    "skills": [
+      {
+        "name": "JavaScript",
+        "category": "Programming Language"
+      },
+      {
+        "name": "Node.js",
+        "category": "Backend"
+      },
+      {
+        "name": "Express.js",
+        "category": "Backend"
+      },
+      {
+        "name": "React",
+        "category": "Frontend"
+      },
+      {
+        "name": "Agile / Scrum",
+        "category": "Methodology"
+      },
+      {
+        "name": "Docker",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Git",
+        "category": "Tools"
+      },
+      {
+        "name": "AWS",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "CSS",
+        "category": "Frontend"
+      },
+      {
+        "name": "Tailwind CSS",
+        "category": "Frontend"
+      },
+      {
+        "name": "Leadership",
+        "category": "Soft Skill"
+      },
+      {
+        "name": "Next.js",
+        "category": "Frontend"
+      },
+      {
+        "name": "Problem Solving",
+        "category": "Soft Skill"
+      },
+      {
+        "name": "Python",
+        "category": "Programming Language"
+      },
+      {
+        "name": "SQL",
+        "category": "Database"
+      },
+      {
+        "name": "TypeScript",
+        "category": "Programming Language"
+      },
+      {
+        "name": "CI/CD",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Database"
+      },
+      {
+        "name": "REST API",
+        "category": "Backend"
+      },
+      {
+        "name": "Firebase",
+        "category": "Database"
+      },
+      {
+        "name": "HTML",
+        "category": "Frontend"
+      },
+      {
+        "name": "Microservices",
+        "category": "Backend"
+      },
+      {
+        "name": "MongoDB",
+        "category": "Database"
+      },
+      {
+        "name": "MySQL",
+        "category": "Database"
+      },
+      {
+        "name": "Unit Testing",
+        "category": "Testing & QA"
+      },
+      {
+        "name": "Vercel",
+        "category": "DevOps & Cloud"
+      }
+    ],
+    "total_experience_years": 6.8,
+    "highest_education": {
+      "degree": "B.Sc.",
+      "level": "Bachelors",
+      "field": "Computer Science and Engineering",
+      "institution": "BRAC University"
+    },
+    "education": [
+      {
+        "degree": "B.Sc.",
+        "level": "Bachelors",
+        "field": "Computer Science and Engineering",
+        "institution": "BRAC University",
+        "start_year": 2016,
+        "end_year": 2020,
+        "grade": {
+          "value": 3.62,
+          "scale": 4
+        },
+        "is_current": false
+      },
+      {
+        "degree": "HSC",
+        "level": "Higher Secondary",
+        "field": "Science",
+        "institution": "Notre Dame College",
+        "start_year": null,
+        "end_year": 2016,
+        "grade": {
+          "value": 5,
+          "scale": 5
+        },
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Software Engineer",
+        "company": "Brain Station 23 Ltd",
+        "start_date": "2023-01",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 47
+      },
+      {
+        "title": "Junior Web Developer",
+        "company": "Pathao Limited",
+        "start_date": "2021-06",
+        "end_date": "2022-12",
+        "is_current": false,
+        "duration_months": 19
+      },
+      {
+        "title": "Freelance Web Developer",
+        "company": "Upwork",
+        "start_date": "2020-03",
+        "end_date": "2021-05",
+        "is_current": false,
+        "duration_months": 15
+      }
+    ],
+    "tags": [
+      "Repeat applicant"
+    ],
+    "resume_ids": [
+      "RES-1001",
+      "RES-1002"
+    ],
+    "latest_resume_id": "RES-1002",
+    "locked_fields": [],
+    "created_at": "2026-08-20T09:10:00.000Z",
+    "updated_at": "2026-11-12T09:00:00.000Z"
+  },
+  {
+    "id": "CAN-1002",
+    "full_name": "Farhan Hossain Chowdhury",
+    "email": "farhan.designs@example.org",
+    "phone": "+8801819555123",
+    "location": "Chattogram, Bangladesh",
+    "linkedin": null,
+    "github": null,
+    "portfolio": "https://www.behance.net/farhanhc",
+    "headline": "Lead UI/UX Designer at Shohoz Technologies Ltd",
+    "summary": "Product designer focused on accessible interfaces and design systems for SaaS products.",
+    "skills": [
+      {
+        "name": "Design Systems",
+        "category": "Design"
+      },
+      {
+        "name": "Wireframing & Prototyping",
+        "category": "Design"
+      },
+      {
+        "name": "Adobe XD",
+        "category": "Design"
+      },
+      {
+        "name": "Figma",
+        "category": "Design"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "category": "Design"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "category": "Design"
+      },
+      {
+        "name": "CSS",
+        "category": "Frontend"
+      },
+      {
+        "name": "HTML",
+        "category": "Frontend"
+      },
+      {
+        "name": "UI/UX Design",
+        "category": "Design"
+      },
+      {
+        "name": "User Research",
+        "category": "Design"
+      }
+    ],
+    "total_experience_years": 6.8,
+    "highest_education": {
+      "degree": "BFA",
+      "level": "Bachelors",
+      "field": "Fine Arts",
+      "institution": "University of Chittagong"
+    },
+    "education": [
+      {
+        "degree": "BFA",
+        "level": "Bachelors",
+        "field": "Fine Arts",
+        "institution": "University of Chittagong",
+        "start_year": 2015,
+        "end_year": 2019,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Lead UI/UX Designer",
+        "company": "Shohoz Technologies Ltd",
+        "start_date": "2022-08",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 52
+      },
+      {
+        "title": "UI Designer",
+        "company": "Creative IT Studio",
+        "start_date": "2020-02",
+        "end_date": "2022-07",
+        "is_current": false,
+        "duration_months": 30
+      }
+    ],
+    "tags": [
+      "Design lead",
+      "Strong portfolio"
+    ],
+    "resume_ids": [
+      "RES-1003"
+    ],
+    "latest_resume_id": "RES-1003",
+    "locked_fields": [],
+    "created_at": "2026-11-09T11:30:00.000Z",
+    "updated_at": "2026-11-12T09:00:00.000Z"
+  },
+  {
+    "id": "CAN-1003",
+    "full_name": "Imran Kabir",
+    "email": "imran.kabir@example.net",
+    "phone": "+14155550199",
+    "location": "Remote",
+    "linkedin": null,
+    "github": "https://github.com/imrankabir-ml",
+    "portfolio": null,
+    "headline": "Machine Learning Engineer at DataSoft Systems Bangladesh Ltd.",
+    "summary": "ML engineer working on NLP information extraction and ranking systems.",
+    "skills": [
+      {
+        "name": "Natural Language Processing",
+        "category": "AI & Data"
+      },
+      {
+        "name": "Docker",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "FastAPI",
+        "category": "Backend"
+      },
+      {
+        "name": "Git",
+        "category": "Tools"
+      },
+      {
+        "name": "PyTorch",
+        "category": "AI & Data"
+      },
+      {
+        "name": "Scikit-Learn",
+        "category": "AI & Data"
+      },
+      {
+        "name": "Machine Learning",
+        "category": "AI & Data"
+      },
+      {
+        "name": "NumPy",
+        "category": "AI & Data"
+      },
+      {
+        "name": "Pandas",
+        "category": "AI & Data"
+      },
+      {
+        "name": "Python",
+        "category": "Programming Language"
+      },
+      {
+        "name": "SQL",
+        "category": "Database"
+      },
+      {
+        "name": "TensorFlow",
+        "category": "AI & Data"
+      },
+      {
+        "name": "AWS",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "TF-IDF",
+        "category": "AI & Data"
+      }
+    ],
+    "total_experience_years": 7.3,
+    "highest_education": {
+      "degree": "M.Sc.",
+      "level": "Masters",
+      "field": "Computer Science",
+      "institution": "University of Dhaka"
+    },
+    "education": [
+      {
+        "degree": "M.Sc.",
+        "level": "Masters",
+        "field": "Computer Science",
+        "institution": "University of Dhaka",
+        "start_year": 2019,
+        "end_year": 2021,
+        "grade": {
+          "value": 3.81,
+          "scale": 4
+        },
+        "is_current": false
+      },
+      {
+        "degree": "B.Sc.",
+        "level": "Bachelors",
+        "field": "Computer Science and Engineering",
+        "institution": "BRAC University",
+        "start_year": 2015,
+        "end_year": 2019,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Machine Learning Engineer",
+        "company": "DataSoft Systems Bangladesh Ltd.",
+        "start_date": "2021-03",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 69
+      },
+      {
+        "title": "Research Assistant",
+        "company": "BRAC University",
+        "start_date": "2019-09",
+        "end_date": "2021-02",
+        "is_current": false,
+        "duration_months": 18
+      }
+    ],
+    "tags": [
+      "Remote",
+      "NLP"
+    ],
+    "resume_ids": [
+      "RES-1004"
+    ],
+    "latest_resume_id": "RES-1004",
+    "locked_fields": [],
+    "created_at": "2026-11-10T09:15:00.000Z",
+    "updated_at": "2026-11-12T09:00:00.000Z"
+  },
+  {
+    "id": "CAN-1004",
+    "full_name": "Farhan Hossain Chowdhury",
+    "email": "farhan.hc.personal@example.com",
+    "phone": "+8801911222333",
+    "location": "Chattogram",
+    "linkedin": null,
+    "github": null,
+    "portfolio": null,
+    "headline": "Lead UI/UX Designer at Shohoz Technologies Ltd",
+    "summary": "Designer who builds design systems and runs usability studies for mobile products.",
+    "skills": [
+      {
+        "name": "Design Systems",
+        "category": "Design"
+      },
+      {
+        "name": "Figma",
+        "category": "Design"
+      },
+      {
+        "name": "Adobe XD",
+        "category": "Design"
+      },
+      {
+        "name": "User Research",
+        "category": "Design"
+      },
+      {
+        "name": "Wireframing & Prototyping",
+        "category": "Design"
+      },
+      {
+        "name": "UI/UX Design",
+        "category": "Design"
+      }
+    ],
+    "total_experience_years": 4.3,
+    "highest_education": {
+      "degree": "BFA",
+      "level": "Bachelors",
+      "field": "Fine Arts",
+      "institution": "University of Chittagong"
+    },
+    "education": [
+      {
+        "degree": "BFA",
+        "level": "Bachelors",
+        "field": "Fine Arts",
+        "institution": "University of Chittagong",
+        "start_year": 2015,
+        "end_year": 2019,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Lead UI/UX Designer",
+        "company": "Shohoz Technologies Ltd",
+        "start_date": "2022-08",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 52
+      }
+    ],
+    "tags": [],
+    "resume_ids": [
+      "RES-1005"
+    ],
+    "latest_resume_id": "RES-1005",
+    "locked_fields": [],
+    "created_at": "2026-11-14T07:40:00.000Z",
+    "updated_at": "2026-11-14T07:40:00.000Z"
+  }
+]
