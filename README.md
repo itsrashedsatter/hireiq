@@ -35,7 +35,7 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 
 | # | Feature | Description | Module |
 |---|---|---|---|
-| 1 | **Job Requisition & Approval Workflow** | Hiring managers submit vacancy requests with headcount, justification, and budget; HR approves or rejects. | HR / Planning |
+| 1 | **Job Requisition & Approval Workflow** *(Sprint 2 - Rashed)* | Hiring managers submit vacancy requests with headcount, justification, and budget; HR approves, requests changes, or rejects with a reason. Only approved requisitions can become job postings. | HR / Planning |
 | 2 | **Job Posting Management** *(Sprint 1 - Rashed)* | Recruiters create, edit, publish, pause, and close postings with weighted required skills, salary range, source tags, and automatic deadline closure. | Recruitment |
 | 3 | **Candidate Application Portal** | Candidates browse and filter open roles, submit resumes/cover letters, and track real-time application status. | Portal |
 | 4 | **Resume Parsing & Data Extraction** | AI microservice extracts contact details, skills, education, and experience from resumes using NLP. | AI / Engine |
@@ -64,7 +64,7 @@ Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, 
 
 ### Member 4 – Rashed Satter (ID: 24241101)
 - **Sprint 1**: **F2: Job Posting Management** *(Done)*
-- **Sprint 2**: **F1: Job Requisition & Approval Workflow**
+- **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
 - **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis**
 - **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
 
@@ -104,22 +104,27 @@ hireiq/
 ├── models/
 │   ├── JobPosting.js             # Model: CRUD, filtering, search, auto-deadline closing
 │   ├── JobSkill.js               # Model: Weighted required skills (weights 1 to 5)
-│   └── Requisition.js            # Model: Approved requisitions linking
+│   └── Requisition.js            # Model: Vacancy submission, HR review workflow, history
 ├── controllers/
 │   ├── jobPostingController.js   # Controller: Business logic, validation, status transitions
-│   └── requisitionController.js  # Controller: Requisition lookup & link
+│   └── requisitionController.js  # Controller: Requisition workflow & approval validation
 ├── routes/
 │   ├── jobPostingRoutes.js       # Routes: /api/job-postings
 │   └── requisitionRoutes.js      # Routes: /api/requisitions
 ├── public/
 │   ├── index.html                # View: Recruiter Job Posting Management & Candidate Portal View
+│   ├── requisitions.html         # View: Job Requisition & HR Approval Workflow (F1)
+│   ├── email-manager.html        # View: Automated Email Engine Dashboard (F13)
 │   ├── css/
 │   │   └── styles.css            # View: Responsive styling and UI components
 │   └── js/
 │       ├── api.js                # View/Helper: Frontend API service
-│       └── app.js                # View/Helper: Reactive UI, modals, dynamic skills builder
+│       ├── app.js                # View/Helper: Reactive UI, modals, dynamic skills builder
+│       └── requisitions.js       # View/Helper: F1 Requisition submission & HR review UI
 └── test/
-    └── test_f2.js                # Automated verification suite for F2
+    ├── test_f1.js                # Automated verification suite for F1
+    ├── test_f2.js                # Automated verification suite for F2
+    └── test_f13.js               # Automated verification suite for F13
 ```
 
 - **Models (`models/`)**: Encapsulate data access, schema validation, and lifecycle operations. Includes automatic checking and updating of postings that have reached their deadline date.
@@ -203,13 +208,17 @@ npm start
 ```
 
 Open your browser and navigate to:
-- Recruiter Job Posting Portal: `http://localhost:8000`
-- Email Engine & Audit Dashboard: `http://localhost:8000/email-manager.html`
+- Recruiter Job Posting Portal (F2): `http://localhost:8000`
+- Job Requisition & Approval Workflow (F1): `http://localhost:8000/requisitions.html`
+- Email Engine & Audit Dashboard (F13): `http://localhost:8000/email-manager.html`
 
 ### Running Automated Verification Tests
 ```bash
-# Run both Sprint 1 feature verification test suites
+# Run all implemented feature verification test suites
 npm test
+
+# Run Feature 1 (Job Requisition & Approval Workflow) verification
+node test/test_f1.js
 
 # Run Feature 2 (Job Posting Management) verification
 node test/test_f2.js

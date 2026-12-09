@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node test/test_f2.js && node test/test_f13.js",
+    "test": "node test/test_f1.js && node test/test_f2.js && node test/test_f13.js",
+    "test:f1": "node test/test_f1.js",
     "test:f2": "node test/test_f2.js",
     "test:f13": "node test/test_f13.js"
   },
