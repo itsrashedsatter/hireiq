@@ -1,4 +1,17 @@
 const JobPosting = require('../models/JobPosting');
+const Requisition = require('../models/Requisition');
+
+function validateApprovedRequisition(requisitionId) {
+  if (!requisitionId) return null;
+  const reqRecord = Requisition.getById(requisitionId);
+  if (!reqRecord) {
+    return `Linked requisition ${requisitionId} was not found`;
+  }
+  if (reqRecord.status !== 'Approved') {
+    return `Only approved requisitions can become job postings (${requisitionId} is currently ${reqRecord.status})`;
+  }
+  return null;
+}
 
 // GET /api/job-postings
 exports.getPostings = async (req, res) => {
@@ -77,6 +90,11 @@ exports.createPosting = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Application deadline is required' });
     }
 
+    const reqError = validateApprovedRequisition(requisition_id);
+    if (reqError) {
+      return res.status(400).json({ success: false, message: reqError });
+    }
+
     const newPosting = JobPosting.create({
       title,
       department,
@@ -109,6 +127,13 @@ exports.updatePosting = async (req, res) => {
     const existing = JobPosting.findById(postingId);
     if (!existing) {
       return res.status(404).json({ success: false, message: 'Job posting not found' });
+    }
+
+    if (req.body.requisition_id) {
+      const reqError = validateApprovedRequisition(req.body.requisition_id);
+      if (reqError) {
+        return res.status(400).json({ success: false, message: reqError });
+      }
     }
 
     const updated = JobPosting.update(postingId, req.body);

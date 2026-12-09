@@ -6,9 +6,32 @@
     "headcount": 2,
     "justification": "Scaling core platform infrastructure and API services.",
     "budget_range": "$90,000 - $120,000",
+    "priority": "High",
     "status": "Approved",
     "requested_by": "Alex Morgan (Engineering Manager)",
-    "approved_at": "2026-11-01T10:00:00Z"
+    "reviewed_by": "Elena Rostova (HR Manager)",
+    "review_notes": "Budget and headcount verified against Q4 Engineering plan.",
+    "rejection_reason": null,
+    "created_at": "2026-10-28T09:00:00Z",
+    "updated_at": "2026-11-01T10:00:00Z",
+    "approved_at": "2026-11-01T10:00:00Z",
+    "reviewed_at": "2026-11-01T10:00:00Z",
+    "history": [
+      {
+        "action": "Submitted",
+        "by": "Alex Morgan (Engineering Manager)",
+        "status": "Pending",
+        "note": "Initial vacancy requisition submitted.",
+        "timestamp": "2026-10-28T09:00:00Z"
+      },
+      {
+        "action": "Approved",
+        "by": "Elena Rostova (HR Manager)",
+        "status": "Approved",
+        "note": "Budget and headcount verified against Q4 Engineering plan.",
+        "timestamp": "2026-11-01T10:00:00Z"
+      }
+    ]
   },
   {
     "id": "REQ-102",
@@ -17,9 +40,32 @@
     "headcount": 1,
     "justification": "Redesigning recruiter experience and mobile applicant flows.",
     "budget_range": "$75,000 - $95,000",
+    "priority": "Normal",
     "status": "Approved",
     "requested_by": "Sarah Jenkins (Head of Design)",
-    "approved_at": "2026-11-03T14:30:00Z"
+    "reviewed_by": "Elena Rostova (HR Manager)",
+    "review_notes": "Approved for immediate posting.",
+    "rejection_reason": null,
+    "created_at": "2026-11-01T11:00:00Z",
+    "updated_at": "2026-11-03T14:30:00Z",
+    "approved_at": "2026-11-03T14:30:00Z",
+    "reviewed_at": "2026-11-03T14:30:00Z",
+    "history": [
+      {
+        "action": "Submitted",
+        "by": "Sarah Jenkins (Head of Design)",
+        "status": "Pending",
+        "note": "Initial vacancy requisition submitted.",
+        "timestamp": "2026-11-01T11:00:00Z"
+      },
+      {
+        "action": "Approved",
+        "by": "Elena Rostova (HR Manager)",
+        "status": "Approved",
+        "note": "Approved for immediate posting.",
+        "timestamp": "2026-11-03T14:30:00Z"
+      }
+    ]
   },
   {
     "id": "REQ-103",
@@ -28,9 +74,32 @@
     "headcount": 2,
     "justification": "Developing NLP parsing and candidate job-matching models.",
     "budget_range": "$100,000 - $135,000",
+    "priority": "Urgent",
     "status": "Approved",
     "requested_by": "Dr. Rezaul Karim (AI Research Director)",
-    "approved_at": "2026-11-05T09:15:00Z"
+    "reviewed_by": "Elena Rostova (HR Manager)",
+    "review_notes": "Priority AI roadmap role approved.",
+    "rejection_reason": null,
+    "created_at": "2026-11-03T08:00:00Z",
+    "updated_at": "2026-11-05T09:15:00Z",
+    "approved_at": "2026-11-05T09:15:00Z",
+    "reviewed_at": "2026-11-05T09:15:00Z",
+    "history": [
+      {
+        "action": "Submitted",
+        "by": "Dr. Rezaul Karim (AI Research Director)",
+        "status": "Pending",
+        "note": "Initial vacancy requisition submitted.",
+        "timestamp": "2026-11-03T08:00:00Z"
+      },
+      {
+        "action": "Approved",
+        "by": "Elena Rostova (HR Manager)",
+        "status": "Approved",
+        "note": "Priority AI roadmap role approved.",
+        "timestamp": "2026-11-05T09:15:00Z"
+      }
+    ]
   },
   {
     "id": "REQ-104",
@@ -39,8 +108,126 @@
     "headcount": 1,
     "justification": "Managing high volume pipeline for engineering hires.",
     "budget_range": "$55,000 - $70,000",
+    "priority": "Normal",
     "status": "Approved",
     "requested_by": "Elena Rostova (HR Director)",
-    "approved_at": "2026-11-08T11:45:00Z"
+    "reviewed_by": "Elena Rostova (HR Manager)",
+    "review_notes": "Approved for internal HR expansion.",
+    "rejection_reason": null,
+    "created_at": "2026-11-06T10:00:00Z",
+    "updated_at": "2026-11-08T11:45:00Z",
+    "approved_at": "2026-11-08T11:45:00Z",
+    "reviewed_at": "2026-11-08T11:45:00Z",
+    "history": [
+      {
+        "action": "Submitted",
+        "by": "Elena Rostova (HR Director)",
+        "status": "Pending",
+        "note": "Initial vacancy requisition submitted.",
+        "timestamp": "2026-11-06T10:00:00Z"
+      },
+      {
+        "action": "Approved",
+        "by": "Elena Rostova (HR Manager)",
+        "status": "Approved",
+        "note": "Approved for internal HR expansion.",
+        "timestamp": "2026-11-08T11:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": "REQ-105",
+    "title": "DevOps & Cloud Reliability Engineer",
+    "department": "Engineering",
+    "headcount": 1,
+    "justification": "Improve CI/CD automation, Kubernetes observability, and 99.9% uptime SLA for HireIQ cloud services.",
+    "budget_range": "$95,000 - $125,000",
+    "priority": "High",
+    "status": "Pending",
+    "requested_by": "Alex Morgan (Engineering Manager)",
+    "reviewed_by": null,
+    "review_notes": null,
+    "rejection_reason": null,
+    "created_at": "2026-12-07T10:20:00Z",
+    "updated_at": "2026-12-07T10:20:00Z",
+    "approved_at": null,
+    "reviewed_at": null,
+    "history": [
+      {
+        "action": "Submitted",
+        "by": "Alex Morgan (Engineering Manager)",
+        "status": "Pending",
+        "note": "Awaiting HR Manager review.",
+        "timestamp": "2026-12-07T10:20:00Z"
+      }
+    ]
+  },
+  {
+    "id": "REQ-106",
+    "title": "Product Marketing Lead",
+    "department": "Marketing",
+    "headcount": 2,
+    "justification": "Launch enterprise B2B outreach campaigns and product positioning.",
+    "budget_range": "$85,000 - $115,000",
+    "priority": "Normal",
+    "status": "Changes Requested",
+    "requested_by": "Nadia Rahman (Growth Lead)",
+    "reviewed_by": "Elena Rostova (HR Manager)",
+    "review_notes": "Please clarify why 2 headcount are requested for Q1 and adjust budget range within $70,000 - $90,000.",
+    "rejection_reason": null,
+    "created_at": "2026-12-04T09:00:00Z",
+    "updated_at": "2026-12-06T15:10:00Z",
+    "approved_at": null,
+    "reviewed_at": "2026-12-06T15:10:00Z",
+    "history": [
+      {
+        "action": "Submitted",
+        "by": "Nadia Rahman (Growth Lead)",
+        "status": "Pending",
+        "note": "Initial vacancy requisition submitted.",
+        "timestamp": "2026-12-04T09:00:00Z"
+      },
+      {
+        "action": "Changes Requested",
+        "by": "Elena Rostova (HR Manager)",
+        "status": "Changes Requested",
+        "note": "Please clarify why 2 headcount are requested for Q1 and adjust budget range within $70,000 - $90,000.",
+        "timestamp": "2026-12-06T15:10:00Z"
+      }
+    ]
+  },
+  {
+    "id": "REQ-107",
+    "title": "Junior Data Entry Associate",
+    "department": "Finance",
+    "headcount": 3,
+    "justification": "Manual entry of vendor invoices and spreadsheets.",
+    "budget_range": "$30,000 - $38,000",
+    "priority": "Normal",
+    "status": "Rejected",
+    "requested_by": "Tariq Mahmood (Finance Lead)",
+    "reviewed_by": "Elena Rostova (HR Manager)",
+    "review_notes": null,
+    "rejection_reason": "Role responsibilities are being automated under Q1 ERP rollout; additional headcount not approved.",
+    "created_at": "2026-12-01T12:00:00Z",
+    "updated_at": "2026-12-03T16:40:00Z",
+    "approved_at": null,
+    "reviewed_at": "2026-12-03T16:40:00Z",
+    "history": [
+      {
+        "action": "Submitted",
+        "by": "Tariq Mahmood (Finance Lead)",
+        "status": "Pending",
+        "note": "Initial vacancy requisition submitted.",
+        "timestamp": "2026-12-01T12:00:00Z"
+      },
+      {
+        "action": "Rejected",
+        "by": "Elena Rostova (HR Manager)",
+        "status": "Rejected",
+        "note": "Role responsibilities are being automated under Q1 ERP rollout; additional headcount not approved.",
+        "timestamp": "2026-12-03T16:40:00Z"
+      }
+    ]
   }
 ]
