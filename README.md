@@ -60,25 +60,31 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 
 ## Individual Sprint Allocation (Group 10)
 
-### Member 4 – Rashed Satter (ID: 24241101)
-- **Sprint 1**: **F2: Job Posting Management** *(Current)*
-- **Sprint 2**: **F1: Job Requisition & Approval Workflow**, **F5: AI Job-Match Scoring & Skill Gap Analysis**
-- **Sprint 3**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
+Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, **Sprint 2**: 1 feature, **Sprint 3**: 1 feature, **Sprint 4**: 2 features), ordered so that prerequisite features are implemented before dependent features.
 
-### Member 1 – Mehrab Arefin (ID: 22301510)
-- **Sprint 1**: F3: Candidate Application Portal
-- **Sprint 2**: F20: Hiring Audit Trail & Activity Log, F7: Blind Screening Mode
-- **Sprint 3**: F12: Offer Letter Generation & Response Tracking, F17: Recruiter Dashboard & Alerts
+### Member 4 – Rashed Satter (ID: 24241101)
+- **Sprint 1**: **F2: Job Posting Management** *(Done)*
+- **Sprint 2**: **F1: Job Requisition & Approval Workflow**
+- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis**
+- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
+
+### Member 1 – Saad Bin Shadi Srabon (ID: 24301191)
+- **Sprint 1**: **F3: Candidate Application Portal**
+- **Sprint 2**: **F20: Hiring Audit Trail & Activity Log**
+- **Sprint 3**: **F7: Blind Screening Mode**
+- **Sprint 4**: **F12: Offer Letter Generation & Offer Response Tracking**, **F17: Recruiter Dashboard & Pending-Action Alerts**
 
 ### Member 2 – M M Tariqul Islam Siam (ID: 23101118)
-- **Sprint 1**: F4: Resume Parsing & Data Extraction
-- **Sprint 2**: F14: Candidate Profile, Search & History, F16: Team Collaboration & Internal Notes
-- **Sprint 3**: F6: Candidate Ranking & Auto-Shortlisting, F15: Talent Pool & Past-Candidate Re-Matching
+- **Sprint 1**: **F4: Resume Parsing & Data Extraction**
+- **Sprint 2**: **F14: Candidate Profile, Search & History**
+- **Sprint 3**: **F16: Hiring Team Collaboration & Internal Notes**
+- **Sprint 4**: **F6: Candidate Ranking & Auto-Shortlisting**, **F15: Talent Pool & Past-Candidate Re-Matching**
 
-### Member 3 – Saad Bin Shadi Srabon (ID: 24301191)
-- **Sprint 1**: F13: Automated Email Notification Engine
-- **Sprint 2**: F8: Applicant Pipeline (Kanban) Management, F9: Interview Scheduling & Conflict Detection
-- **Sprint 3**: F10: Interview Panel Scorecards, F11: Candidate Comparison & Decision Support
+### Member 3 – Mehrab Arefin (ID: 22301510)
+- **Sprint 1**: **F13: Automated Email Notification Engine** *(Done)*
+- **Sprint 2**: **F8: Applicant Pipeline (Kanban) Management**
+- **Sprint 3**: **F9: Interview Scheduling & Conflict Detection**
+- **Sprint 4**: **F10: Interview Panel Scorecards & Feedback Consolidation**, **F11: Candidate Comparison & Hiring Decision Support**
 
 ---
 
@@ -130,7 +136,7 @@ hireiq/
    - Alternatively, recruiters can author standalone postings directly.
 2. **Dynamic Weighted Required Skills Builder**:
    - Recruiters can add any number of required skills and assign each an importance weight from **1 to 5** (1: Basic / Nice-to-have, 2: Familiar, 3: Competent, 4: Advanced, 5: Critical / Must-have).
-   - These skill weights directly feed into Sprint 2's AI Match Scoring algorithm (F5).
+   - These skill weights directly feed into Sprint 3's AI Match Scoring algorithm (F5).
 3. **Application Deadline & Auto-Close Logic**:
    - Every posting carries an application deadline date.
    - When the deadline passes, the system **automatically flags and transitions the posting to `Closed` status**, preventing overdue applications while displaying an audit badge.
