@@ -57,6 +57,18 @@ document.addEventListener('DOMContentLoaded', () => {
     setupEventListeners();
     await loadRequisitions();
     await refreshData();
+
+    // Auto-open Create Job Posting modal if navigated from an approved requisition (F1 -> F2)
+    const params = new URLSearchParams(window.location.search);
+    const preselectedReqId = params.get('requisition_id');
+    if (preselectedReqId) {
+      openCreateModal();
+      requisitionSelect.value = preselectedReqId;
+      if (requisitionSelect.value === preselectedReqId) {
+        onRequisitionSelect();
+      }
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
   }
 
   function setupEventListeners() {
