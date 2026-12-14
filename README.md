@@ -31,6 +31,19 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 
 ---
 
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript (`public/`) |
+| **Backend** | Node.js, Express.js (`server.js`, `routes/`, `controllers/`) |
+| **Data Persistence** | JSON File Store (`config/database.js`, `data/*.json`) |
+| **AI / ML Service (Planned)** | Python, FastAPI, spaCy, scikit-learn |
+| **Email Automation** | Asynchronous Node.js Queue Service (`services/emailService.js`) / Google Apps Script |
+| **Architecture** | MVC (Model-View-Controller) |
+
+---
+
 ## 20 Core Features
 
 | # | Feature | Description | Module |
@@ -131,6 +144,23 @@ hireiq/
 - **Views (`public/`)**: Clean HTML5/CSS3/Vanilla JS presentation views. Zero embedded server logic.
 - **Controllers (`controllers/`)**: Handle HTTP requests, enforce business validation rules (required title/department/deadline, valid weight values, permissible status transitions), and return structured JSON responses.
 - **Routes (`routes/`)**: Explicit endpoint mappings delegating directly to controller methods.
+
+---
+
+## Feature 1 (Sprint 2) Highlights: Job Requisition & Approval Workflow
+
+**Assigned Member:** Rashed Satter (ID: 24241101) • Member 4
+
+1. **Hiring Manager Vacancy Submission**:
+   - Hiring managers submit vacancy requisitions with role title, department, headcount, budget range, priority, and business justification (`Pending` status).
+2. **HR Manager Review Workflow**:
+   - HR Managers can **Approve**, **Request Changes** (feedback notes required), or **Reject** (rejection reason required).
+3. **Revise & Resubmit Loop**:
+   - Hiring Managers can edit `Pending` or `Changes Requested` requisitions and resubmit them for approval; `Approved` and `Rejected` requisitions are locked from edits.
+4. **Approved-Only Job Posting Enforcement (`F1 → F2`)**:
+   - Only `Approved` requisitions can be converted into job postings in `F2`, enforced both in the UI and in `controllers/jobPostingController.js`.
+5. **Chronological Workflow Audit History**:
+   - Every submission, change request, resubmission, approval, and rejection is logged with actor and timestamp.
 
 ---
 
