@@ -79,11 +79,6 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 
 Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, **Sprint 2**: 1 feature, **Sprint 3**: 1 feature, **Sprint 4**: 2 features), ordered so that prerequisite features are implemented before dependent features.
 
-### Member 4 – Rashed Satter (ID: 24241101)
-- **Sprint 1**: **F2: Job Posting Management** *(Done)*
-- **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
-- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis**
-- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
 
 ### Member 1 – Saad Bin Shadi Srabon (ID: 24301191)
 - **Sprint 1**: **F3: Candidate Application Portal**
@@ -102,6 +97,12 @@ Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, 
 - **Sprint 2**: **F8: Applicant Pipeline (Kanban) Management**
 - **Sprint 3**: **F9: Interview Scheduling & Conflict Detection**
 - **Sprint 4**: **F10: Interview Panel Scorecards & Feedback Consolidation**, **F11: Candidate Comparison & Hiring Decision Support**
+
+### Member 4 – Rashed Satter (ID: 24241101)
+- **Sprint 1**: **F2: Job Posting Management** *(Done)*
+- **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
+- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis**
+- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
 
 ---
 
