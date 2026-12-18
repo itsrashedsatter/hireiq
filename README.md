@@ -11,10 +11,10 @@
 
 | Student ID | Name | Role / Focus | GitHub Profile |
 | :---: | :---: | :---: | :---: |
-| 24241101 | Rashed Satter | Member 4  | [@itsrashedsatter](https://github.com/itsrashedsatter) |
 | 24301191 | Saad Bin Shadi Srabon | Member 1 | [@NeatChain9-coder](https://github.com/NeatChain9-coder) |
-| 22301510 | Mehrab Arefin | Member 3 | [@Mehrab-Arefin](https://github.com/Mehrab-Arefin) |
 | 23101118 | M M Tariqul Islam Siam | Member 2 | [@siamknowsnothing](https://github.com/siamknowsnothing) |
+| 22301510 | Mehrab Arefin | Member 3 | [@Mehrab-Arefin](https://github.com/Mehrab-Arefin) |
+| 24241101 | Rashed Satter | Member 4 | [@itsrashedsatter](https://github.com/itsrashedsatter) |
 
 ---
 
@@ -75,12 +75,6 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 
 Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, **Sprint 2**: 1 feature, **Sprint 3**: 1 feature, **Sprint 4**: 2 features), ordered so that prerequisite features are implemented before dependent features.
 
-### Member 4 – Rashed Satter (ID: 24241101)
-- **Sprint 1**: **F2: Job Posting Management** *(Done)*
-- **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
-- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis** *(Done)*
-- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
-
 ### Member 1 – Saad Bin Shadi Srabon (ID: 24301191)
 - **Sprint 1**: **F3: Candidate Application Portal**
 - **Sprint 2**: **F20: Hiring Audit Trail & Activity Log**
@@ -98,6 +92,12 @@ Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, 
 - **Sprint 2**: **F8: Applicant Pipeline (Kanban) Management**
 - **Sprint 3**: **F9: Interview Scheduling & Conflict Detection**
 - **Sprint 4**: **F10: Interview Panel Scorecards & Feedback Consolidation**, **F11: Candidate Comparison & Hiring Decision Support**
+
+### Member 4 – Rashed Satter (ID: 24241101)
+- **Sprint 1**: **F2: Job Posting Management** *(Done)*
+- **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
+- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis** *(Done)*
+- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
 
 ---
 
@@ -177,76 +177,6 @@ hireiq/
 
 ---
 
-## Feature 1 (Sprint 2) Highlights: Job Requisition & Approval Workflow
-
-**Assigned Member:** Rashed Satter (ID: 24241101) • Member 4
-
-1. **Hiring Manager Vacancy Submission**:
-   - Hiring managers submit vacancy requisitions with role title, department, headcount, budget range, priority, and business justification (`Pending` status).
-2. **HR Manager Review Workflow**:
-   - HR Managers can **Approve**, **Request Changes** (feedback notes required), or **Reject** (rejection reason required).
-3. **Revise & Resubmit Loop**:
-   - Hiring Managers can edit `Pending` or `Changes Requested` requisitions and resubmit them for approval; `Approved` and `Rejected` requisitions are locked from edits.
-4. **Approved-Only Job Posting Enforcement (`F1 → F2`)**:
-   - Only `Approved` requisitions can be converted into job postings in `F2`, enforced both in the UI and in `controllers/jobPostingController.js`.
-5. **Chronological Workflow Audit History**:
-   - Every submission, change request, resubmission, approval, and rejection is logged with actor and timestamp.
-
----
-
-## Feature 2 (Sprint 1) Highlights: Job Posting Management
-
-1. **Requisition-Linked or Standalone Creation**:
-   - Recruiters can select an approved vacancy requisition (e.g., `REQ-101`) to automatically populate title, department, and budget.
-   - Alternatively, recruiters can author standalone postings directly.
-2. **Dynamic Weighted Required Skills Builder**:
-   - Recruiters can add any number of required skills and assign each an importance weight from **1 to 5** (1: Basic / Nice-to-have, 2: Familiar, 3: Competent, 4: Advanced, 5: Critical / Must-have).
-   - These skill weights directly feed into Sprint 3's AI Match Scoring algorithm (F5).
-3. **Application Deadline & Auto-Close Logic**:
-   - Every posting carries an application deadline date.
-   - When the deadline passes, the system **automatically flags and transitions the posting to `Closed` status**, preventing overdue applications while displaying an audit badge.
-4. **Lifecycle Status Management**:
-   - Easy status transitions between `Published` (Active), `Paused` (Temporarily on hold), and `Closed` (Ended).
-5. **Real-time Search & Multi-facet Filtering**:
-   - Instant search across job title, department, skills, and source channels.
-   - Filter by status, department, experience level, and source tag.
-6. **Candidate Career View Toggle**:
-   - Preview mode showing how active openings appear to public applicants.
-
----
-
-## Feature 13 (Sprint 1) Highlights: Automated Email Notification Engine
-
-**Assigned Member:** Mehrab Arefin (ID: 22301510) • Member 3
-
-1. **8 Core Recruitment Event Templates**:
-   - `application_received`: Auto-acknowledgment with application ID and tracking link.
-   - `candidate_shortlisted`: Positive notification with AI match score and next-step briefings.
-   - `interview_invite`: Structured invitation with date, time, mode, panel members, and meeting link.
-   - `interview_updated`: Rescheduling notice with modified timings and conflict notes.
-   - `candidate_rejected`: Respectful rejection notice with talent pool retention option.
-   - `offer_letter`: Formal offer notice with compensation, deadline, and secure signing URL.
-   - `candidate_hired`: Onboarding welcome notice with reporting manager attribution.
-   - `weekly_hr_digest`: High-level operational digest summarizing metrics for HR leadership.
-2. **Template Customizer & Live Variable Preview Engine**:
-   - Admins can customize email subjects and HTML bodies directly from the UI.
-   - Clickable variable pills (`{{candidate_name}}`, `{{job_title}}`, etc.) enable easy variable insertion.
-   - Live rendered preview pane renders substitutions in real time.
-3. **Asynchronous Non-Blocking Queue Processor**:
-   - Integrated in `services/emailService.js`.
-   - Incoming email requests are instantly logged as `Queued` and processed in the background without freezing caller threads.
-4. **Resilient Failure Handling & Automatic Retries**:
-   - Handles network and mailer exceptions gracefully.
-   - Re-attempts delivery up to `max_attempts = 3` before marking permanent failure.
-5. **Delivery Audit Trail & 1-Click Manual Retry**:
-   - Full transactional tracking in `email_logs.json` with delivery timestamps and error stack traces.
-   - 1-Click "Retry" button on the UI allows instant re-dispatch with optional destination correction.
-6. **Scheduled Weekly HR Digest**:
-   - Compiles live data from `JobPosting` metrics and dispatches an executive overview to HR managers.
-7. **Cross-Member Service Integration Layer**:
-   - Teammates trigger notifications via single-line helper methods (`emailService.triggerApplicationReceived({...})`).
-
----
 
 ## Getting Started
 
