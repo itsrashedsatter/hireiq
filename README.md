@@ -52,7 +52,7 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 | 2 | **Job Posting Management** *(Sprint 1 - Rashed)* | Recruiters create, edit, publish, pause, and close postings with weighted required skills, salary range, source tags, and automatic deadline closure. | Recruitment |
 | 3 | **Candidate Application Portal** | Candidates browse and filter open roles, submit resumes/cover letters, and track real-time application status. | Portal |
 | 4 | **Resume Parsing & Data Extraction** | AI microservice extracts contact details, skills, education, and experience from resumes using NLP. | AI / Engine |
-| 5 | **AI Job-Match Scoring & Skill Gap Analysis** | Vectorized TF-IDF cosine similarity and custom weighted formula produce a 0–100 match score with skill tags. | AI / Matching |
+| 5 | **AI Job-Match Scoring & Skill Gap Analysis** *(Sprint 3 - Rashed)* | Vectorized TF-IDF cosine similarity and custom weighted formula produce a 0–100 match score with green matched and red missing skill tags. | AI / Matching |
 | 6 | **Candidate Ranking & Auto-Shortlisting** | Applicants ranked by match score; threshold auto-shortlists qualified candidates with bulk actions. | Screening |
 | 7 | **Blind Screening Mode** | Hides candidate name, photo, gender, and contact info until shortlisting to eliminate bias. | Compliance |
 | 8 | **Applicant Pipeline (Kanban) Management** | Interactive drag-and-drop board enforcing stage transitions (Applied → Screening → Interview → Offer → Hired). | Pipeline |
@@ -78,7 +78,7 @@ Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, 
 ### Member 4 – Rashed Satter (ID: 24241101)
 - **Sprint 1**: **F2: Job Posting Management** *(Done)*
 - **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
-- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis**
+- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis** *(Done)*
 - **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
 
 ### Member 1 – Saad Bin Shadi Srabon (ID: 24301191)
@@ -113,30 +113,45 @@ hireiq/
 ├── data/
 │   ├── requisitions.json         # Vacancy requisition records
 │   ├── job_postings.json         # Job postings records
-│   └── job_skills.json           # Weighted required skills records
+│   ├── job_skills.json           # Weighted required skills records
+│   ├── parsed_resumes.json       # Parsed candidate resume records
+│   └── job_match_results.json    # AI job-match & skill gap results
+├── ai_service/
+│   ├── scorer.py                 # Python scikit-learn TF-IDF cosine & weighted scorer
+│   ├── main.py                   # FastAPI microservice wrapper (/match)
+│   └── requirements.txt          # Python AI dependencies
+├── services/
+│   ├── aiClientService.js        # Bridge between Express controllers & Python AI service
+│   └── emailService.js           # Asynchronous email queue service (F13)
 ├── models/
 │   ├── JobPosting.js             # Model: CRUD, filtering, search, auto-deadline closing
 │   ├── JobSkill.js               # Model: Weighted required skills (weights 1 to 5)
+│   ├── JobMatchResult.js         # Model: AI match evaluations, metrics & skill gap storage
 │   └── Requisition.js            # Model: Vacancy submission, HR review workflow, history
 ├── controllers/
 │   ├── jobPostingController.js   # Controller: Business logic, validation, status transitions
+│   ├── jobMatchController.js     # Controller: F5 match scoring & batch job evaluation
 │   └── requisitionController.js  # Controller: Requisition workflow & approval validation
 ├── routes/
 │   ├── jobPostingRoutes.js       # Routes: /api/job-postings
+│   ├── jobMatchRoutes.js         # Routes: /api/job-matches
 │   └── requisitionRoutes.js      # Routes: /api/requisitions
 ├── public/
 │   ├── index.html                # View: Recruiter Job Posting Management & Candidate Portal View
 │   ├── requisitions.html         # View: Job Requisition & HR Approval Workflow (F1)
+│   ├── match-analysis.html       # View: AI Job-Match Scoring & Skill Gap Analysis (F5)
 │   ├── email-manager.html        # View: Automated Email Engine Dashboard (F13)
 │   ├── css/
 │   │   └── styles.css            # View: Responsive styling and UI components
 │   └── js/
 │       ├── api.js                # View/Helper: Frontend API service
 │       ├── app.js                # View/Helper: Reactive UI, modals, dynamic skills builder
-│       └── requisitions.js       # View/Helper: F1 Requisition submission & HR review UI
+│       ├── requisitions.js       # View/Helper: F1 Requisition submission & HR review UI
+│       └── match-analysis.js     # View/Helper: F5 Score cards, green/red skill tags & modal
 └── test/
     ├── test_f1.js                # Automated verification suite for F1
     ├── test_f2.js                # Automated verification suite for F2
+    ├── test_f5.js                # Automated verification suite for F5
     └── test_f13.js               # Automated verification suite for F13
 ```
 
@@ -144,6 +159,21 @@ hireiq/
 - **Views (`public/`)**: Clean HTML5/CSS3/Vanilla JS presentation views. Zero embedded server logic.
 - **Controllers (`controllers/`)**: Handle HTTP requests, enforce business validation rules (required title/department/deadline, valid weight values, permissible status transitions), and return structured JSON responses.
 - **Routes (`routes/`)**: Explicit endpoint mappings delegating directly to controller methods.
+
+---
+
+## Feature 5 (Sprint 3) Highlights: AI Job-Match Scoring & Skill Gap Analysis
+
+**Assigned Member:** Rashed Satter (ID: 24241101) • Member 4
+
+1. **Python `scikit-learn` TF-IDF Cosine Similarity (`ai_service/scorer.py` & `main.py`)**:
+   - Vectorizes resume text and job descriptions using `TfidfVectorizer` (unigrams + bigrams) and computes cosine similarity.
+2. **Custom Weighted Scoring Formula (`0–100`)**:
+   - Combines **Weighted Skills (`50%`)**, **TF-IDF Cosine Similarity (`20%`)**, **Experience (`20%`)**, and **Education (`10%`)**.
+3. **Visual Skill Gap Analysis**:
+   - Compares parsed candidate skills and resume text against `F2` weighted `JobSkill` requirements, rendering **green tags** for matched skills and **red tags** for missing skills.
+4. **Batch Job Scoring & Custom Resume Testing**:
+   - Evaluate all applicants for any job posting in one click or test any custom resume directly from `match-analysis.html`.
 
 ---
 
@@ -240,6 +270,7 @@ npm start
 Open your browser and navigate to:
 - Recruiter Job Posting Portal (F2): `http://localhost:8000`
 - Job Requisition & Approval Workflow (F1): `http://localhost:8000/requisitions.html`
+- AI Job-Match Scoring & Skill Gap Analysis (F5): `http://localhost:8000/match-analysis.html`
 - Email Engine & Audit Dashboard (F13): `http://localhost:8000/email-manager.html`
 
 ### Running Automated Verification Tests
@@ -252,6 +283,9 @@ node test/test_f1.js
 
 # Run Feature 2 (Job Posting Management) verification
 node test/test_f2.js
+
+# Run Feature 5 (AI Job-Match Scoring & Skill Gap Analysis) verification
+node test/test_f5.js
 
 # Run Feature 13 (Automated Email Notification Engine) verification
 node test/test_f13.js
