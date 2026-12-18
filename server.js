@@ -3,6 +3,7 @@ const cors = require('cors');
 const path = require('path');
 const jobPostingRoutes = require('./routes/jobPostingRoutes');
 const requisitionRoutes = require('./routes/requisitionRoutes');
+const jobMatchRoutes = require('./routes/jobMatchRoutes');
 const emailRoutes = require('./routes/emailRoutes');
 const JobPosting = require('./models/JobPosting');
 
@@ -20,6 +21,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // API Routes
 app.use('/api/job-postings', jobPostingRoutes);
 app.use('/api/requisitions', requisitionRoutes);
+app.use('/api/job-matches', jobMatchRoutes);
 app.use('/api/email', emailRoutes);
 
 // System Health & Info
@@ -27,10 +29,11 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'online',
     project: 'HireIQ - AI-Powered Recruitment & ATS',
-    sprint: 'Sprint 1 & Sprint 2',
+    sprint: 'Sprint 1, Sprint 2 & Sprint 3',
     features: [
       { id: 'F1', name: 'Job Requisition & Approval Workflow', author: 'Rashed Satter (24241101)' },
       { id: 'F2', name: 'Job Posting Management', author: 'Rashed Satter (24241101)' },
+      { id: 'F5', name: 'AI Job-Match Scoring & Skill Gap Analysis', author: 'Rashed Satter (24241101)' },
       { id: 'F13', name: 'Automated Email Notification Engine', author: 'Mehrab Arefin (22301510)' }
     ]
   });
@@ -53,6 +56,11 @@ app.get('/requisitions', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'requisitions.html'));
 });
 
+// Serve AI Job-Match Scoring & Skill Gap Analysis UI explicitly (F5)
+app.get('/match-analysis', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'match-analysis.html'));
+});
+
 // Serve Email Management UI explicitly (F13)
 app.get('/email-manager', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'email-manager.html'));
@@ -72,9 +80,11 @@ if (process.env.NODE_ENV !== 'test') {
     console.log(` Implemented Features:                              `);
     console.log(`  - F1: Job Requisition Workflow (Rashed Satter)    `);
     console.log(`  - F2: Job Posting Management (Rashed Satter)      `);
+    console.log(`  - F5: AI Job-Match Scoring (Rashed Satter)        `);
     console.log(`  - F13: Automated Email Engine (Mehrab Arefin)     `);
     console.log(` Local URL: http://localhost:${PORT}                 `);
     console.log(` Requisitions UI: http://localhost:${PORT}/requisitions.html`);
+    console.log(` Match Analysis UI: http://localhost:${PORT}/match-analysis.html`);
     console.log(` Email Engine UI: http://localhost:${PORT}/email-manager.html`);
     console.log(`====================================================`);
   });

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "MTH-1001",
+    "application_id": "APP-2001",
+    "job_posting_id": "JOB-1001",
+    "job_title": "Senior Full Stack Engineer",
+    "candidate_name": "Nadia Rahman",
+    "candidate_email": "nadia.rahman.dev@example.com",
+    "experience_years": 5.5,
+    "education": "B.Sc. in Computer Science & Engineering (BRAC University)",
+    "score": 86.2,
+    "tfidf_similarity": 41.0,
+    "weighted_skill_score": 100.0,
+    "experience_score": 100.0,
+    "education_score": 80.0,
+    "matched_skills": [
+      { "skill_name": "Node.js & Express", "weight": 5 },
+      { "skill_name": "React / Frontend Architecture", "weight": 4 },
+      { "skill_name": "PostgreSQL / MySQL", "weight": 4 },
+      { "skill_name": "REST API & Microservices", "weight": 5 },
+      { "skill_name": "Docker & CI/CD", "weight": 3 }
+    ],
+    "missing_skills": [],
+    "matched_weight": 21,
+    "total_weight": 21,
+    "formula": "0.50*WeightedSkills + 0.20*TFIDF_Cosine + 0.20*Experience + 0.10*Education",
+    "engine": "python-sklearn-tfidf",
+    "evaluated_at": "2026-12-18T10:00:00Z"
+  },
+  {
+    "id": "MTH-1002",
+    "application_id": "APP-2002",
+    "job_posting_id": "JOB-1001",
+    "job_title": "Senior Full Stack Engineer",
+    "candidate_name": "Tanvir Ahmed",
+    "candidate_email": "tanvir.ahmed.eng@example.com",
+    "experience_years": 3.0,
+    "education": "B.Sc. in Software Engineering",
+    "score": 45.7,
+    "tfidf_similarity": 21.5,
+    "weighted_skill_score": 42.9,
+    "experience_score": 60.0,
+    "education_score": 80.0,
+    "matched_skills": [
+      { "skill_name": "Node.js & Express", "weight": 5 },
+      { "skill_name": "PostgreSQL / MySQL", "weight": 4 }
+    ],
+    "missing_skills": [
+      { "skill_name": "React / Frontend Architecture", "weight": 4 },
+      { "skill_name": "REST API & Microservices", "weight": 5 },
+      { "skill_name": "Docker & CI/CD", "weight": 3 }
+    ],
+    "matched_weight": 9,
+    "total_weight": 21,
+    "formula": "0.50*WeightedSkills + 0.20*TFIDF_Cosine + 0.20*Experience + 0.10*Education",
+    "engine": "python-sklearn-tfidf",
+    "evaluated_at": "2026-12-18T10:05:00Z"
+  },
+  {
+    "id": "MTH-1003",
+    "application_id": "APP-2004",
+    "job_posting_id": "JOB-1002",
+    "job_title": "Lead UI/UX Designer",
+    "candidate_name": "Samira Islam",
+    "candidate_email": "samira.ux@example.com",
+    "experience_years": 6.0,
+    "education": "Master in Human-Computer Interaction",
+    "score": 85.4,
+    "tfidf_similarity": 46.5,
+    "weighted_skill_score": 100.0,
+    "experience_score": 85.7,
+    "education_score": 90.0,
+    "matched_skills": [
+      { "skill_name": "Figma & Design Systems", "weight": 5 },
+      { "skill_name": "User Research & Usability Testing", "weight": 4 },
+      { "skill_name": "Wireframing & Prototyping", "weight": 4 },
+      { "skill_name": "HTML & CSS Basics", "weight": 2 }
+    ],
+    "missing_skills": [],
+    "matched_weight": 15,
+    "total_weight": 15,
+    "formula": "0.50*WeightedSkills + 0.20*TFIDF_Cosine + 0.20*Experience + 0.10*Education",
+    "engine": "python-sklearn-tfidf",
+    "evaluated_at": "2026-12-18T10:10:00Z"
+  }
+]
