@@ -115,5 +115,63 @@ const API = {
       method: 'DELETE'
     });
     return await res.json();
+  },
+
+  // AI Job-Match Scoring & Skill Gap Analysis (F5)
+  async getJobMatches(filters = {}) {
+    const params = new URLSearchParams();
+    if (filters.job_posting_id && filters.job_posting_id !== 'All') {
+      params.append('job_posting_id', filters.job_posting_id);
+    }
+    if (filters.min_score !== undefined && filters.min_score !== '') {
+      params.append('min_score', filters.min_score);
+    }
+    if (filters.search) {
+      params.append('search', filters.search);
+    }
+    const res = await fetch(`/api/job-matches?${params.toString()}`);
+    return await res.json();
+  },
+
+  async getJobMatchMetrics() {
+    const res = await fetch('/api/job-matches/metrics');
+    return await res.json();
+  },
+
+  async getMatchCandidates(jobPostingId = 'All') {
+    const params = new URLSearchParams();
+    if (jobPostingId && jobPostingId !== 'All') {
+      params.append('job_posting_id', jobPostingId);
+    }
+    const res = await fetch(`/api/job-matches/candidates?${params.toString()}`);
+    return await res.json();
+  },
+
+  async getJobMatchById(id) {
+    const res = await fetch(`/api/job-matches/${id}`);
+    return await res.json();
+  },
+
+  async evaluateMatch(payload) {
+    const res = await fetch('/api/job-matches/evaluate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  },
+
+  async evaluateAllForJob(jobId) {
+    const res = await fetch(`/api/job-matches/evaluate-job/${encodeURIComponent(jobId)}`, {
+      method: 'POST'
+    });
+    return await res.json();
+  },
+
+  async deleteJobMatch(id) {
+    const res = await fetch(`/api/job-matches/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+    return await res.json();
   }
 };
