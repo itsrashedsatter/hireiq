@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Blind Screening Mode (F7)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕶️</text></svg>">
+  <style>
+    .section-panel {
+      background: #ffffff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.75rem;
+    }
+    .section-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .jobs-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+    .job-toggle-card {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background: var(--neutral-50);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .job-toggle-card.blind-on {
+      background: #faf5ff;
+      border-color: #d8b4fe;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--neutral-300);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: var(--shadow-sm);
+    }
+    .switch input:checked + .slider {
+      background-color: #7c3aed;
+    }
+    .switch input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .cand-header {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .cand-avatar-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-border);
+      flex-shrink: 0;
+    }
+    .cand-avatar-masked {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4c1d95, #7c3aed);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      border: 2px solid #c4b5fd;
+    }
+    .pii-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.8rem;
+    }
+    .pii-grid.masked {
+      background: #faf5ff;
+      border-color: #e9d5ff;
+    }
+    .pii-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--neutral-500);
+    }
+    .pii-val-hidden {
+      display: inline-block;
+      background: #ede9fe;
+      color: #6b21a8;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+    .btn-shortlist {
+      background: var(--success-bg);
+      color: #065f46;
+      border-color: var(--success-border);
+    }
+    .btn-shortlist:hover {
+      background: #d1fae5;
+    }
+    .btn-reveal {
+      background: #faf5ff;
+      color: #6b21a8;
+      border-color: #d8b4fe;
+    }
+    .btn-reveal:hover {
+      background: #f3e8ff;
+    }
+    .actor-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #ffffff;
+      border: 1px solid var(--neutral-300);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-md);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo">
+          <span>⚡</span> Hire<span>IQ</span>
+        </a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-btn">📊 Job Postings (F2)</a>
+        <a href="/requisitions.html" class="nav-btn">📋 Requisitions (F1)</a>
+        <a href="/portal.html" class="nav-btn">🌐 Candidate Portal (F3)</a>
+        <a href="/match-analysis.html" class="nav-btn">🎯 AI Match (F5)</a>
+        <a href="/blind-screening.html" class="nav-btn active">🕶️ Blind Screening (F7)</a>
+        <a href="/email-manager.html" class="nav-btn">✉️ Email (F13)</a>
+        <a href="/audit-logs.html" class="nav-btn">🛡️ Audit Trail (F20)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar" style="background: #7c3aed;">SS</div>
+        <div class="user-info">
+          <span class="user-name">Saad Bin Shadi Srabon</span>
+          <span class="user-role">ID: 24301191 &bull; Sprint 3 (F7)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">🕶️ Blind Screening Mode</h1>
+        <p class="page-subtitle">Per-job bias-free screening: hides candidate name, photo, gender, age, and contact details until shortlisted or manually revealed — with every action audited in F20.</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+        <div class="actor-bar">
+          <label for="screenerActorSelect" style="font-size: 0.78rem; font-weight: 700; color: var(--neutral-600);">Acting As:</label>
+          <select id="screenerActorSelect" class="form-select" style="padding: 0.35rem 0.6rem; font-size: 0.82rem; border: none;"></select>
+        </div>
+        <a href="/audit-logs.html" class="btn-secondary" style="text-decoration: none;">🛡️ View Audit Trail (F20)</a>
+      </div>
+    </div>
+
+    <!-- Metrics Grid -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Blind-Enabled Jobs</span>
+          <span id="metricBlindJobs" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-purple">🕶️</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Protected (Masked)</span>
+          <span id="metricMaskedApps" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">🔒</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Revealed / Visible</span>
+          <span id="metricRevealedApps" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">👁️</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Shortlisted+</span>
+          <span id="metricShortlistedApps" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">⭐</div>
+      </div>
+    </div>
+
+    <!-- Per-Job Blind Screening Toggles -->
+    <section class="section-panel">
+      <div class="section-panel-header">
+        <div>
+          <h2 style="font-size: 1.1rem; font-weight: 800; color: var(--neutral-900);">🎛️ Per-Job Blind Screening Controls</h2>
+          <p style="font-size: 0.82rem; color: var(--neutral-500);">Toggle Blind Screening ON or OFF for each position. Every toggle writes a <code>BLIND_MODE_TOGGLE</code> record to the Audit Trail.</p>
+        </div>
+      </div>
+      <div id="jobsToggleGrid" class="jobs-toggle-grid">
+        <!-- Populated by blind-screening.js -->
+      </div>
+    </section>
+
+    <!-- Screening Queue Filters -->
+    <div class="filter-card">
+      <select id="screenJobFilter" class="filter-select">
+        <option value="All">All Job Postings</option>
+      </select>
+
+      <select id="screenStatusFilter" class="filter-select">
+        <option value="All">All Stages</option>
+        <option value="Applied">Applied</option>
+        <option value="Screening">Screening</option>
+        <option value="Shortlisted">Shortlisted</option>
+        <option value="Interview">Interview</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+
+      <select id="screenMaskFilter" class="filter-select">
+        <option value="all">All Privacy States</option>
+        <option value="masked">🔒 Masked (Blind Active)</option>
+        <option value="revealed">👁️ Revealed / Visible</option>
+      </select>
+    </div>
+
+    <!-- Screening Applications Grid -->
+    <div id="screeningAppsGrid" class="postings-grid">
+      <!-- Populated by blind-screening.js -->
+    </div>
+
+  </main>
+
+  <!-- Manual Reveal Reason Modal -->
+  <div id="revealModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">👁️ Manual Identity Reveal (Audited)</h3>
+        <button id="btnCloseRevealModal" class="btn-close">&times;</button>
+      </div>
+      <form id="revealForm">
+        <input type="hidden" id="revealAppId" value="">
+        <div class="modal-body">
+          <div style="background: #faf5ff; border: 1px solid #d8b4fe; border-radius: var(--radius-md); padding: 0.85rem; font-size: 0.84rem; color: #581c87; margin-bottom: 1rem;">
+            <strong>Compliance Notice:</strong> Manually unmasking this candidate before shortlisting will immediately write an <code>IDENTITY_REVEAL</code> event to the Hiring Audit Trail (F20).
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="revealReason">Justification / Reason for Early Reveal *</label>
+            <textarea id="revealReason" class="form-textarea" rows="3" placeholder="e.g. Verifying work authorization or internal conflict-of-interest check prior to panel review." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelReveal" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Confirm Reveal &amp; Log</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment &amp; Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering &bull; Group 10 &bull; Feature F7: Blind Screening Mode &bull; Saad Bin Shadi Srabon (24301191)</p>
+  </footer>
+
+  <script src="js/blind-screening.js"></script>
+</body>
+</html>

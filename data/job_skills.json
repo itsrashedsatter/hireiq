@@ -96,57 +96,45 @@
     "weight": 3
   },
   {
-    "id": "SKL-1794838668627-1",
+    "id": "SKL-17",
     "job_posting_id": "JOB-1005",
-    "skill_name": "Kubernetes & Docker",
+    "skill_name": "Product Strategy & Roadmapping",
     "weight": 5
   },
   {
-    "id": "SKL-1794838668627-2",
+    "id": "SKL-18",
     "job_posting_id": "JOB-1005",
-    "skill_name": "Terraform & AWS",
-    "weight": 5
-  },
-  {
-    "id": "SKL-1794838668627-3",
-    "job_posting_id": "JOB-1005",
-    "skill_name": "CI/CD Pipelines",
+    "skill_name": "Agile & Scrum Delivery",
     "weight": 4
   },
   {
-    "id": "SKL-1794838984271-1",
-    "job_posting_id": "JOB-1006",
-    "skill_name": "Kubernetes & Docker",
-    "weight": 5
-  },
-  {
-    "id": "SKL-1794838984271-2",
-    "job_posting_id": "JOB-1006",
-    "skill_name": "Terraform & AWS",
-    "weight": 5
-  },
-  {
-    "id": "SKL-1794838984271-3",
-    "job_posting_id": "JOB-1006",
-    "skill_name": "CI/CD Pipelines",
+    "id": "SKL-19",
+    "job_posting_id": "JOB-1005",
+    "skill_name": "Recruitment & SaaS Analytics",
     "weight": 4
   },
   {
-    "id": "SKL-1794839126877-1",
-    "job_posting_id": "JOB-1007",
-    "skill_name": "Kubernetes & Docker",
+    "id": "SKL-20",
+    "job_posting_id": "JOB-1006",
+    "skill_name": "Technical Talent Sourcing",
     "weight": 5
   },
   {
-    "id": "SKL-1794839126877-2",
+    "id": "SKL-21",
+    "job_posting_id": "JOB-1006",
+    "skill_name": "Structured Screening & Compliance",
+    "weight": 4
+  },
+  {
+    "id": "SKL-22",
     "job_posting_id": "JOB-1007",
-    "skill_name": "Terraform & AWS",
+    "skill_name": "HTML5, CSS3 & Modern JavaScript",
     "weight": 5
   },
   {
-    "id": "SKL-1794839126877-3",
+    "id": "SKL-23",
     "job_posting_id": "JOB-1007",
-    "skill_name": "CI/CD Pipelines",
+    "skill_name": "Responsive UI & Accessibility",
     "weight": 4
   }
 ]

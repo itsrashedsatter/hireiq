@@ -1,0 +1,280 @@
+[
+  {
+    "id": "APP-2001",
+    "job_posting_id": "JOB-1001",
+    "candidate_id": "CAN-1001",
+    "candidate_name": "Nadia Rahman",
+    "candidate_email": "nadia.rahman.dev@example.com",
+    "candidate_phone": "+8801711223344",
+    "resume_file_name": "Nadia_Rahman_Senior_FullStack_CV.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 248320,
+    "resume_path": "uploads/resumes/APP-2001_Nadia_Rahman_Senior_FullStack_CV.pdf",
+    "cover_letter": "Over 5.5 years of production experience architecting resilient Node.js microservices, React frontends, and PostgreSQL pipelines. Excited to help scale HireIQ's recruitment workflows.",
+    "status": "Screening",
+    "identity_revealed": false,
+    "revealed_by": null,
+    "revealed_at": null,
+    "reveal_reason": null,
+    "applied_at": "2026-12-02T09:15:00Z",
+    "updated_at": "2026-12-05T14:20:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Nadia Rahman",
+        "timestamp": "2026-12-02T09:15:00Z"
+      },
+      {
+        "status": "Screening",
+        "note": "Moved to anonymous skills and resume screening under Blind Mode.",
+        "updated_by": "Rashed Satter",
+        "timestamp": "2026-12-05T14:20:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2002",
+    "job_posting_id": "JOB-1001",
+    "candidate_id": "CAN-1002",
+    "candidate_name": "Tanvir Ahmed",
+    "candidate_email": "tanvir.ahmed.eng@example.com",
+    "candidate_phone": "+8801812334455",
+    "resume_file_name": "Tanvir_Ahmed_Resume.docx",
+    "resume_mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "resume_size": 164900,
+    "resume_path": "uploads/resumes/APP-2002_Tanvir_Ahmed_Resume.docx",
+    "cover_letter": "Full-stack developer with 3 years of hands-on experience building Express REST APIs, relational MySQL schemas, and agile web modules.",
+    "status": "Applied",
+    "identity_revealed": false,
+    "revealed_by": null,
+    "revealed_at": null,
+    "reveal_reason": null,
+    "applied_at": "2026-12-04T11:30:00Z",
+    "updated_at": "2026-12-04T11:30:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Tanvir Ahmed",
+        "timestamp": "2026-12-04T11:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2003",
+    "job_posting_id": "JOB-1001",
+    "candidate_id": "CAN-1003",
+    "candidate_name": "Farhan Chowdhury",
+    "candidate_email": "farhan.c@example.com",
+    "candidate_phone": "+8801913445566",
+    "resume_file_name": "Farhan_Chowdhury_CV.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 192400,
+    "resume_path": "uploads/resumes/APP-2003_Farhan_Chowdhury_CV.pdf",
+    "cover_letter": "Strong frontend architecture and TypeScript engineering background with solid Node.js API experience.",
+    "status": "Shortlisted",
+    "identity_revealed": true,
+    "revealed_by": "Elena Rostova",
+    "revealed_at": "2026-12-08T10:15:00Z",
+    "reveal_reason": "Auto-revealed upon shortlisting",
+    "applied_at": "2026-12-03T14:20:00Z",
+    "updated_at": "2026-12-08T10:15:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Farhan Chowdhury",
+        "timestamp": "2026-12-03T14:20:00Z"
+      },
+      {
+        "status": "Screening",
+        "note": "Evaluated in blind screening queue.",
+        "updated_by": "Rashed Satter",
+        "timestamp": "2026-12-06T09:00:00Z"
+      },
+      {
+        "status": "Shortlisted",
+        "note": "Shortlisted after merit review; candidate identity automatically revealed.",
+        "updated_by": "Elena Rostova",
+        "timestamp": "2026-12-08T10:15:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2004",
+    "job_posting_id": "JOB-1002",
+    "candidate_id": "CAN-1004",
+    "candidate_name": "Samira Islam",
+    "candidate_email": "samira.ux@example.com",
+    "candidate_phone": "+8801614556677",
+    "resume_file_name": "Samira_Islam_UX_Portfolio_CV.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 312500,
+    "resume_path": "uploads/resumes/APP-2004_Samira_Islam_UX_Portfolio_CV.pdf",
+    "cover_letter": "6 years leading enterprise design systems, usability research, and WCAG-accessible SaaS workflows in Figma.",
+    "status": "Interview",
+    "identity_revealed": true,
+    "revealed_by": "System",
+    "revealed_at": "2026-12-09T11:00:00Z",
+    "reveal_reason": "Blind screening disabled on job posting",
+    "applied_at": "2026-12-05T10:00:00Z",
+    "updated_at": "2026-12-12T15:30:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Samira Islam",
+        "timestamp": "2026-12-05T10:00:00Z"
+      },
+      {
+        "status": "Shortlisted",
+        "note": "Strong portfolio and HCI background.",
+        "updated_by": "Elena Rostova",
+        "timestamp": "2026-12-09T11:00:00Z"
+      },
+      {
+        "status": "Interview",
+        "note": "Panel interview scheduled with Design & Product leads.",
+        "updated_by": "Rashed Satter",
+        "timestamp": "2026-12-12T15:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2005",
+    "job_posting_id": "JOB-1002",
+    "candidate_id": "CAN-1005",
+    "candidate_name": "Rifat Hasan",
+    "candidate_email": "rifat.design@example.com",
+    "candidate_phone": "+8801515667788",
+    "resume_file_name": "Rifat_Hasan_Product_Design.docx",
+    "resume_mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "resume_size": 145000,
+    "resume_path": "uploads/resumes/APP-2005_Rifat_Hasan_Product_Design.docx",
+    "cover_letter": "Product designer specializing in interactive wireframing, mobile e-commerce prototypes, and visual polish.",
+    "status": "Screening",
+    "identity_revealed": false,
+    "revealed_by": null,
+    "revealed_at": null,
+    "reveal_reason": null,
+    "applied_at": "2026-12-07T15:10:00Z",
+    "updated_at": "2026-12-09T16:00:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Rifat Hasan",
+        "timestamp": "2026-12-07T15:10:00Z"
+      },
+      {
+        "status": "Screening",
+        "note": "Under review by Design screening team.",
+        "updated_by": "Rashed Satter",
+        "timestamp": "2026-12-09T16:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2006",
+    "job_posting_id": "JOB-1003",
+    "candidate_id": "CAN-1006",
+    "candidate_name": "Dr. Ayesha Siddiqua",
+    "candidate_email": "ayesha.ai@example.com",
+    "candidate_phone": "+8801716778899",
+    "resume_file_name": "Ayesha_Siddiqua_ML_NLP.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 284100,
+    "resume_path": "uploads/resumes/APP-2006_Ayesha_Siddiqua_ML_NLP.pdf",
+    "cover_letter": "Ph.D. researcher in NLP and Information Extraction with production experience deploying spaCy, PyTorch, and FastAPI inference services.",
+    "status": "Applied",
+    "identity_revealed": false,
+    "revealed_by": null,
+    "revealed_at": null,
+    "reveal_reason": null,
+    "applied_at": "2026-12-10T08:45:00Z",
+    "updated_at": "2026-12-10T08:45:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Dr. Ayesha Siddiqua",
+        "timestamp": "2026-12-10T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2007",
+    "job_posting_id": "JOB-1004",
+    "candidate_id": "CAN-1007",
+    "candidate_name": "Mahmudul Karim",
+    "candidate_email": "mahmud.qa@example.com",
+    "candidate_phone": "+8801817889900",
+    "resume_file_name": "Mahmudul_Karim_QA.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 178200,
+    "resume_path": "uploads/resumes/APP-2007_Mahmudul_Karim_QA.pdf",
+    "cover_letter": "QA Automation engineer skilled in Playwright, Cypress, Jest, and GitHub Actions continuous integration workflows.",
+    "status": "Offer",
+    "identity_revealed": true,
+    "revealed_by": "Elena Rostova",
+    "revealed_at": "2026-11-20T12:00:00Z",
+    "reveal_reason": "Auto-revealed upon shortlisting",
+    "applied_at": "2026-11-01T10:20:00Z",
+    "updated_at": "2026-12-14T16:40:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Mahmudul Karim",
+        "timestamp": "2026-11-01T10:20:00Z"
+      },
+      {
+        "status": "Shortlisted",
+        "note": "Passed initial technical QA assessment.",
+        "updated_by": "Elena Rostova",
+        "timestamp": "2026-11-20T12:00:00Z"
+      },
+      {
+        "status": "Interview",
+        "note": "Completed final automation engineering interview.",
+        "updated_by": "Alex Morgan",
+        "timestamp": "2026-12-01T10:00:00Z"
+      },
+      {
+        "status": "Offer",
+        "note": "Formal offer letter approved and dispatched.",
+        "updated_by": "Elena Rostova",
+        "timestamp": "2026-12-14T16:40:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2008",
+    "job_posting_id": "JOB-1005",
+    "candidate_id": "CAN-1008",
+    "candidate_name": "Tasnim Tabassum",
+    "candidate_email": "tasnim.pm@example.com",
+    "candidate_phone": "+8801718990011",
+    "resume_file_name": "Tasnim_Tabassum_PM_CV.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 215400,
+    "resume_path": "uploads/resumes/APP-2008_Tasnim_Tabassum_PM_CV.pdf",
+    "cover_letter": "Product leader passionate about data-driven HR platforms, transparent hiring analytics, and agile cross-functional execution.",
+    "status": "Applied",
+    "identity_revealed": false,
+    "revealed_by": null,
+    "revealed_at": null,
+    "reveal_reason": null,
+    "applied_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Tasnim Tabassum",
+        "timestamp": "2026-12-12T12:00:00Z"
+      }
+    ]
+  }
+]

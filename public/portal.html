@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Candidate Application Portal (F3)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+  <style>
+    .portal-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      gap: 0.4rem;
+      margin-top: 1.25rem;
+    }
+    .portal-tab-btn {
+      border: none;
+      background: transparent;
+      color: #dbeafe;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .portal-tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .file-upload-box {
+      border: 2px dashed var(--neutral-300);
+      background: var(--neutral-50);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .file-upload-box:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .file-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid var(--success-border);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .alert-box {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .alert-box.show { display: block; }
+    .alert-error {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid var(--danger-border);
+    }
+    .alert-success {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid var(--success-border);
+    }
+    .tracker-card {
+      background: #ffffff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.4rem;
+      margin: 1.25rem 0;
+    }
+    .step-item {
+      text-align: center;
+      padding: 0.55rem 0.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--neutral-100);
+      color: var(--neutral-500);
+      border: 1px solid var(--neutral-200);
+    }
+    .step-item.done {
+      background: var(--success-bg);
+      color: #065f46;
+      border-color: var(--success-border);
+    }
+    .step-item.current {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .step-item.rejected {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border-color: var(--danger-border);
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+    .timeline-item {
+      padding: 0.7rem 0.9rem;
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-200);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+    }
+    .quick-demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
+      align-items: center;
+    }
+    .demo-chip {
+      border: 1px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .demo-chip:hover {
+      background: #dbeafe;
+    }
+    @media (max-width: 720px) {
+      .stepper { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo">
+          <span>⚡</span> Hire<span>IQ</span>
+        </a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-btn">📊 Job Postings (F2)</a>
+        <a href="/requisitions.html" class="nav-btn">📋 Requisitions (F1)</a>
+        <a href="/portal.html" class="nav-btn active">🌐 Candidate Portal (F3)</a>
+        <a href="/match-analysis.html" class="nav-btn">🎯 AI Match (F5)</a>
+        <a href="/blind-screening.html" class="nav-btn">🕶️ Blind Screening (F7)</a>
+        <a href="/email-manager.html" class="nav-btn">✉️ Email (F13)</a>
+        <a href="/audit-logs.html" class="nav-btn">🛡️ Audit Trail (F20)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar" style="background: #0284c7;">SS</div>
+        <div class="user-info">
+          <span class="user-name">Saad Bin Shadi Srabon</span>
+          <span class="user-role">ID: 24301191 &bull; Sprint 1 (F3)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Portal Hero Banner -->
+    <div class="portal-header-banner">
+      <h1 class="portal-title">🌐 Candidate Application Portal</h1>
+      <p class="portal-tagline">Browse open roles filtered by department, location, and job type. Submit your PDF/DOCX resume with duplicate protection, and track real-time application progress.</p>
+      <div class="portal-tabs">
+        <button id="tabBrowse" class="portal-tab-btn active">💼 Browse Open Jobs</button>
+        <button id="tabTrack" class="portal-tab-btn">🔎 Track Application Status</button>
+      </div>
+    </div>
+
+    <!-- Portal KPI Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Open Positions</span>
+          <span id="metricOpenJobs" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">🟢</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Departments Hiring</span>
+          <span id="metricDepartments" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">🏢</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Work Locations</span>
+          <span id="metricLocations" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-purple">📍</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Submitted Applications</span>
+          <span id="metricApplications" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">📄</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: BROWSE OPEN JOBS -->
+    <section id="browseSection">
+      <div class="filter-card">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="portalSearch" class="search-input" placeholder="Search open roles by title, skill, location, or description...">
+        </div>
+
+        <select id="filterDepartment" class="filter-select">
+          <option value="All">All Departments</option>
+        </select>
+
+        <select id="filterLocation" class="filter-select">
+          <option value="All">All Locations</option>
+        </select>
+
+        <select id="filterJobType" class="filter-select">
+          <option value="All">All Job Types</option>
+        </select>
+
+        <button id="btnResetFilters" class="btn-secondary" type="button">Reset</button>
+      </div>
+
+      <div id="portalJobsGrid" class="postings-grid">
+        <!-- Rendered dynamically by portal.js -->
+      </div>
+    </section>
+
+    <!-- TAB 2: TRACK REAL-TIME APPLICATION STATUS -->
+    <section id="trackSection" style="display: none;">
+      <div class="tracker-card">
+        <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--neutral-900); margin-bottom: 0.35rem;">🔎 Real-Time Application Status Tracker</h2>
+        <p style="font-size: 0.875rem; color: var(--neutral-500); margin-bottom: 1rem;">Enter your Application Tracking ID, registered email address, or phone number to view live stage updates.</p>
+
+        <form id="trackForm" style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;">
+          <div class="form-group" style="flex: 1; min-width: 180px;">
+            <label class="form-label" for="trackAppId">Application ID</label>
+            <input type="text" id="trackAppId" class="form-input" placeholder="e.g. APP-2001">
+          </div>
+          <div class="form-group" style="flex: 1; min-width: 210px;">
+            <label class="form-label" for="trackEmail">Email Address</label>
+            <input type="email" id="trackEmail" class="form-input" placeholder="e.g. nadia.rahman.dev@example.com">
+          </div>
+          <div class="form-group" style="flex: 1; min-width: 180px;">
+            <label class="form-label" for="trackPhone">Phone Number</label>
+            <input type="text" id="trackPhone" class="form-input" placeholder="e.g. +8801711223344">
+          </div>
+          <button type="submit" class="btn-primary">Track Status</button>
+        </form>
+
+        <div class="quick-demo-chips">
+          <span style="font-size: 0.78rem; color: var(--neutral-500); font-weight: 600;">Quick Demo Lookup:</span>
+          <button type="button" class="demo-chip" data-track-id="APP-2001">APP-2001 (Screening)</button>
+          <button type="button" class="demo-chip" data-track-id="APP-2003">APP-2003 (Shortlisted)</button>
+          <button type="button" class="demo-chip" data-track-id="APP-2004">APP-2004 (Interview)</button>
+          <button type="button" class="demo-chip" data-track-id="APP-2007">APP-2007 (Offer)</button>
+          <button type="button" class="demo-chip" data-track-email="nadia.rahman.dev@example.com">By Email: nadia.rahman.dev@example.com</button>
+        </div>
+      </div>
+
+      <div id="trackResults">
+        <div class="empty-state">
+          <div class="empty-icon">📬</div>
+          <h3 class="empty-title">Enter Your Tracking Details Above</h3>
+          <p class="empty-text">Search by Application ID, email, or phone number (or click a quick demo chip) to inspect your live recruitment timeline.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Submit Application Modal -->
+  <div id="applyModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 720px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="applyModalTitle" class="modal-title">Apply for Position</h3>
+          <div id="applyModalSubtitle" style="font-size: 0.82rem; color: var(--neutral-500); margin-top: 0.15rem;"></div>
+        </div>
+        <button id="btnCloseApplyModal" class="btn-close">&times;</button>
+      </div>
+
+      <form id="applicationForm">
+        <input type="hidden" id="applyJobId" value="">
+        <div class="modal-body">
+          <div id="applyFormAlert" class="alert-box"></div>
+
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label class="form-label" for="candFullName">Full Name *</label>
+              <input type="text" id="candFullName" class="form-input" placeholder="e.g. Arif Hossain" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="candEmail">Email Address *</label>
+              <input type="email" id="candEmail" class="form-input" placeholder="e.g. arif.hossain@example.com" required>
+              <span class="form-help">Used to prevent duplicate applications &amp; track status.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="candPhone">Phone Number *</label>
+              <input type="tel" id="candPhone" class="form-input" placeholder="e.g. +8801712345678" required>
+              <span class="form-help">Also verified for duplicate application blocking.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="candGender">Gender (Protected in Blind Mode)</label>
+              <select id="candGender" class="form-select">
+                <option value="Prefer not to say">Prefer not to say</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Non-binary">Non-binary</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="candAge">Age (Protected in Blind Mode)</label>
+              <input type="number" id="candAge" class="form-input" min="18" max="75" placeholder="e.g. 26">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="candEducation">Highest Education</label>
+              <input type="text" id="candEducation" class="form-input" placeholder="e.g. B.Sc. in Computer Science (BRACU)">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="candExperience">Years of Experience</label>
+              <input type="number" id="candExperience" class="form-input" min="0" max="45" step="0.5" value="2">
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="candSkills">Key Skills (Comma-separated)</label>
+              <input type="text" id="candSkills" class="form-input" placeholder="e.g. Node.js, React, PostgreSQL, Docker">
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="candResumeFile">Resume Upload (PDF or DOCX, max 5 MB) *</label>
+              <div class="file-upload-box">
+                <input type="file" id="candResumeFile" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+                <div class="form-help" style="margin-top: 0.4rem;">Accepted formats: <strong>.pdf</strong> and <strong>.docx</strong> only.</div>
+                <div id="resumeMetaPreview" style="display: none;"></div>
+              </div>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="candCoverLetter">Cover Letter *</label>
+              <textarea id="candCoverLetter" class="form-textarea" rows="4" placeholder="Summarize why your skills and experience make you a strong fit for this role..." required></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btnCancelApply" class="btn-secondary">Cancel</button>
+          <button type="submit" id="btnSubmitApplication" class="btn-primary">🚀 Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment &amp; Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering &bull; Group 10 &bull; Feature F3: Candidate Application Portal &bull; Saad Bin Shadi Srabon (24301191)</p>
+  </footer>
+
+  <script src="js/portal.js"></script>
+</body>
+</html>

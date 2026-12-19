@@ -5,6 +5,9 @@ const jobPostingRoutes = require('./routes/jobPostingRoutes');
 const requisitionRoutes = require('./routes/requisitionRoutes');
 const jobMatchRoutes = require('./routes/jobMatchRoutes');
 const emailRoutes = require('./routes/emailRoutes');
+const candidatePortalRoutes = require('./routes/candidatePortalRoutes');
+const auditLogRoutes = require('./routes/auditLogRoutes');
+const blindScreeningRoutes = require('./routes/blindScreeningRoutes');
 const JobPosting = require('./models/JobPosting');
 
 const app = express();
@@ -12,8 +15,8 @@ const PORT = process.env.PORT || 8000;
 
 // Middleware
 app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Serve static frontend views
 app.use(express.static(path.join(__dirname, 'public')));
@@ -23,6 +26,9 @@ app.use('/api/job-postings', jobPostingRoutes);
 app.use('/api/requisitions', requisitionRoutes);
 app.use('/api/job-matches', jobMatchRoutes);
 app.use('/api/email', emailRoutes);
+app.use('/api/portal', candidatePortalRoutes);
+app.use('/api/audit-logs', auditLogRoutes);
+app.use('/api/blind-screening', blindScreeningRoutes);
 
 // System Health & Info
 app.get('/api/health', (req, res) => {
@@ -33,8 +39,11 @@ app.get('/api/health', (req, res) => {
     features: [
       { id: 'F1', name: 'Job Requisition & Approval Workflow', author: 'Rashed Satter (24241101)' },
       { id: 'F2', name: 'Job Posting Management', author: 'Rashed Satter (24241101)' },
+      { id: 'F3', name: 'Candidate Application Portal', author: 'Saad Bin Shadi Srabon (24301191)' },
       { id: 'F5', name: 'AI Job-Match Scoring & Skill Gap Analysis', author: 'Rashed Satter (24241101)' },
-      { id: 'F13', name: 'Automated Email Notification Engine', author: 'Mehrab Arefin (22301510)' }
+      { id: 'F7', name: 'Blind Screening Mode', author: 'Saad Bin Shadi Srabon (24301191)' },
+      { id: 'F13', name: 'Automated Email Notification Engine', author: 'Mehrab Arefin (22301510)' },
+      { id: 'F20', name: 'Hiring Audit Trail & Activity Log', author: 'Saad Bin Shadi Srabon (24301191)' }
     ]
   });
 });
@@ -56,14 +65,29 @@ app.get('/requisitions', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'requisitions.html'));
 });
 
+// Serve Candidate Application Portal UI explicitly (F3)
+app.get('/portal', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'portal.html'));
+});
+
 // Serve AI Job-Match Scoring & Skill Gap Analysis UI explicitly (F5)
 app.get('/match-analysis', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'match-analysis.html'));
 });
 
+// Serve Blind Screening Mode UI explicitly (F7)
+app.get('/blind-screening', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'blind-screening.html'));
+});
+
 // Serve Email Management UI explicitly (F13)
 app.get('/email-manager', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'email-manager.html'));
+});
+
+// Serve Hiring Audit Trail & Activity Log UI explicitly (F20)
+app.get('/audit-logs', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'audit-logs.html'));
 });
 
 // Fallback to frontend index
@@ -78,14 +102,20 @@ if (process.env.NODE_ENV !== 'test') {
     console.log(` HireIQ Recruitment Platform Server is running!    `);
     console.log(` Course: CSE470 Software Engineering (BRACU)        `);
     console.log(` Implemented Features:                              `);
-    console.log(`  - F1: Job Requisition Workflow (Rashed Satter)    `);
-    console.log(`  - F2: Job Posting Management (Rashed Satter)      `);
-    console.log(`  - F5: AI Job-Match Scoring (Rashed Satter)        `);
+    console.log(`  - F1:  Job Requisition Workflow (Rashed Satter)   `);
+    console.log(`  - F2:  Job Posting Management (Rashed Satter)     `);
+    console.log(`  - F3:  Candidate Application Portal (Saad Srabon) `);
+    console.log(`  - F5:  AI Job-Match Scoring (Rashed Satter)       `);
+    console.log(`  - F7:  Blind Screening Mode (Saad Srabon)         `);
     console.log(`  - F13: Automated Email Engine (Mehrab Arefin)     `);
+    console.log(`  - F20: Hiring Audit Trail & Log (Saad Srabon)     `);
     console.log(` Local URL: http://localhost:${PORT}                 `);
-    console.log(` Requisitions UI: http://localhost:${PORT}/requisitions.html`);
-    console.log(` Match Analysis UI: http://localhost:${PORT}/match-analysis.html`);
-    console.log(` Email Engine UI: http://localhost:${PORT}/email-manager.html`);
+    console.log(` Candidate Portal UI: http://localhost:${PORT}/portal.html`);
+    console.log(` Blind Screening UI:  http://localhost:${PORT}/blind-screening.html`);
+    console.log(` Audit Trail UI:      http://localhost:${PORT}/audit-logs.html`);
+    console.log(` Requisitions UI:     http://localhost:${PORT}/requisitions.html`);
+    console.log(` Match Analysis UI:   http://localhost:${PORT}/match-analysis.html`);
+    console.log(` Email Engine UI:     http://localhost:${PORT}/email-manager.html`);
     console.log(`====================================================`);
   });
 }

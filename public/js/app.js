@@ -418,9 +418,9 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <div class="card-actions" style="margin-top: 1rem;">
-        <button class="btn-primary btn-apply" style="width: 100%; justify-content: center;" onclick="alert('Candidate Application Portal (Sprint 1 / Member 1 Feature F3) will integrate here to receive applications.')">
+        <a class="btn-primary btn-apply" href="/portal.html?apply=${encodeURIComponent(job.id)}" style="width: 100%; justify-content: center; text-decoration: none;">
           🚀 Apply for this Position
-        </button>
+        </a>
       </div>
     `;
     return card;

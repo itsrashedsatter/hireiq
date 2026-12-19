@@ -16,13 +16,15 @@ function validateApprovedRequisition(requisitionId) {
 // GET /api/job-postings
 exports.getPostings = async (req, res) => {
   try {
-    const { search, status, department, experience_level, source } = req.query;
+    const { search, status, department, experience_level, source, location, job_type } = req.query;
     const postings = JobPosting.findWithFilters({
       search,
       status,
       department,
       experience_level,
-      source
+      source,
+      location,
+      job_type
     });
     return res.status(200).json({
       success: true,
@@ -69,6 +71,8 @@ exports.createPosting = async (req, res) => {
     const {
       title,
       department,
+      location,
+      job_type,
       requisition_id,
       experience_level,
       salary_range,
@@ -76,6 +80,7 @@ exports.createPosting = async (req, res) => {
       deadline,
       status,
       blind_mode,
+      blind_screening,
       description,
       skills
     } = req.body;
@@ -98,6 +103,8 @@ exports.createPosting = async (req, res) => {
     const newPosting = JobPosting.create({
       title,
       department,
+      location,
+      job_type,
       requisition_id,
       experience_level,
       salary_range,
@@ -105,6 +112,7 @@ exports.createPosting = async (req, res) => {
       deadline,
       status,
       blind_mode,
+      blind_screening,
       description,
       skills: Array.isArray(skills) ? skills : []
     });
