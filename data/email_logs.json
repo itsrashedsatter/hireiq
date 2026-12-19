@@ -319,5 +319,24 @@
       "template_name": "Candidate Shortlisted",
       "category": "Candidate"
     }
+  },
+  {
+    "id": "EML-1018",
+    "template_key": "offer_letter",
+    "recipient_email": "imran.product@example.com",
+    "recipient_name": "Imran Mahmud",
+    "subject": "Formal Offer of Employment: Product Manager - Talent Platform at HireIQ Systems",
+    "body_html": "<div style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px; background-color: #ffffff;\">\n  <div style=\"text-align: center; margin-bottom: 24px;\">\n    <h2 style=\"color: #1e3a8a; margin: 0;\">HireIQ Official Employment Offer</h2>\n  </div>\n  <p>Dear <strong>Imran Mahmud</strong>,</p>\n  <p>On behalf of <strong>HireIQ Systems</strong>, we are thrilled to offer you the position of <strong>Product Manager - Talent Platform</strong>!</p>\n  <div style=\"background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 18px; border-radius: 6px; margin: 20px 0;\">\n    <h4 style=\"margin-top: 0; color: #0f172a;\">Offer Summary</h4>\n    <p style=\"margin: 6px 0;\"><strong>Position:</strong> Product Manager - Talent Platform</p>\n    <p style=\"margin: 6px 0;\"><strong>Compensation:</strong> $85,000 - $115,000</p>\n    <p style=\"margin: 6px 0;\"><strong>Anticipated Start Date:</strong> 2027-01-18</p>\n    <p style=\"margin: 6px 0; color: #dc2626;\"><strong>Offer Expiry Date:</strong> 2027-01-02</p>\n  </div>\n  <p>Please review your complete formal contract and accept or decline online through our secure candidate portal:</p>\n  <div style=\"text-align: center; margin: 24px 0;\">\n    <a href=\"http://localhost:8000/offer-response.html?token=dccb9a4b00b82554ae475879edaf83974a85fd44534bcffd\" style=\"background-color: #10b981; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 15px; display: inline-block;\">Review & Respond to Offer</a>\n  </div>\n  <p style=\"font-size: 13px; color: #64748b;\">We look forward to welcoming you to our team.</p>\n</div>",
+    "status": "Sent",
+    "attempts": 1,
+    "max_attempts": 3,
+    "error_message": null,
+    "sent_at": "2026-12-19T16:12:50.437Z",
+    "created_at": "2026-12-19T16:12:50.430Z",
+    "metadata": {
+      "event": "offer_dispatched",
+      "template_name": "Formal Offer of Employment",
+      "category": "Offers"
+    }
   }
 ]

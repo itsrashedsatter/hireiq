@@ -276,5 +276,165 @@
         "timestamp": "2026-12-12T12:00:00Z"
       }
     ]
+  },
+  {
+    "id": "APP-2009",
+    "job_posting_id": "JOB-1001",
+    "candidate_id": "CAN-1009",
+    "candidate_name": "Rafiqul Islam",
+    "candidate_email": "rafiqul.fullstack@example.com",
+    "candidate_phone": "+8801719112233",
+    "resume_file_name": "Rafiqul_Islam_FullStack_CV.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 265000,
+    "resume_path": "uploads/resumes/APP-2009_Rafiqul_Islam_FullStack_CV.pdf",
+    "cover_letter": "Senior full-stack architect experienced with Node.js microservices, React systems, and PostgreSQL performance tuning.",
+    "status": "Offer",
+    "identity_revealed": true,
+    "revealed_by": "Elena Rostova",
+    "revealed_at": "2026-12-10T10:00:00Z",
+    "reveal_reason": "Auto-revealed upon shortlisting",
+    "applied_at": "2026-11-25T09:00:00Z",
+    "updated_at": "2026-12-17T10:15:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Rafiqul Islam",
+        "timestamp": "2026-11-25T09:00:00Z"
+      },
+      {
+        "status": "Shortlisted",
+        "note": "Passed blind screening with top engineering scores.",
+        "updated_by": "Elena Rostova",
+        "timestamp": "2026-12-10T10:00:00Z"
+      },
+      {
+        "status": "Offer",
+        "note": "Cleared final engineering panel; offer drafted for HR approval.",
+        "updated_by": "Rashed Satter",
+        "timestamp": "2026-12-17T10:15:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2010",
+    "job_posting_id": "JOB-1003",
+    "candidate_id": "CAN-1010",
+    "candidate_name": "Nusrat Jahan",
+    "candidate_email": "nusrat.ml@example.com",
+    "candidate_phone": "+8801819223344",
+    "resume_file_name": "Nusrat_Jahan_ML_CV.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 241000,
+    "resume_path": "uploads/resumes/APP-2010_Nusrat_Jahan_ML_CV.pdf",
+    "cover_letter": "ML engineer specializing in production NLP pipelines, PyTorch fine-tuning, and FastAPI model serving.",
+    "status": "Hired",
+    "identity_revealed": true,
+    "revealed_by": "Elena Rostova",
+    "revealed_at": "2026-12-05T11:00:00Z",
+    "reveal_reason": "Auto-revealed upon shortlisting",
+    "applied_at": "2026-11-26T10:30:00Z",
+    "updated_at": "2026-12-15T14:20:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Nusrat Jahan",
+        "timestamp": "2026-11-26T10:30:00Z"
+      },
+      {
+        "status": "Offer",
+        "note": "Offer OFR-1003 approved and sent to candidate.",
+        "updated_by": "Elena Rostova",
+        "timestamp": "2026-12-12T09:30:00Z"
+      },
+      {
+        "status": "Hired",
+        "note": "Candidate accepted formal employment offer (OFR-1003).",
+        "updated_by": "Nusrat Jahan",
+        "timestamp": "2026-12-15T14:20:00Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2011",
+    "job_posting_id": "JOB-1005",
+    "candidate_id": "CAN-1011",
+    "candidate_name": "Imran Mahmud",
+    "candidate_email": "imran.product@example.com",
+    "candidate_phone": "+8801919334455",
+    "resume_file_name": "Imran_Mahmud_PM.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 220500,
+    "resume_path": "uploads/resumes/APP-2011_Imran_Mahmud_PM.pdf",
+    "cover_letter": "Product leader with 6.5 years launching B2B analytics and workflow SaaS applications.",
+    "status": "Hired",
+    "identity_revealed": true,
+    "revealed_by": "Elena Rostova",
+    "revealed_at": "2026-11-28T09:00:00Z",
+    "reveal_reason": "Auto-revealed upon shortlisting",
+    "applied_at": "2026-11-20T08:00:00Z",
+    "updated_at": "2026-12-19T16:13:41.657Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Imran Mahmud",
+        "timestamp": "2026-11-20T08:00:00Z"
+      },
+      {
+        "status": "Offer",
+        "note": "Extended initial offer OFR-1004.",
+        "updated_by": "Elena Rostova",
+        "timestamp": "2026-12-01T10:00:00Z"
+      },
+      {
+        "status": "Hired",
+        "note": "Candidate accepted formal employment offer (OFR-1005).",
+        "updated_by": "Imran Mahmud",
+        "timestamp": "2026-12-19T16:13:41.657Z"
+      }
+    ]
+  },
+  {
+    "id": "APP-2012",
+    "job_posting_id": "JOB-1006",
+    "candidate_id": "CAN-1012",
+    "candidate_name": "Saima Akter",
+    "candidate_email": "saima.ta@example.com",
+    "candidate_phone": "+8801619445566",
+    "resume_file_name": "Saima_Akter_HR_CV.pdf",
+    "resume_mime_type": "application/pdf",
+    "resume_size": 198400,
+    "resume_path": "uploads/resumes/APP-2012_Saima_Akter_HR_CV.pdf",
+    "cover_letter": "Talent acquisition specialist experienced in high-volume technical recruiting and compliant screening workflows.",
+    "status": "Offer",
+    "identity_revealed": true,
+    "revealed_by": "Rashed Satter",
+    "revealed_at": "2026-12-14T11:00:00Z",
+    "reveal_reason": "Blind screening disabled on job posting",
+    "applied_at": "2026-12-09T11:00:00Z",
+    "updated_at": "2026-12-18T09:30:00Z",
+    "status_history": [
+      {
+        "status": "Applied",
+        "note": "Application submitted via HireIQ Candidate Portal.",
+        "updated_by": "Saima Akter",
+        "timestamp": "2026-12-09T11:00:00Z"
+      },
+      {
+        "status": "Interview",
+        "note": "Completed final HR leadership interview.",
+        "updated_by": "Elena Rostova",
+        "timestamp": "2026-12-15T14:00:00Z"
+      },
+      {
+        "status": "Offer",
+        "note": "Selected for offer stage; ready for Recruiter to draft formal offer letter.",
+        "updated_by": "Rashed Satter",
+        "timestamp": "2026-12-18T09:30:00Z"
+      }
+    ]
   }
 ]

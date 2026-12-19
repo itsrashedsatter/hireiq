@@ -130,5 +130,29 @@
     "old_value": "Enabled",
     "new_value": "Disabled",
     "details": "Blind Screening Mode disabled for Talent Acquisition Specialist."
+  },
+  {
+    "id": "AUD-1012",
+    "action": "OFFER_APPROVAL",
+    "user": "Elena Rostova",
+    "user_id": "USR-102",
+    "role": "HR Manager",
+    "timestamp": "2026-12-19T16:12:50.426Z",
+    "target": "Offer OFR-1005 (APP-2011 - Product Manager - Talent Platform)",
+    "old_value": "Pending Approval",
+    "new_value": "Approved ($85,000 - $115,000)",
+    "details": "Approved offer for Imran Mahmud; secure response link issued (expires 2027-01-02)."
+  },
+  {
+    "id": "AUD-1013",
+    "action": "STAGE_CHANGE",
+    "user": "Imran Mahmud",
+    "user_id": null,
+    "role": "Candidate",
+    "timestamp": "2026-12-19T16:13:41.660Z",
+    "target": "Application APP-2011 (JOB-1005)",
+    "old_value": "Offer",
+    "new_value": "Hired",
+    "details": "Offer OFR-1005 accepted by candidate via secure response link."
   }
 ]

@@ -6,12 +6,13 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node test/test_f1.js && node test/test_f2.js && node test/test_f3.js && node test/test_f5.js && node test/test_f7.js && node test/test_f13.js && node test/test_f20.js",
+    "test": "node test/test_f1.js && node test/test_f2.js && node test/test_f3.js && node test/test_f5.js && node test/test_f7.js && node test/test_f12.js && node test/test_f13.js && node test/test_f20.js",
     "test:f1": "node test/test_f1.js",
     "test:f2": "node test/test_f2.js",
     "test:f3": "node test/test_f3.js",
     "test:f5": "node test/test_f5.js",
     "test:f7": "node test/test_f7.js",
+    "test:f12": "node test/test_f12.js",
     "test:f13": "node test/test_f13.js",
     "test:f20": "node test/test_f20.js"
   },
@@ -33,7 +34,8 @@
   ],
   "license": "ISC",
   "dependencies": {
+    "cors": "^2.8.5",
     "express": "^4.19.2",
-    "cors": "^2.8.5"
+    "pdfkit": "^0.21.0"
   }
 }

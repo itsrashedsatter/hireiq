@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Offer Letter Generation &amp; Response Tracking (F12)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
+  <style>
+    .role-switcher {
+      display: inline-flex;
+      background: var(--neutral-100);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--neutral-200);
+      gap: 0.35rem;
+    }
+    .role-pill {
+      border: none;
+      background: transparent;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--neutral-600);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .role-pill.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .status-pending { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .dot-pending { background: #eab308; }
+    .status-approved { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .dot-approved { background: #2563eb; }
+    .status-accepted { background: var(--success-bg); color: #065f46; border: 1px solid var(--success-border); }
+    .dot-accepted { background: #10b981; }
+    .status-declined { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .dot-declined { background: #f97316; }
+    .status-rejected { background: var(--danger-bg); color: #991b1b; border: 1px solid var(--danger-border); }
+    .dot-rejected { background: #ef4444; }
+    .status-expired { background: var(--neutral-100); color: var(--neutral-600); border: 1px solid var(--neutral-300); }
+    .dot-expired { background: #64748b; }
+
+    .terms-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: 0.8rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.82rem;
+    }
+    .terms-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--neutral-500);
+    }
+    .terms-val {
+      font-weight: 700;
+      color: var(--neutral-900);
+    }
+    .callout-box {
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      margin-bottom: 0.85rem;
+    }
+    .callout-danger {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid var(--danger-border);
+    }
+    .callout-info {
+      background: var(--primary-light);
+      color: #1e40af;
+      border: 1px solid var(--primary-border);
+    }
+    .callout-success {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid var(--success-border);
+    }
+    .btn-approve {
+      background: var(--success-bg);
+      color: #065f46;
+      border-color: var(--success-border);
+    }
+    .btn-approve:hover {
+      background: #d1fae5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo">
+          <span>⚡</span> Hire<span>IQ</span>
+        </a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-btn">📊 Job Postings (F2)</a>
+        <a href="/requisitions.html" class="nav-btn">📋 Requisitions (F1)</a>
+        <a href="/portal.html" class="nav-btn">🌐 Portal (F3)</a>
+        <a href="/match-analysis.html" class="nav-btn">🎯 AI Match (F5)</a>
+        <a href="/blind-screening.html" class="nav-btn">🕶️ Blind (F7)</a>
+        <a href="/offers" class="nav-btn active">📄 Offers (F12)</a>
+        <a href="/email-manager.html" class="nav-btn">✉️ Email (F13)</a>
+        <a href="/audit-logs.html" class="nav-btn">🛡️ Audit (F20)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar" style="background: #1d4ed8;">SS</div>
+        <div class="user-info">
+          <span class="user-name">Saad Bin Shadi Srabon</span>
+          <span class="user-role">ID: 24301191 &bull; Sprint 4 (F12)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">📄 Offer Letter Generation &amp; Response Tracking</h1>
+        <p class="page-subtitle">Recruiters draft formal offers for Offer-stage candidates; HR Managers approve/reject with audit logging, PDF generation, email dispatch, and secure candidate response links.</p>
+      </div>
+      <div style="display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap;">
+        <div class="role-switcher" title="Switch active workspace role">
+          <button id="roleRecruiter" class="role-pill active" type="button">👔 Recruiter View</button>
+          <button id="roleHR" class="role-pill" type="button">🛡️ HR Manager View</button>
+        </div>
+        <button id="btnOpenDraftModal" class="btn-primary" type="button">
+          <span>➕</span> Draft New Offer
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Total Offers</span>
+          <span id="metricTotalOffers" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">📄</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Pending Approval</span>
+          <span id="metricPendingOffers" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">⏳</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Approved / Sent</span>
+          <span id="metricApprovedOffers" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-purple">📨</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Accepted (Hired)</span>
+          <span id="metricAcceptedOffers" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">🎉</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Declined / Rejected / Exp</span>
+          <span id="metricClosedOffers" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-red">🛑</div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-card">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="offerSearchInput" class="search-input" placeholder="Search by offer ID, candidate, role, department, or salary...">
+      </div>
+
+      <select id="offerStatusFilter" class="filter-select">
+        <option value="All">All Offer Statuses</option>
+        <option value="Pending Approval">Pending Approval</option>
+        <option value="Approved">Approved (Awaiting Candidate)</option>
+        <option value="Accepted">Accepted</option>
+        <option value="Declined">Declined</option>
+        <option value="Rejected">Rejected (HR)</option>
+        <option value="Expired">Expired</option>
+      </select>
+    </div>
+
+    <!-- Offer Letters Grid -->
+    <div id="offersGrid" class="postings-grid">
+      <!-- Dynamically rendered by offers.js -->
+    </div>
+
+  </main>
+
+  <!-- Draft New Offer Modal (Recruiter) -->
+  <div id="draftOfferModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 class="modal-title">➕ Draft Formal Offer Letter</h3>
+        <button id="btnCloseDraftModal" class="btn-close">&times;</button>
+      </div>
+      <form id="draftOfferForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label class="form-label" for="offerAppSelect">Offer-Stage Application *</label>
+              <select id="offerAppSelect" class="form-select" required>
+                <option value="">-- Select an application in Offer stage --</option>
+              </select>
+              <span class="form-help">Only applications currently in the <strong>Offer</strong> stage are eligible.</span>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="offerRole">Offered Role / Job Title *</label>
+              <input type="text" id="offerRole" class="form-input" placeholder="e.g. Senior Full Stack Engineer" required>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="offerSalary">Compensation / Salary Package *</label>
+              <input type="text" id="offerSalary" class="form-input" placeholder="e.g. $110,000 / year" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="offerStartDate">Proposed Start Date *</label>
+              <input type="date" id="offerStartDate" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="offerExpiryDate">Offer Expiry Date *</label>
+              <input type="date" id="offerExpiryDate" class="form-input" required>
+              <span class="form-help">Candidate link automatically blocks responses after this date.</span>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="offerCreatedBy">Drafted By (Recruiter)</label>
+              <input type="text" id="offerCreatedBy" class="form-input" value="Rashed Satter" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelDraft" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Submit for HR Approval</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HR Manager Rejection Modal -->
+  <div id="rejectOfferModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">✖️ Reject Pending Offer</h3>
+        <button id="btnCloseRejectModal" class="btn-close">&times;</button>
+      </div>
+      <form id="rejectOfferForm">
+        <input type="hidden" id="rejectOfferId" value="">
+        <div class="modal-body">
+          <p style="font-size: 0.85rem; color: var(--neutral-600); margin-bottom: 1rem;">
+            Rejecting this offer requires a clear reason and will be recorded in the Hiring Audit Trail (F20).
+          </p>
+          <div class="form-group">
+            <label class="form-label" for="rejectReasonInput">Mandatory Rejection Reason *</label>
+            <textarea id="rejectReasonInput" class="form-textarea" rows="3" placeholder="e.g. Compensation exceeds approved requisition budget band." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelReject" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary" style="background: var(--danger);">Confirm Rejection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment &amp; Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering &bull; Group 10 &bull; Feature F12: Offer Letter Generation &amp; Response Tracking &bull; Saad Bin Shadi Srabon (24301191)</p>
+  </footer>
+
+  <script src="js/offers.js"></script>
+</body>
+</html>

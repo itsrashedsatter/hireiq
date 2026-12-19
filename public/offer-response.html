@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Candidate Offer Review &amp; Response</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✉️</text></svg>">
+  <style>
+    .response-shell {
+      max-width: 780px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      width: 100%;
+    }
+    .offer-letter-card {
+      background: #ffffff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .offer-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 2rem;
+    }
+    .offer-body {
+      padding: 2rem;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .summary-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-weight: 700;
+      color: var(--neutral-500);
+    }
+    .summary-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+      margin-top: 0.15rem;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--neutral-200);
+      align-items: center;
+    }
+    .btn-accept {
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.6rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-accept:hover { background: #059669; }
+    .btn-decline {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-decline:hover { background: var(--danger-bg); }
+    .state-banner {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 1.25rem;
+    }
+    .state-success { background: var(--success-bg); color: #065f46; border: 1px solid var(--success-border); }
+    .state-danger { background: var(--danger-bg); color: #991b1b; border: 1px solid var(--danger-border); }
+    .state-warning { background: var(--warning-bg); color: #92400e; border: 1px solid var(--warning-border); }
+    @media (max-width: 640px) {
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo">
+          <span>⚡</span> Hire<span>IQ</span>
+        </a>
+        <span class="badge-course">Official Candidate Offer Portal</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/portal.html" class="nav-btn">🌐 Candidate Portal (F3)</a>
+        <a href="/offers" class="nav-btn">📄 Offer Management (F12)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="response-shell">
+    <div id="offerContainer" class="offer-letter-card">
+      <div style="padding: 3rem; text-align: center; color: var(--neutral-500);">
+        Loading your formal employment offer...
+      </div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; Secure Candidate Offer Response Portal (F12)</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('offerContainer');
+      const params = new URLSearchParams(window.location.search);
+      const token = (params.get('token') || '').trim();
+
+      if (!token) {
+        renderError('Missing Offer Token', 'Please open the full secure offer link sent to your email address.');
+        return;
+      }
+
+      loadOffer();
+
+      async function loadOffer() {
+        try {
+          const res = await fetch(`/api/offers/respond/${encodeURIComponent(token)}`);
+          const json = await res.json();
+          if (!res.ok || !json.success) {
+            renderError('Invalid Offer Link', json.message || 'This offer link could not be verified.');
+            return;
+          }
+          renderOffer(json.data);
+        } catch (err) {
+          renderError('Connection Error', 'Unable to load offer details right now. Please try again shortly.');
+        }
+      }
+
+      function renderError(title, message) {
+        container.innerHTML = `
+          <div style="padding: 3rem 2rem; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 0.75rem;">🔒</div>
+            <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--neutral-900);">${escapeHtml(title)}</h2>
+            <p style="color: var(--neutral-600); margin-top: 0.5rem; max-width: 480px; margin-inline: auto;">${escapeHtml(message)}</p>
+            <div style="margin-top: 1.5rem;">
+              <a href="/portal.html" class="btn-primary" style="text-decoration: none;">Return to Candidate Portal</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderOffer(offer) {
+        let statusBannerHtml = '';
+        if (offer.status === 'Accepted') {
+          statusBannerHtml = `
+            <div class="state-banner state-success">
+              🎉 <strong>Offer Accepted!</strong> Welcome to HireIQ, ${escapeHtml(offer.candidate_name)}. Your application status has been updated to <strong>Hired</strong>.
+            </div>
+          `;
+        } else if (offer.status === 'Declined') {
+          statusBannerHtml = `
+            <div class="state-banner state-warning">
+              Offer Declined on ${formatDateTime(offer.responded_at)}. Thank you for your time and interest in HireIQ.
+            </div>
+          `;
+        } else if (!offer.can_respond) {
+          statusBannerHtml = `
+            <div class="state-banner state-danger">
+              ⚠️ ${escapeHtml(offer.blocked_reason || 'This offer is no longer open for response.')}
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="offer-banner">
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #bfdbfe;">
+              Formal Employment Offer &bull; ${escapeHtml(offer.id)}
+            </div>
+            <h1 style="font-size: 1.75rem; font-weight: 800; margin-top: 0.3rem;">${escapeHtml(offer.role)}</h1>
+            <p style="color: #dbeafe; margin-top: 0.35rem; font-size: 0.95rem;">
+              Prepared for <strong>${escapeHtml(offer.candidate_name)}</strong> (${escapeHtml(offer.candidate_email)})
+            </p>
+          </div>
+
+          <div class="offer-body">
+            <p style="font-size: 0.95rem; color: var(--neutral-700); line-height: 1.6;">
+              Dear <strong>${escapeHtml(offer.candidate_name)}</strong>, we are delighted to extend this formal offer of employment for the <strong>${escapeHtml(offer.role)}</strong> role in our <strong>${escapeHtml(offer.department)}</strong> department. Please review the employment summary below and download your official PDF offer letter before submitting your decision.
+            </p>
+
+            <div class="summary-grid">
+              <div><div class="summary-label">Offered Position</div><div class="summary-value">${escapeHtml(offer.role)}</div></div>
+              <div><div class="summary-label">Annual Compensation</div><div class="summary-value" style="color: var(--primary);">${escapeHtml(offer.salary)}</div></div>
+              <div><div class="summary-label">Department &amp; Type</div><div class="summary-value">${escapeHtml(offer.department)} &bull; ${escapeHtml(offer.job_type)}</div></div>
+              <div><div class="summary-label">Work Location</div><div class="summary-value">${escapeHtml(offer.location)}</div></div>
+              <div><div class="summary-label">Proposed Start Date</div><div class="summary-value">${escapeHtml(offer.start_date)}</div></div>
+              <div><div class="summary-label">Offer Expiry Date</div><div class="summary-value" style="color: #b91c1c;">${escapeHtml(offer.expiry_date)}</div></div>
+              <div><div class="summary-label">Approved By</div><div class="summary-value">${escapeHtml(offer.approved_by || 'HR Leadership')}</div></div>
+              <div><div class="summary-label">Current Status</div><div class="summary-value">${escapeHtml(offer.status)}</div></div>
+            </div>
+
+            ${statusBannerHtml}
+
+            <div class="action-bar">
+              <a href="${escapeHtml(offer.pdf_url)}" class="btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                📥 Download PDF Offer Letter
+              </a>
+
+              ${offer.can_respond
+                ? `<button type="button" id="btnAcceptOffer" class="btn-accept" style="margin-left: auto;">✅ Accept Offer</button>
+                   <button type="button" id="btnDeclineOffer" class="btn-decline">✖️ Decline Offer</button>`
+                : ''}
+            </div>
+          </div>
+        `;
+
+        const acceptBtn = document.getElementById('btnAcceptOffer');
+        if (acceptBtn) {
+          acceptBtn.addEventListener('click', () => submitDecision('Accepted'));
+        }
+        const declineBtn = document.getElementById('btnDeclineOffer');
+        if (declineBtn) {
+          declineBtn.addEventListener('click', () => submitDecision('Declined'));
+        }
+      }
+
+      async function submitDecision(decision) {
+        const verb = decision === 'Accepted' ? 'accept' : 'decline';
+        if (!confirm(`Are you sure you want to ${verb} this employment offer? This action cannot be undone.`)) {
+          return;
+        }
+
+        try {
+          const res = await fetch(`/api/offers/respond/${encodeURIComponent(token)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ decision })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.success) {
+            showToast(json.message || 'Could not record response', 'error');
+            await loadOffer();
+            return;
+          }
+
+          showToast(json.message, decision === 'Accepted' ? 'success' : 'info');
+          await loadOffer();
+        } catch (err) {
+          showToast('Network error submitting response', 'error');
+        }
+      }
+
+      function formatDateTime(iso) {
+        if (!iso) return 'N/A';
+        const d = new Date(iso);
+        return Number.isNaN(d.getTime()) ? iso : d.toLocaleString();
+      }
+
+      function showToast(message, type = 'info') {
+        const tc = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.textContent = message;
+        tc.appendChild(toast);
+        setTimeout(() => toast.remove(), 4000);
+      }
+
+      function escapeHtml(str) {
+        if (!str && str !== 0) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+    });
+  </script>
+</body>
+</html>
