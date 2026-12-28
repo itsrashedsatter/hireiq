@@ -9,6 +9,7 @@ const candidatePortalRoutes = require('./routes/candidatePortalRoutes');
 const auditLogRoutes = require('./routes/auditLogRoutes');
 const blindScreeningRoutes = require('./routes/blindScreeningRoutes');
 const offerLetterRoutes = require('./routes/offerLetterRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
 const JobPosting = require('./models/JobPosting');
 const OfferLetter = require('./models/OfferLetter');
 
@@ -32,6 +33,7 @@ app.use('/api/portal', candidatePortalRoutes);
 app.use('/api/audit-logs', auditLogRoutes);
 app.use('/api/blind-screening', blindScreeningRoutes);
 app.use('/api/offers', offerLetterRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 // System Health & Info
 app.get('/api/health', (req, res) => {
@@ -47,6 +49,7 @@ app.get('/api/health', (req, res) => {
       { id: 'F7', name: 'Blind Screening Mode', author: 'Saad Bin Shadi Srabon (24301191)' },
       { id: 'F12', name: 'Offer Letter Generation & Offer Response Tracking', author: 'Saad Bin Shadi Srabon (24301191)' },
       { id: 'F13', name: 'Automated Email Notification Engine', author: 'Mehrab Arefin (22301510)' },
+      { id: 'F17', name: 'Recruiter Dashboard & Pending-Action Alerts', author: 'Saad Bin Shadi Srabon (24301191)' },
       { id: 'F20', name: 'Hiring Audit Trail & Activity Log', author: 'Saad Bin Shadi Srabon (24301191)' }
     ]
   });
@@ -106,6 +109,11 @@ app.get('/audit-logs', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'audit-logs.html'));
 });
 
+// Serve Recruiter Dashboard & Pending-Action Alerts UI explicitly (F17)
+app.get('/dashboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
+});
+
 // Fallback to frontend index
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -125,8 +133,10 @@ if (process.env.NODE_ENV !== 'test') {
     console.log(`  - F7:  Blind Screening Mode (Saad Srabon)         `);
     console.log(`  - F12: Offer Letter & Response (Saad Srabon)      `);
     console.log(`  - F13: Automated Email Engine (Mehrab Arefin)     `);
+    console.log(`  - F17: Recruiter Dashboard & Alerts (Saad Srabon) `);
     console.log(`  - F20: Hiring Audit Trail & Log (Saad Srabon)     `);
     console.log(` Local URL: http://localhost:${PORT}                 `);
+    console.log(` Recruiter Dashboard: http://localhost:${PORT}/dashboard`);
     console.log(` Candidate Portal UI: http://localhost:${PORT}/portal.html`);
     console.log(` Blind Screening UI:  http://localhost:${PORT}/blind-screening.html`);
     console.log(` Offer Letters UI:    http://localhost:${PORT}/offers.html`);

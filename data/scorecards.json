@@ -1,0 +1,34 @@
+[
+  {
+    "id": "SCR-1001",
+    "interview_id": "INT-1006",
+    "application_id": "APP-2009",
+    "job_posting_id": "JOB-1001",
+    "interviewer_name": "Alex Morgan",
+    "technical_score": 5,
+    "communication_score": 4,
+    "problem_solving_score": 5,
+    "culture_fit_score": 4,
+    "overall_score": 4.5,
+    "recommendation": "Strong Hire",
+    "notes": "Excellent architecture depth across Node.js microservices and PostgreSQL optimization.",
+    "status": "Submitted",
+    "submitted_at": "2026-12-22T17:30:00Z"
+  },
+  {
+    "id": "SCR-1002",
+    "interview_id": "INT-1005",
+    "application_id": "APP-2005",
+    "job_posting_id": "JOB-1002",
+    "interviewer_name": "Elena Rostova",
+    "technical_score": null,
+    "communication_score": null,
+    "problem_solving_score": null,
+    "culture_fit_score": null,
+    "overall_score": null,
+    "recommendation": null,
+    "notes": "Draft notes started; awaiting final rubric scores and hiring recommendation.",
+    "status": "Draft",
+    "submitted_at": null
+  }
+]

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Recruiter Dashboard &amp; Pending-Action Alerts (F17)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+  <style>
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--neutral-100);
+      color: var(--neutral-600);
+      border: 1px solid var(--neutral-200);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .quick-links-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-links-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--neutral-500);
+      margin-right: 0.25rem;
+    }
+
+    .quick-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--neutral-300);
+      color: var(--neutral-700);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .quick-link-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Section Panels */
+    .dashboard-panel {
+      background: #ffffff;
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid var(--neutral-200);
+      background: var(--neutral-50);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel-body {
+      padding: 1.25rem 1.35rem;
+    }
+
+    /* Alert Category Summary Pills */
+    .alert-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .alert-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .alert-filter-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-filter-pill.active-pill {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .pill-overdue {
+      background: var(--warning-bg);
+      color: #92400e;
+      border-color: var(--warning-border);
+    }
+
+    .pill-scorecard {
+      background: #f5f3ff;
+      color: #6b21a8;
+      border-color: #ddd6fe;
+    }
+
+    .pill-offer {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border-color: var(--danger-border);
+    }
+
+    .pill-all {
+      background: var(--neutral-100);
+      color: var(--neutral-700);
+      border-color: var(--neutral-300);
+    }
+
+    /* Alert List Cards */
+    .alerts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .alert-item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--neutral-200);
+      border-left: 4px solid var(--neutral-400);
+      background: #ffffff;
+      flex-wrap: wrap;
+    }
+
+    .alert-item-card.type-overdue_applications {
+      border-left-color: var(--warning);
+      background: #fffdf7;
+    }
+
+    .alert-item-card.type-pending_scorecards {
+      border-left-color: #7c3aed;
+      background: #fcfaff;
+    }
+
+    .alert-item-card.type-expiring_offers {
+      border-left-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .alert-main {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .alert-badges-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .severity-badge {
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .sev-critical {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .sev-high {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .sev-medium {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .cat-badge {
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .cat-overdue_applications {
+      background: var(--warning-bg);
+      color: #92400e;
+      border: 1px solid var(--warning-border);
+    }
+
+    .cat-pending_scorecards {
+      background: #f5f3ff;
+      color: #6b21a8;
+      border: 1px solid #ddd6fe;
+    }
+
+    .cat-expiring_offers {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid var(--danger-border);
+    }
+
+    .alert-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+      margin-bottom: 0.25rem;
+    }
+
+    .alert-message {
+      font-size: 0.84rem;
+      color: var(--neutral-600);
+      margin-bottom: 0.45rem;
+    }
+
+    .alert-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .alert-action-link {
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* Two-column Dashboard Layout */
+    .dashboard-split {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .dashboard-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Data Table (consistent with audit-logs.html) */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    .dashboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .dashboard-table th {
+      text-align: left;
+      padding: 0.78rem 1rem;
+      background: var(--neutral-100);
+      color: var(--neutral-600);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--neutral-200);
+      white-space: nowrap;
+    }
+
+    .dashboard-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--neutral-200);
+      color: var(--neutral-800);
+      vertical-align: middle;
+    }
+
+    .dashboard-table tbody tr:hover {
+      background: var(--neutral-50);
+    }
+
+    .num-cell {
+      font-weight: 700;
+      color: var(--neutral-900);
+      text-align: center;
+    }
+
+    .progress-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 105px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--neutral-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+    }
+
+    /* Today's Interviews List */
+    .interview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .interview-card {
+      border: 1px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      background: var(--neutral-50);
+    }
+
+    .interview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .interview-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 0.2rem 0.58rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .interview-candidate {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+    }
+
+    .interview-role {
+      font-size: 0.82rem;
+      color: var(--neutral-600);
+      margin-bottom: 0.45rem;
+    }
+
+    .interview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--neutral-600);
+    }
+
+    .status-scheduled {
+      background: var(--primary-light);
+      color: #1d4ed8;
+      border: 1px solid var(--primary-border);
+    }
+
+    .status-rescheduled {
+      background: var(--warning-bg);
+      color: #92400e;
+      border: 1px solid var(--warning-border);
+    }
+
+    .status-completed {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid var(--success-border);
+    }
+
+    .panel-empty {
+      text-align: center;
+      padding: 2.25rem 1rem;
+      color: var(--neutral-500);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo">
+          <span>⚡</span> Hire<span>IQ</span>
+        </a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/dashboard" class="nav-btn active">📈 Dashboard (F17)</a>
+        <a href="/" class="nav-btn">📊 Job Postings (F2)</a>
+        <a href="/requisitions.html" class="nav-btn">📋 Requisitions (F1)</a>
+        <a href="/portal.html" class="nav-btn">🌐 Portal (F3)</a>
+        <a href="/match-analysis.html" class="nav-btn">🎯 AI Match (F5)</a>
+        <a href="/blind-screening.html" class="nav-btn">🕶️ Blind (F7)</a>
+        <a href="/offers" class="nav-btn">📄 Offers (F12)</a>
+        <a href="/email-manager.html" class="nav-btn">✉️ Email (F13)</a>
+        <a href="/audit-logs.html" class="nav-btn">🛡️ Audit (F20)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar" style="background: #2563eb;">SS</div>
+        <div class="user-info">
+          <span class="user-name">Saad Bin Shadi Srabon</span>
+          <span class="user-role">ID: 24301191 &bull; Sprint 4 (F17)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">📈 Recruiter Dashboard &amp; Pending-Action Alerts</h1>
+        <p class="page-subtitle">Real-time overview of active roles, applicant volume, today's interviews, and overdue hiring actions requiring immediate follow-up.</p>
+      </div>
+      <div class="header-actions">
+        <span id="lastUpdatedLabel" class="sync-badge">🕒 Syncing...</span>
+        <button id="btnRefreshDashboard" class="btn-primary" type="button">
+          <span>🔄</span> Refresh Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Navigation Shortcuts -->
+    <div class="quick-links-bar">
+      <span class="quick-links-label">Quick Action Pages:</span>
+      <a href="/blind-screening" class="quick-link-chip">🕶️ Blind Screening Queue</a>
+      <a href="/offers" class="quick-link-chip">📄 Offer Management</a>
+      <a href="/portal" class="quick-link-chip">🌐 Candidate Portal</a>
+      <a href="/audit-logs" class="quick-link-chip">🛡️ Audit Trail</a>
+    </div>
+
+    <!-- Top KPI Summary Cards -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Active Jobs</span>
+          <span id="kpiActiveJobs" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">💼</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Total Applicants</span>
+          <span id="kpiTotalApplicants" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-purple">👥</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Shortlisted</span>
+          <span id="kpiShortlisted" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">⭐</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Today's Interviews</span>
+          <span id="kpiTodaysInterviews" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">🗓️</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Pending Feedback</span>
+          <span id="kpiPendingFeedback" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-red">📝</div>
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="filter-card">
+      <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.85rem; color: var(--neutral-700);">
+        <span>🎛️</span> Filter Dashboard:
+      </div>
+
+      <select id="filterDepartment" class="filter-select" aria-label="Filter by Department">
+        <option value="All">All Departments</option>
+      </select>
+
+      <select id="filterAlertType" class="filter-select" aria-label="Filter by Alert Category">
+        <option value="All">All Pending-Action Alerts</option>
+        <option value="overdue_applications">Overdue Applications (&gt;7d)</option>
+        <option value="pending_scorecards">Pending Scorecards (&gt;2d)</option>
+        <option value="expiring_offers">Expiring Offers (≤3d / Expired)</option>
+      </select>
+
+      <button id="btnClearFilters" class="btn-secondary" type="button">Reset Filters</button>
+    </div>
+
+    <!-- Pending-Action Alerts Panel -->
+    <section class="dashboard-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <span>🚨</span> Pending-Action Alerts
+          <span id="alertsTotalBadge" class="status-badge status-closed">0 Actions</span>
+        </h2>
+        <div class="alert-pill-bar">
+          <button id="pillAllAlerts" type="button" class="alert-filter-pill pill-all active-pill" data-alert-type="All">
+            All (<span id="countAllAlerts">0</span>)
+          </button>
+          <button id="pillOverdueApps" type="button" class="alert-filter-pill pill-overdue" data-alert-type="overdue_applications">
+            ⏳ Overdue Applications &gt;7d (<span id="countOverdueApps">0</span>)
+          </button>
+          <button id="pillPendingScorecards" type="button" class="alert-filter-pill pill-scorecard" data-alert-type="pending_scorecards">
+            📋 Pending Scorecards &gt;2d (<span id="countPendingScorecards">0</span>)
+          </button>
+          <button id="pillExpiringOffers" type="button" class="alert-filter-pill pill-offer" data-alert-type="expiring_offers">
+            📄 Expiring Offers (<span id="countExpiringOffers">0</span>)
+          </button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="alertsListContainer" class="alerts-list">
+          <div class="panel-empty">Loading pending-action alerts...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Grid: Applicants-per-Role Table + Today's Interviews -->
+    <div class="dashboard-split">
+
+      <!-- Applicants per Role Breakdown -->
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span>📊</span> Applicants per Role
+            <span id="rolesCountBadge" class="meta-chip">0 Roles</span>
+          </h2>
+          <a href="/blind-screening" class="btn-card btn-card-primary" style="text-decoration: none;">🕶️ Open Screening</a>
+        </div>
+        <div class="table-responsive">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Role &amp; Department</th>
+                <th>Status</th>
+                <th style="text-align: center;">Applicants</th>
+                <th style="text-align: center;">Shortlisted</th>
+                <th>Shortlist Rate</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rolesTableBody">
+              <tr>
+                <td colspan="7" class="panel-empty">Loading role breakdown...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Today's Interviews -->
+      <section class="dashboard-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            <span>🗓️</span> Today's Interviews
+            <span id="todayDateBadge" class="meta-chip">--</span>
+          </h2>
+          <span id="todayInterviewsCountBadge" class="status-badge status-published">0 Scheduled</span>
+        </div>
+        <div class="panel-body">
+          <div id="todaysInterviewsContainer" class="interview-list">
+            <div class="panel-empty">Loading today's schedule...</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    HireIQ — AI-Powered Recruitment &amp; Applicant Tracking System &bull; CSE470 Software Engineering (BRACU) &bull; Feature 17: Recruiter Dashboard &amp; Pending-Action Alerts
+  </footer>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
