@@ -1,0 +1,50 @@
+[
+  {
+    "id": "CST-101",
+    "job_posting_id": "JOB-1001",
+    "source": "LinkedIn",
+    "amount": 1800,
+    "spend_date": "2026-11-03",
+    "notes": "LinkedIn Sponsored Job Slot & InMail outreach for Senior Full Stack Engineer"
+  },
+  {
+    "id": "CST-102",
+    "job_posting_id": "JOB-1002",
+    "source": "Company Career Page",
+    "amount": 250,
+    "spend_date": "2026-11-05",
+    "notes": "Design community newsletter & career portal banner placement"
+  },
+  {
+    "id": "CST-103",
+    "job_posting_id": "JOB-1003",
+    "source": "BDJobs",
+    "amount": 600,
+    "spend_date": "2026-11-07",
+    "notes": "BDJobs Featured AI & Data Engineering listing"
+  },
+  {
+    "id": "CST-104",
+    "job_posting_id": "JOB-1004",
+    "source": "Referral",
+    "amount": 400,
+    "spend_date": "2026-10-28",
+    "notes": "Employee referral bonus pool allocation for QA Automation hire"
+  },
+  {
+    "id": "CST-105",
+    "job_posting_id": "JOB-1001",
+    "source": "LinkedIn",
+    "amount": 650,
+    "spend_date": "2026-11-20",
+    "notes": "Mid-campaign LinkedIn boost for backend microservices talent"
+  },
+  {
+    "id": "CST-106",
+    "job_posting_id": "JOB-1003",
+    "source": "Referral",
+    "amount": 500,
+    "spend_date": "2026-11-18",
+    "notes": "AI research referral incentive bonus"
+  }
+]
