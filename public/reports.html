@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Recruitment Analytics &amp; Reports (F18)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    .charts-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .panel-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--neutral-200);
+      box-shadow: var(--shadow-sm);
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+    }
+    .chart-box {
+      position: relative;
+      height: 270px;
+      width: 100%;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .data-table th {
+      background: var(--neutral-100);
+      color: var(--neutral-700);
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--neutral-300);
+    }
+    .data-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--neutral-200);
+      color: var(--neutral-800);
+    }
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: var(--neutral-200);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 0.45rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+    }
+    @media print {
+      .navbar, .filter-card, .no-print, .footer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .main-content {
+        padding: 0;
+        max-width: 100%;
+      }
+      .panel-card, .metric-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo"><span>⚡</span> Hire<span>IQ</span></a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links" style="flex-wrap:wrap;">
+        <a href="/" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📊 Postings (F2)</a>
+        <a href="/requisitions.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📋 Requisitions (F1)</a>
+        <a href="/match-analysis.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">🎯 AI Match (F5)</a>
+        <a href="/source-roi.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">💰 Source ROI (F19)</a>
+        <a href="/reports.html" class="nav-btn active" style="text-decoration:none; display:inline-flex; align-items:center;">📈 Analytics (F18)</a>
+        <a href="/email-manager.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">✉️ Email (F13)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar">RS</div>
+        <div class="user-info">
+          <span class="user-name">Rashed Satter</span>
+          <span class="user-role">ID: 24241101 &bull; Sprint 4 (F18)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">📈 Recruitment Analytics &amp; Reports</h1>
+        <p class="page-subtitle">Interactive Chart.js visualizations for time-to-hire per role, stage pass rates &amp; funnel, and department-wise hiring progress with CSV &amp; PDF export.</p>
+      </div>
+      <div class="no-print" style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button id="btnExportAnalyticsCsv" class="btn-secondary">📥 Export CSV</button>
+        <button id="btnExportAnalyticsPdf" class="btn-primary">🖨️ Export PDF Report</button>
+      </div>
+    </div>
+
+    <!-- KPI Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Total Applications</span>
+          <span id="repApps" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">📨</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Total Hires</span>
+          <span id="repHires" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">🎉</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Avg Time-to-Hire</span>
+          <span id="repAvgDays" class="metric-value">0d</span>
+        </div>
+        <div class="metric-icon-box icon-purple">⏱️</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Funnel Yield Rate</span>
+          <span id="repYield" class="metric-value">0%</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">📊</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Approved Requisitions</span>
+          <span id="repReqs" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-red">📋</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-card">
+      <div class="form-group" style="flex:1; min-width:170px;">
+        <label class="form-label" for="repDeptFilter">Department</label>
+        <select id="repDeptFilter" class="filter-select">
+          <option value="All">All Departments</option>
+          <option value="Engineering">Engineering</option>
+          <option value="AI & Data">AI & Data</option>
+          <option value="Design">Design</option>
+          <option value="Human Resources">Human Resources</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex:1; min-width:170px;">
+        <label class="form-label" for="repStartDate">From Date</label>
+        <input type="date" id="repStartDate" class="form-input">
+      </div>
+      <div class="form-group" style="flex:1; min-width:170px;">
+        <label class="form-label" for="repEndDate">To Date</label>
+        <input type="date" id="repEndDate" class="form-input">
+      </div>
+      <div style="display:flex; gap:0.5rem; align-self:flex-end;">
+        <button id="btnResetRepFilters" class="btn-secondary">Reset Filters</button>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-two-col">
+      <div class="panel-card" style="margin-bottom:0;">
+        <div class="panel-header">
+          <h3 class="panel-title">Stage Pass Rates &amp; Hiring Funnel</h3>
+        </div>
+        <div class="chart-box">
+          <canvas id="funnelChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom:0;">
+        <div class="panel-header">
+          <h3 class="panel-title">Average Time-to-Hire per Role (Days)</h3>
+        </div>
+        <div class="chart-box">
+          <canvas id="timeToHireChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Department Progress Chart -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h3 class="panel-title">Department-Wise Recruitment Progress</h3>
+      </div>
+      <div class="chart-box">
+        <canvas id="deptProgressChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Stage Funnel Table -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h3 class="panel-title">Stage-by-Stage Funnel Pass Rates</h3>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pipeline Stage</th>
+              <th>Candidates Reached</th>
+              <th>Step Pass Rate (from Previous Stage)</th>
+              <th>Overall Funnel Retention</th>
+            </tr>
+          </thead>
+          <tbody id="funnelTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Time-to-Hire per Role Table -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h3 class="panel-title">Time-to-Hire by Role</h3>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Job ID</th>
+              <th>Role Title</th>
+              <th>Department</th>
+              <th>Applications</th>
+              <th>Hires</th>
+              <th>Avg Time-to-Hire</th>
+              <th>Min / Max Days</th>
+            </tr>
+          </thead>
+          <tbody id="roleTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Department Breakdown Table -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h3 class="panel-title">Department-Wise Hiring Progress</h3>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Approved Requisitions</th>
+              <th>Target Headcount</th>
+              <th>Postings</th>
+              <th>Applications</th>
+              <th>Interviewed</th>
+              <th>Hires</th>
+              <th>Headcount Fill Progress</th>
+              <th>Avg Time-to-Hire</th>
+            </tr>
+          </thead>
+          <tbody id="deptTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment &amp; Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering Project &bull; Group 10 &bull; Feature F18: Recruitment Analytics &amp; Reports (Sprint 4) &bull; MVC Architecture</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts-helper.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

@@ -173,5 +173,50 @@ const API = {
       method: 'DELETE'
     });
     return await res.json();
+  },
+
+  // Source Effectiveness & Cost-per-Hire Tracking (F19)
+  async getSourceReport(filters = {}) {
+    const params = new URLSearchParams();
+    if (filters.start_date) params.append('start_date', filters.start_date);
+    if (filters.end_date) params.append('end_date', filters.end_date);
+    if (filters.department && filters.department !== 'All') params.append('department', filters.department);
+    const res = await fetch(`/api/source-roi?${params.toString()}`);
+    return await res.json();
+  },
+
+  async createSourceCost(payload) {
+    const res = await fetch('/api/source-roi/costs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  },
+
+  async updateSourceCost(id, payload) {
+    const res = await fetch(`/api/source-roi/costs/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  },
+
+  async deleteSourceCost(id) {
+    const res = await fetch(`/api/source-roi/costs/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    });
+    return await res.json();
+  },
+
+  // Recruitment Analytics & Reports (F18)
+  async getAnalyticsReports(filters = {}) {
+    const params = new URLSearchParams();
+    if (filters.start_date) params.append('start_date', filters.start_date);
+    if (filters.end_date) params.append('end_date', filters.end_date);
+    if (filters.department && filters.department !== 'All') params.append('department', filters.department);
+    const res = await fetch(`/api/analytics/reports?${params.toString()}`);
+    return await res.json();
   }
 };

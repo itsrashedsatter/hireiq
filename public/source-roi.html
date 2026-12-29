@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Source Effectiveness &amp; Cost-per-Hire Tracking (F19)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    .charts-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .panel-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--neutral-200);
+      box-shadow: var(--shadow-sm);
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--neutral-900);
+    }
+    .chart-box {
+      position: relative;
+      height: 270px;
+      width: 100%;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .data-table th {
+      background: var(--neutral-100);
+      color: var(--neutral-700);
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--neutral-300);
+    }
+    .data-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--neutral-200);
+      color: var(--neutral-800);
+    }
+    .data-table tr:hover td {
+      background: var(--neutral-50);
+    }
+    .roi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo"><span>⚡</span> Hire<span>IQ</span></a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links" style="flex-wrap:wrap;">
+        <a href="/" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📊 Postings (F2)</a>
+        <a href="/requisitions.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📋 Requisitions (F1)</a>
+        <a href="/match-analysis.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">🎯 AI Match (F5)</a>
+        <a href="/source-roi.html" class="nav-btn active" style="text-decoration:none; display:inline-flex; align-items:center;">💰 Source ROI (F19)</a>
+        <a href="/reports.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📈 Analytics (F18)</a>
+        <a href="/email-manager.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">✉️ Email (F13)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar">RS</div>
+        <div class="user-info">
+          <span class="user-name">Rashed Satter</span>
+          <span class="user-role">ID: 24241101 &bull; Sprint 4 (F19)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">💰 Source Effectiveness &amp; Cost-per-Hire Tracking</h1>
+        <p class="page-subtitle">Track recruitment channel spend (LinkedIn, BDJobs, Referral, Career Page), conversion rates, and real-time Cost-per-Hire across postings.</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button id="btnExportSourceCsv" class="btn-secondary">📥 Export Source CSV</button>
+        <button id="btnOpenSpendModal" class="btn-primary"><span>➕</span> Log Channel Spend</button>
+      </div>
+    </div>
+
+    <!-- KPI Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Total Recruitment Spend</span>
+          <span id="metricSpend" class="metric-value">$0</span>
+        </div>
+        <div class="metric-icon-box icon-purple">💵</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Total Applications</span>
+          <span id="metricApps" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">📨</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Total Hires</span>
+          <span id="metricHires" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">🤝</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Overall Conversion Rate</span>
+          <span id="metricConv" class="metric-value">0%</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">📊</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Avg Cost-per-Hire</span>
+          <span id="metricCph" class="metric-value">$0</span>
+        </div>
+        <div class="metric-icon-box icon-red">🏷️</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-card">
+      <div class="form-group" style="flex:1; min-width:170px;">
+        <label class="form-label" for="srcDeptFilter">Department</label>
+        <select id="srcDeptFilter" class="filter-select">
+          <option value="All">All Departments</option>
+          <option value="Engineering">Engineering</option>
+          <option value="AI & Data">AI & Data</option>
+          <option value="Design">Design</option>
+          <option value="Human Resources">Human Resources</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex:1; min-width:170px;">
+        <label class="form-label" for="srcStartDate">From Date</label>
+        <input type="date" id="srcStartDate" class="form-input">
+      </div>
+      <div class="form-group" style="flex:1; min-width:170px;">
+        <label class="form-label" for="srcEndDate">To Date</label>
+        <input type="date" id="srcEndDate" class="form-input">
+      </div>
+      <div style="display:flex; gap:0.5rem; align-self:flex-end;">
+        <button id="btnResetSrcFilters" class="btn-secondary">Reset Filters</button>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-two-col">
+      <div class="panel-card" style="margin-bottom:0;">
+        <div class="panel-header">
+          <h3 class="panel-title">Applications vs. Hires by Source</h3>
+        </div>
+        <div class="chart-box">
+          <canvas id="sourceVolumeChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-bottom:0;">
+        <div class="panel-header">
+          <h3 class="panel-title">Cost-per-Hire ($) by Channel</h3>
+        </div>
+        <div class="chart-box">
+          <canvas id="sourceCphChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Source Effectiveness Table -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h3 class="panel-title">Channel Effectiveness &amp; Cost-per-Hire Breakdown</h3>
+        <span id="bestValueBadge" class="roi-badge" style="display:none;"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Source Channel</th>
+              <th>Postings</th>
+              <th>Applications</th>
+              <th>Hires</th>
+              <th>Conversion Rate</th>
+              <th>Total Spend</th>
+              <th>Cost-per-Hire</th>
+            </tr>
+          </thead>
+          <tbody id="sourceTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Spend Ledger -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <h3 class="panel-title">Source Spend Entries Ledger</h3>
+        <span style="font-size:0.82rem; color:var(--neutral-500);">Add or remove spend items to recalculate Cost-per-Hire immediately.</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Source Channel</th>
+              <th>Linked Job Posting</th>
+              <th>Amount</th>
+              <th>Notes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="spendTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Spend Modal -->
+  <div id="spendModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 id="spendModalTitle" class="modal-title">Log Recruitment Source Spend</h3>
+        <button id="btnCloseSpendModal" class="btn-close">&times;</button>
+      </div>
+      <form id="spendForm">
+        <input type="hidden" id="editSpendId" value="">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="spendSource">Source Channel *</label>
+              <select id="spendSource" class="form-select" required>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="BDJobs">BDJobs</option>
+                <option value="Referral">Referral</option>
+                <option value="Company Career Page">Company Career Page</option>
+                <option value="Direct">Direct</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="spendAmount">Spend Amount ($) *</label>
+              <input type="number" step="0.01" min="0" id="spendAmount" class="form-input" placeholder="e.g. 500" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="spendJobId">Job Posting (Optional)</label>
+              <select id="spendJobId" class="form-select">
+                <option value="">-- General Channel Spend --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="spendDate">Spend Date *</label>
+              <input type="date" id="spendDate" class="form-input" required>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="spendNotes">Campaign / Budget Notes</label>
+              <textarea id="spendNotes" class="form-textarea" placeholder="e.g. Sponsored job boost or referral bonus payout..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelSpendModal" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Spend Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment &amp; Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering Project &bull; Group 10 &bull; Feature F19: Source Effectiveness &amp; Cost-per-Hire Tracking (Sprint 4) &bull; MVC Architecture</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts-helper.js"></script>
+  <script src="js/source-roi.js"></script>
+</body>
+</html>
