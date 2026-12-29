@@ -65,8 +65,8 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 | 15 | **Talent Pool & Past-Candidate Re-Matching** | Archived talent pool matching previous applicants against newly published job requisitions. | Sourcing |
 | 16 | **Hiring Team Collaboration & Internal Notes** | Team comments, private notes, and @mentions on candidate files visible only to hiring stakeholders. | Collaboration |
 | 17 | **Recruiter Dashboard & Action Alerts** | KPI metrics, active pipeline summaries, today's interviews, and overdue action items. | Dashboard |
-| 18 | **Recruitment Analytics & Reports** | Time-to-hire, funnel conversion rates, department breakdowns, and CSV export. | Analytics |
-| 19 | **Source Effectiveness & Cost-per-Hire Tracking** | Attribution tracking per source channel (LinkedIn, BDJobs, Referral) against recruitment budget. | Finance |
+| 18 | **Recruitment Analytics & Reports** *(Sprint 4 - Rashed)* | Chart.js visualizations for time-to-hire per role, stage pass rates & funnel, and department-wise progress with date/department filters and CSV/PDF export. | Analytics |
+| 19 | **Source Effectiveness & Cost-per-Hire Tracking** *(Sprint 4 - Rashed)* | Attribution tracking and spend ledger per source channel (LinkedIn, BDJobs, Referral, Career Page) calculating conversion rate and Cost-per-Hire with CSV export. | Finance |
 | 20 | **Hiring Audit Trail & Activity Log** | Tamper-resistant log capturing stage movements, status alterations, and user actions. | Security |
 
 ---
@@ -97,7 +97,7 @@ Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, 
 - **Sprint 1**: **F2: Job Posting Management** *(Done)*
 - **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
 - **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis** *(Done)*
-- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
+- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking** *(Done)*, **F18: Recruitment Analytics & Reports** *(Done)*
 
 ---
 
@@ -111,54 +111,82 @@ hireiq/
 ├── config/
 │   └── database.js               # JSON-based data persistence engine
 ├── data/
-│   ├── requisitions.json         # Vacancy requisition records
-│   ├── job_postings.json         # Job postings records
-│   ├── job_skills.json           # Weighted required skills records
-│   ├── parsed_resumes.json       # Parsed candidate resume records
-│   └── job_match_results.json    # AI job-match & skill gap results
+│   ├── requisitions.json              # Vacancy requisition records
+│   ├── job_postings.json              # Job postings records
+│   ├── job_skills.json                # Weighted required skills records
+│   ├── parsed_resumes.json            # Parsed candidate resume records
+│   ├── job_match_results.json         # AI job-match & skill gap results
+│   ├── recruitment_applications.json  # Application stage & hire timestamps for analytics
+│   └── source_costs.json              # Recruitment channel spend ledger (F19)
 ├── ai_service/
-│   ├── scorer.py                 # Python scikit-learn TF-IDF cosine & weighted scorer
-│   ├── main.py                   # FastAPI microservice wrapper (/match)
-│   └── requirements.txt          # Python AI dependencies
+│   ├── scorer.py                      # Python scikit-learn TF-IDF cosine & weighted scorer
+│   ├── main.py                        # FastAPI microservice wrapper (/match)
+│   └── requirements.txt               # Python AI dependencies
 ├── services/
-│   ├── aiClientService.js        # Bridge between Express controllers & Python AI service
-│   └── emailService.js           # Asynchronous email queue service (F13)
+│   ├── aiClientService.js             # Bridge between Express controllers & Python AI service
+│   └── emailService.js                # Asynchronous email queue service (F13)
 ├── models/
-│   ├── JobPosting.js             # Model: CRUD, filtering, search, auto-deadline closing
-│   ├── JobSkill.js               # Model: Weighted required skills (weights 1 to 5)
-│   ├── JobMatchResult.js         # Model: AI match evaluations, metrics & skill gap storage
-│   └── Requisition.js            # Model: Vacancy submission, HR review workflow, history
+│   ├── JobPosting.js                  # Model: CRUD, filtering, search, auto-deadline closing
+│   ├── JobSkill.js                    # Model: Weighted required skills (weights 1 to 5)
+│   ├── JobMatchResult.js              # Model: AI match evaluations, metrics & skill gap storage
+│   ├── Requisition.js                 # Model: Vacancy submission, HR review workflow, history
+│   ├── SourceCost.js                  # Model: Channel spend CRUD, conversion rate & CPH (F19)
+│   └── RecruitmentAnalytics.js        # Model: Time-to-hire, stage funnel & dept progress (F18)
 ├── controllers/
-│   ├── jobPostingController.js   # Controller: Business logic, validation, status transitions
-│   ├── jobMatchController.js     # Controller: F5 match scoring & batch job evaluation
-│   └── requisitionController.js  # Controller: Requisition workflow & approval validation
+│   ├── jobPostingController.js        # Controller: Business logic, validation, status transitions
+│   ├── jobMatchController.js          # Controller: F5 match scoring & batch job evaluation
+│   ├── requisitionController.js       # Controller: Requisition workflow & approval validation
+│   ├── sourceTrackingController.js    # Controller: F19 source effectiveness & CSV export
+│   └── analyticsReportController.js   # Controller: F18 analytics reports & CSV export
 ├── routes/
-│   ├── jobPostingRoutes.js       # Routes: /api/job-postings
-│   ├── jobMatchRoutes.js         # Routes: /api/job-matches
-│   └── requisitionRoutes.js      # Routes: /api/requisitions
+│   ├── jobPostingRoutes.js            # Routes: /api/job-postings
+│   ├── jobMatchRoutes.js              # Routes: /api/job-matches
+│   ├── requisitionRoutes.js           # Routes: /api/requisitions
+│   ├── sourceRoutes.js                # Routes: /api/source-roi
+│   └── analyticsRoutes.js             # Routes: /api/analytics
 ├── public/
-│   ├── index.html                # View: Recruiter Job Posting Management & Candidate Portal View
-│   ├── requisitions.html         # View: Job Requisition & HR Approval Workflow (F1)
-│   ├── match-analysis.html       # View: AI Job-Match Scoring & Skill Gap Analysis (F5)
-│   ├── email-manager.html        # View: Automated Email Engine Dashboard (F13)
+│   ├── index.html                     # View: Recruiter Job Posting Management & Candidate Portal
+│   ├── requisitions.html              # View: Job Requisition & HR Approval Workflow (F1)
+│   ├── match-analysis.html            # View: AI Job-Match Scoring & Skill Gap Analysis (F5)
+│   ├── source-roi.html                # View: Source Effectiveness & Cost-per-Hire (F19)
+│   ├── reports.html                   # View: Recruitment Analytics & Reports (F18)
+│   ├── email-manager.html             # View: Automated Email Engine Dashboard (F13)
 │   ├── css/
-│   │   └── styles.css            # View: Responsive styling and UI components
+│   │   └── styles.css                 # View: Responsive styling and UI components
 │   └── js/
-│       ├── api.js                # View/Helper: Frontend API service
-│       ├── app.js                # View/Helper: Reactive UI, modals, dynamic skills builder
-│       ├── requisitions.js       # View/Helper: F1 Requisition submission & HR review UI
-│       └── match-analysis.js     # View/Helper: F5 Score cards, green/red skill tags & modal
+│       ├── api.js                     # View/Helper: Frontend API service
+│       ├── app.js                     # View/Helper: Reactive UI, modals, dynamic skills builder
+│       ├── requisitions.js            # View/Helper: F1 Requisition submission & HR review UI
+│       ├── match-analysis.js          # View/Helper: F5 Score cards, green/red skill tags & modal
+│       ├── charts-helper.js           # View/Helper: Shared Chart.js + Canvas fallback renderer
+│       ├── source-roi.js              # View/Helper: F19 Source ROI charts, spend modal & tables
+│       └── reports.js                 # View/Helper: F18 Analytics charts, tables & CSV/PDF export
 └── test/
-    ├── test_f1.js                # Automated verification suite for F1
-    ├── test_f2.js                # Automated verification suite for F2
-    ├── test_f5.js                # Automated verification suite for F5
-    └── test_f13.js               # Automated verification suite for F13
+    ├── test_f1.js                     # Automated verification suite for F1
+    ├── test_f2.js                     # Automated verification suite for F2
+    ├── test_f5.js                     # Automated verification suite for F5
+    ├── test_f18.js                    # Automated verification suite for F18
+    ├── test_f19.js                    # Automated verification suite for F19
+    └── test_f13.js                    # Automated verification suite for F13
 ```
 
 - **Models (`models/`)**: Encapsulate data access, schema validation, and lifecycle operations. Includes automatic checking and updating of postings that have reached their deadline date.
 - **Views (`public/`)**: Clean HTML5/CSS3/Vanilla JS presentation views. Zero embedded server logic.
 - **Controllers (`controllers/`)**: Handle HTTP requests, enforce business validation rules (required title/department/deadline, valid weight values, permissible status transitions), and return structured JSON responses.
 - **Routes (`routes/`)**: Explicit endpoint mappings delegating directly to controller methods.
+
+---
+
+## Feature 18 & 19 (Sprint 4) Highlights: Analytics, Reports & Source ROI
+
+**Assigned Member:** Rashed Satter (ID: 24241101) • Member 4
+
+1. **Source Effectiveness & Cost-per-Hire Tracking (`F19` — `source-roi.html`)**:
+   - Aggregates job postings, applications, hires, conversion rate, and channel spend across LinkedIn, BDJobs, Referral, and Company Career Page.
+   - Includes a full Spend Ledger modal (Create / Edit / Delete spend items) that recalculates Cost-per-Hire (`Total Spend / Hires`) immediately and highlights the lowest Cost-per-Hire channel.
+2. **Recruitment Analytics & Reports (`F18` — `reports.html`)**:
+   - Interactive `Chart.js` dashboards displaying **Stage Pass Rates & Funnel**, **Average Time-to-Hire per Role (Days)**, and **Department-Wise Hiring Progress**.
+   - Supports date range and department filters, multi-section **CSV Export**, and print-ready **PDF Export**.
 
 ---
 
@@ -201,6 +229,8 @@ Open your browser and navigate to:
 - Recruiter Job Posting Portal (F2): `http://localhost:8000`
 - Job Requisition & Approval Workflow (F1): `http://localhost:8000/requisitions.html`
 - AI Job-Match Scoring & Skill Gap Analysis (F5): `http://localhost:8000/match-analysis.html`
+- Source Effectiveness & Cost-per-Hire Tracking (F19): `http://localhost:8000/source-roi.html`
+- Recruitment Analytics & Reports (F18): `http://localhost:8000/reports.html`
 - Email Engine & Audit Dashboard (F13): `http://localhost:8000/email-manager.html`
 
 ### Running Automated Verification Tests
@@ -216,6 +246,12 @@ node test/test_f2.js
 
 # Run Feature 5 (AI Job-Match Scoring & Skill Gap Analysis) verification
 node test/test_f5.js
+
+# Run Feature 18 (Recruitment Analytics & Reports) verification
+node test/test_f18.js
+
+# Run Feature 19 (Source Effectiveness & Cost-per-Hire) verification
+node test/test_f19.js
 
 # Run Feature 13 (Automated Email Notification Engine) verification
 node test/test_f13.js
