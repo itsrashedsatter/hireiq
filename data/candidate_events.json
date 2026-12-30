@@ -344,5 +344,451 @@
       "resume_id": "RES-1005"
     },
     "at": "2026-11-14T07:40:00.000Z"
+  },
+  {
+    "id": "EVT-1022",
+    "candidate_id": "CAN-1001",
+    "type": "note_added",
+    "title": "M M Tariqul Islam Siam added a note",
+    "details": "Applied to our QA role in August and was rejected for limited automation experience. Since then she has led Node.js mic…",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "note_id": "NOTE-1001",
+      "application_id": "APP-1002"
+    },
+    "at": "2026-11-11T09:05:00.000Z"
+  },
+  {
+    "id": "EVT-1023",
+    "candidate_id": "CAN-1001",
+    "type": "note_added",
+    "title": "Rashed Satter replied to a note",
+    "details": "Screening went well: clear answers on REST design and Docker. Salary expectation is inside the band. @mehrab please con…",
+    "actor": {
+      "id": "USR-1",
+      "name": "Rashed Satter"
+    },
+    "related": {
+      "note_id": "NOTE-1002",
+      "application_id": "APP-1002"
+    },
+    "at": "2026-11-11T13:40:00.000Z"
+  },
+  {
+    "id": "EVT-1024",
+    "candidate_id": "CAN-1001",
+    "type": "note_added",
+    "title": "Mehrab Arefin replied to a note",
+    "details": "Headcount approved for REQ-101. Go ahead.",
+    "actor": {
+      "id": "USR-3",
+      "name": "Mehrab Arefin"
+    },
+    "related": {
+      "note_id": "NOTE-1003",
+      "application_id": "APP-1002"
+    },
+    "at": "2026-11-12T08:15:00.000Z"
+  },
+  {
+    "id": "EVT-1025",
+    "candidate_id": "CAN-1002",
+    "type": "note_added",
+    "title": "Saad Bin Shadi Srabon added a note",
+    "details": "Portfolio review: excellent design system work in Figma and solid research process. Weak spot is motion design. @siam w…",
+    "actor": {
+      "id": "USR-4",
+      "name": "Saad Bin Shadi Srabon"
+    },
+    "related": {
+      "note_id": "NOTE-1005",
+      "application_id": "APP-1003"
+    },
+    "at": "2026-11-13T12:45:00.000Z"
+  },
+  {
+    "id": "EVT-1026",
+    "candidate_id": "CAN-1002",
+    "type": "note_added",
+    "title": "M M Tariqul Islam Siam replied to a note",
+    "details": "Agreed. I will prepare a 30-minute prototyping exercise. @saad can you join as second interviewer?",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "note_id": "NOTE-1006",
+      "application_id": "APP-1003"
+    },
+    "at": "2026-11-13T15:10:00.000Z"
+  },
+  {
+    "id": "EVT-1027",
+    "candidate_id": "CAN-1003",
+    "type": "note_added",
+    "title": "Mehrab Arefin added a note",
+    "details": "Remote candidate based in the US. @rashed check whether we can hire remotely for this role before moving to screening.",
+    "actor": {
+      "id": "USR-3",
+      "name": "Mehrab Arefin"
+    },
+    "related": {
+      "note_id": "NOTE-1007",
+      "application_id": "APP-1004"
+    },
+    "at": "2026-11-14T06:20:00.000Z"
+  },
+  {
+    "id": "EVT-1028",
+    "candidate_id": "CAN-1005",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume sabrina_resume.txt",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1006"
+    },
+    "at": "2026-11-18T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1029",
+    "candidate_id": "CAN-1005",
+    "type": "resume_added",
+    "title": "Resume added: sabrina_resume.txt",
+    "details": null,
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1006"
+    },
+    "at": "2026-11-18T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1030",
+    "candidate_id": "CAN-1005",
+    "type": "application_created",
+    "title": "Applied for Senior Full Stack Engineer",
+    "details": "Engineering · source: LinkedIn",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "application_id": "APP-1005",
+      "job_posting_id": "JOB-1001",
+      "resume_id": "RES-1006"
+    },
+    "at": "2026-11-18T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1031",
+    "candidate_id": "CAN-1006",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume tanvir_resume.txt",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1007"
+    },
+    "at": "2026-11-20T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1032",
+    "candidate_id": "CAN-1006",
+    "type": "resume_added",
+    "title": "Resume added: tanvir_resume.txt",
+    "details": null,
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1007"
+    },
+    "at": "2026-11-20T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1033",
+    "candidate_id": "CAN-1006",
+    "type": "application_created",
+    "title": "Applied for Senior Full Stack Engineer",
+    "details": "Engineering · source: LinkedIn",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "application_id": "APP-1006",
+      "job_posting_id": "JOB-1001",
+      "resume_id": "RES-1007"
+    },
+    "at": "2026-11-20T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1034",
+    "candidate_id": "CAN-1007",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume nusrat_resume.txt",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1008"
+    },
+    "at": "2026-11-22T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1035",
+    "candidate_id": "CAN-1007",
+    "type": "resume_added",
+    "title": "Resume added: nusrat_resume.txt",
+    "details": null,
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1008"
+    },
+    "at": "2026-11-22T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1036",
+    "candidate_id": "CAN-1007",
+    "type": "application_created",
+    "title": "Applied for Senior Full Stack Engineer",
+    "details": "Engineering · source: LinkedIn",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "application_id": "APP-1007",
+      "job_posting_id": "JOB-1001",
+      "resume_id": "RES-1008"
+    },
+    "at": "2026-11-22T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1037",
+    "candidate_id": "CAN-1008",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume rakib_resume.txt",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1009"
+    },
+    "at": "2026-11-25T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1038",
+    "candidate_id": "CAN-1008",
+    "type": "resume_added",
+    "title": "Resume added: rakib_resume.txt",
+    "details": null,
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1009"
+    },
+    "at": "2026-11-25T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1039",
+    "candidate_id": "CAN-1008",
+    "type": "application_created",
+    "title": "Applied for Senior Full Stack Engineer",
+    "details": "Engineering · source: LinkedIn",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "application_id": "APP-1008",
+      "job_posting_id": "JOB-1001",
+      "resume_id": "RES-1009"
+    },
+    "at": "2026-11-25T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1040",
+    "candidate_id": "CAN-1009",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume arif_resume.txt",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1010"
+    },
+    "at": "2026-10-02T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1041",
+    "candidate_id": "CAN-1009",
+    "type": "resume_added",
+    "title": "Resume added: arif_resume.txt",
+    "details": null,
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1010"
+    },
+    "at": "2026-10-02T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1042",
+    "candidate_id": "CAN-1009",
+    "type": "application_created",
+    "title": "Applied for Junior QA Automation Engineer",
+    "details": "Engineering · source: Referral",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "application_id": "APP-1009",
+      "job_posting_id": "JOB-1004",
+      "resume_id": "RES-1010"
+    },
+    "at": "2026-10-02T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1043",
+    "candidate_id": "CAN-1009",
+    "type": "stage_changed",
+    "title": "Junior QA Automation Engineer: Applied → Rejected",
+    "details": "Strong DevOps profile but little test automation experience",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "application_id": "APP-1009",
+      "job_posting_id": "JOB-1004",
+      "from": "Applied",
+      "to": "Rejected"
+    },
+    "at": "2026-10-20T11:15:00.000Z"
+  },
+  {
+    "id": "EVT-1044",
+    "candidate_id": "CAN-1010",
+    "type": "profile_created",
+    "title": "Candidate profile created",
+    "details": "From resume mitu_resume.txt",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1011"
+    },
+    "at": "2026-10-05T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1045",
+    "candidate_id": "CAN-1010",
+    "type": "resume_added",
+    "title": "Resume added: mitu_resume.txt",
+    "details": null,
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "resume_id": "RES-1011"
+    },
+    "at": "2026-10-05T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1046",
+    "candidate_id": "CAN-1010",
+    "type": "application_created",
+    "title": "Applied for Lead UI/UX Designer",
+    "details": "Design · source: Company Career Page",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "application_id": "APP-1010",
+      "job_posting_id": "JOB-1002",
+      "resume_id": "RES-1011"
+    },
+    "at": "2026-10-05T09:30:00.000Z"
+  },
+  {
+    "id": "EVT-1047",
+    "candidate_id": "CAN-1010",
+    "type": "stage_changed",
+    "title": "Lead UI/UX Designer: Applied → Withdrawn",
+    "details": "Accepted another offer",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "application_id": "APP-1010",
+      "job_posting_id": "JOB-1002",
+      "from": "Applied",
+      "to": "Withdrawn"
+    },
+    "at": "2026-10-28T11:15:00.000Z"
+  },
+  {
+    "id": "EVT-1048",
+    "candidate_id": "CAN-1009",
+    "type": "talent_pool_added",
+    "title": "Added to the talent pool after being rejected",
+    "details": "From Junior QA Automation Engineer",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "pool_id": "POOL-1001",
+      "application_id": "APP-1009"
+    },
+    "at": "2026-10-20T11:15:00.000Z"
+  },
+  {
+    "id": "EVT-1049",
+    "candidate_id": "CAN-1010",
+    "type": "talent_pool_added",
+    "title": "Added to the talent pool after being withdrawn",
+    "details": "From Lead UI/UX Designer",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "pool_id": "POOL-1002",
+      "application_id": "APP-1010"
+    },
+    "at": "2026-10-28T11:15:00.000Z"
   }
 ]

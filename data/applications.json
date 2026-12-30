@@ -96,5 +96,119 @@
         "by": "Recruiter"
       }
     ]
+  },
+  {
+    "id": "APP-1005",
+    "candidate_id": "CAN-1005",
+    "job_posting_id": "JOB-1001",
+    "resume_id": "RES-1006",
+    "stage": "Applied",
+    "source": "LinkedIn",
+    "applied_at": "2026-11-18T09:30:00.000Z",
+    "updated_at": "2026-11-18T09:30:00.000Z",
+    "stage_history": [
+      {
+        "stage": "Applied",
+        "at": "2026-11-18T09:30:00.000Z",
+        "by": "M M Tariqul Islam Siam"
+      }
+    ]
+  },
+  {
+    "id": "APP-1006",
+    "candidate_id": "CAN-1006",
+    "job_posting_id": "JOB-1001",
+    "resume_id": "RES-1007",
+    "stage": "Applied",
+    "source": "LinkedIn",
+    "applied_at": "2026-11-20T09:30:00.000Z",
+    "updated_at": "2026-11-20T09:30:00.000Z",
+    "stage_history": [
+      {
+        "stage": "Applied",
+        "at": "2026-11-20T09:30:00.000Z",
+        "by": "M M Tariqul Islam Siam"
+      }
+    ]
+  },
+  {
+    "id": "APP-1007",
+    "candidate_id": "CAN-1007",
+    "job_posting_id": "JOB-1001",
+    "resume_id": "RES-1008",
+    "stage": "Applied",
+    "source": "LinkedIn",
+    "applied_at": "2026-11-22T09:30:00.000Z",
+    "updated_at": "2026-11-22T09:30:00.000Z",
+    "stage_history": [
+      {
+        "stage": "Applied",
+        "at": "2026-11-22T09:30:00.000Z",
+        "by": "M M Tariqul Islam Siam"
+      }
+    ]
+  },
+  {
+    "id": "APP-1008",
+    "candidate_id": "CAN-1008",
+    "job_posting_id": "JOB-1001",
+    "resume_id": "RES-1009",
+    "stage": "Applied",
+    "source": "LinkedIn",
+    "applied_at": "2026-11-25T09:30:00.000Z",
+    "updated_at": "2026-11-25T09:30:00.000Z",
+    "stage_history": [
+      {
+        "stage": "Applied",
+        "at": "2026-11-25T09:30:00.000Z",
+        "by": "M M Tariqul Islam Siam"
+      }
+    ]
+  },
+  {
+    "id": "APP-1009",
+    "candidate_id": "CAN-1009",
+    "job_posting_id": "JOB-1004",
+    "resume_id": "RES-1010",
+    "stage": "Rejected",
+    "source": "Referral",
+    "applied_at": "2026-10-02T09:30:00.000Z",
+    "updated_at": "2026-10-20T11:15:00.000Z",
+    "stage_history": [
+      {
+        "stage": "Applied",
+        "at": "2026-10-02T09:30:00.000Z",
+        "by": "M M Tariqul Islam Siam"
+      },
+      {
+        "stage": "Rejected",
+        "at": "2026-10-20T11:15:00.000Z",
+        "by": "M M Tariqul Islam Siam",
+        "reason": "Strong DevOps profile but little test automation experience"
+      }
+    ]
+  },
+  {
+    "id": "APP-1010",
+    "candidate_id": "CAN-1010",
+    "job_posting_id": "JOB-1002",
+    "resume_id": "RES-1011",
+    "stage": "Withdrawn",
+    "source": "Company Career Page",
+    "applied_at": "2026-10-05T09:30:00.000Z",
+    "updated_at": "2026-10-28T11:15:00.000Z",
+    "stage_history": [
+      {
+        "stage": "Applied",
+        "at": "2026-10-05T09:30:00.000Z",
+        "by": "M M Tariqul Islam Siam"
+      },
+      {
+        "stage": "Withdrawn",
+        "at": "2026-10-28T11:15:00.000Z",
+        "by": "M M Tariqul Islam Siam",
+        "reason": "Accepted another offer"
+      }
+    ]
   }
 ]

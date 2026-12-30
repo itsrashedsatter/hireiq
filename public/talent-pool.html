@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — Talent Pool</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/candidates.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/ranking.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo"><span>⚡</span> Hire<span>IQ</span></a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/" class="nav-btn nav-link">📊 Job Postings (F2)</a>
+        <a href="/resumes.html" class="nav-btn nav-link">📄 Resume Parser (F4)</a>
+        <a href="/candidates.html" class="nav-btn nav-link">👥 Candidates (F14)</a>
+        <a href="/ranking.html" class="nav-btn nav-link">🏆 Ranking (F6)</a>
+        <a href="/talent-pool.html" class="nav-btn nav-link active">🌱 Talent Pool (F15)</a>
+      </nav>
+      <div class="user-profile">
+        <div class="user-avatar">TS</div>
+        <div class="user-info">
+          <span class="user-name">M M Tariqul Islam Siam</span>
+          <span class="user-role">ID: 23101118 &bull; Recruiter</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">🌱 Talent Pool & Past-Candidate Re-Matching</h1>
+        <p class="page-subtitle">Good people who were rejected or withdrew stay here. When a new job opens, re-match them against it and invite the best fits to apply.</p>
+      </div>
+      <button type="button" id="btnSync" class="btn-secondary">🔄 Find past candidates</button>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data"><span class="metric-label">In the pool</span><span id="mActive" class="metric-value">–</span></div>
+        <div class="metric-icon-box icon-green">🌱</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data"><span class="metric-label">Re-engaged (applying again)</span><span id="mReengaged" class="metric-value">–</span></div>
+        <div class="metric-icon-box icon-blue">🔁</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data"><span class="metric-label">Invited from re-matching</span><span id="mInvited" class="metric-value">–</span></div>
+        <div class="metric-icon-box icon-purple">✉️</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data"><span class="metric-label">Removed</span><span id="mRemoved" class="metric-value">–</span></div>
+        <div class="metric-icon-box icon-red">🚫</div>
+      </div>
+    </div>
+
+    <h2 class="form-label" style="margin-bottom:0.5rem">Open jobs with strong matches in the pool (score 70+)</h2>
+    <div id="oppStrip" class="opp-strip"></div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="pool" role="tab">Pool members</button>
+      <button type="button" class="tab-btn" data-tab="match" role="tab">Re-match to a job</button>
+    </div>
+
+    <!-- Pool members -->
+    <section id="tab-pool">
+      <div class="match-panel">
+        <div class="panel-row">
+          <div class="form-group grow">
+            <label class="form-label" for="poolSearch">Search</label>
+            <input type="text" id="poolSearch" class="form-input" placeholder="Name, skill, past job, note…">
+          </div>
+          <div class="form-group narrow">
+            <label class="form-label" for="poolStatus">Status</label>
+            <select id="poolStatus" class="form-select">
+              <option value="Active">In the pool</option>
+              <option value="Re-engaged">Re-engaged</option>
+              <option value="Removed">Removed</option>
+              <option value="All">All</option>
+            </select>
+          </div>
+          <div class="form-group narrow">
+            <label class="form-label" for="poolSource">Why added</label>
+            <select id="poolSource" class="form-select">
+              <option value="All">Any reason</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Withdrawn">Withdrawn</option>
+              <option value="Manual">Added by hand</option>
+            </select>
+          </div>
+          <button type="button" id="btnShowAdd" class="btn-primary">＋ Add a candidate</button>
+        </div>
+        <div id="addPanel" hidden>
+          <div class="panel-row">
+            <div class="form-group grow">
+              <label class="form-label" for="addSearch">Find a candidate (F14)</label>
+              <input type="text" id="addSearch" class="form-input" placeholder="Type a name or skill">
+            </div>
+            <div class="form-group grow">
+              <label class="form-label" for="addNote">Note (optional)</label>
+              <input type="text" id="addNote" class="form-input" maxlength="500" placeholder="e.g. Great culture fit, revisit for senior roles">
+            </div>
+          </div>
+          <ul id="addResults" class="pick-list"></ul>
+        </div>
+      </div>
+      <div id="poolList" class="pool-grid"></div>
+    </section>
+
+    <!-- Re-matching -->
+    <section id="tab-match" hidden>
+      <div class="match-panel">
+        <div class="panel-row">
+          <div class="form-group grow">
+            <label class="form-label" for="matchJob">Job posting</label>
+            <select id="matchJob" class="form-select"></select>
+          </div>
+          <div class="form-group narrow">
+            <label class="form-label" for="minScore">Minimum score</label>
+            <input type="number" id="minScore" class="form-input" min="0" max="100" value="50">
+          </div>
+          <label class="toggle"><input type="checkbox" id="showDismissed"> Show dismissed</label>
+          <button type="button" id="btnRematch" class="btn-primary">🎯 Re-match pool</button>
+        </div>
+      </div>
+      <div id="matchNotice"></div>
+      <div id="matchList" class="pool-grid"></div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment & Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering Project &bull; Group 10 &bull; Feature F15 (Sprint 4): Talent Pool & Past-Candidate Re-Matching &bull; Scores from F5 &bull; MVC Architecture</p>
+  </footer>
+
+  <script src="js/team.js"></script>
+  <script src="js/matchApi.js"></script>
+  <script src="js/talentPool.js"></script>
+</body>
+</html>

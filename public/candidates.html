@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/resumes.css">
   <link rel="stylesheet" href="css/candidates.css">
+  <link rel="stylesheet" href="css/team.css">
+  <link rel="stylesheet" href="css/ranking.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👥</text></svg>">
 </head>
 <body>
@@ -24,6 +26,8 @@
         <a href="/" class="nav-btn nav-link">📊 Job Postings (F2)</a>
         <a href="/resumes.html" class="nav-btn nav-link">📄 Resume Parser (F4)</a>
         <a href="/candidates.html" class="nav-btn nav-link active">👥 Candidates (F14)</a>
+        <a href="/ranking.html" class="nav-btn nav-link">🏆 Ranking (F6)</a>
+        <a href="/talent-pool.html" class="nav-btn nav-link">🌱 Talent Pool (F15)</a>
       </nav>
 
       <div class="user-profile">
@@ -175,6 +179,7 @@
         <button class="detail-tab" data-tab="applications">Applications</button>
         <button class="detail-tab" data-tab="resumes">Resumes</button>
         <button class="detail-tab" data-tab="timeline">History</button>
+        <button class="detail-tab" data-tab="notes">💬 Team Notes <span id="notesTabCount" class="tab-count" hidden></span></button>
         <button class="detail-tab" data-tab="edit">✏️ Edit</button>
       </div>
 
@@ -186,11 +191,13 @@
 
   <footer class="footer">
     <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment & Applicant Tracking System</p>
-    <p style="margin-top: 0.25rem;">CSE470: Software Engineering Project &bull; Group 10 &bull; Feature F14 (Sprint 2): Candidate Profile, Search & History &bull; MVC Architecture</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering Project &bull; Group 10 &bull; Features F14 (Sprint 2) & F16 (Sprint 3): Candidate Profile, Search & History &bull; Team Collaboration & Internal Notes &bull; MVC Architecture</p>
   </footer>
 
+  <script src="js/team.js"></script>
   <script src="js/api.js"></script>
   <script src="js/candidateApi.js"></script>
+  <script src="js/noteApi.js"></script>
   <script src="js/candidates.js"></script>
 </body>
 </html>

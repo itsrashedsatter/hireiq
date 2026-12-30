@@ -496,5 +496,603 @@
     "locked_fields": [],
     "created_at": "2026-11-14T07:40:00.000Z",
     "updated_at": "2026-11-14T07:40:00.000Z"
+  },
+  {
+    "id": "CAN-1005",
+    "full_name": "Sabrina Akter",
+    "email": "sabrina.akter.dev@example.com",
+    "phone": "+8801811223344",
+    "location": "Gulshan 2, Dhaka, Bangladesh",
+    "linkedin": "https://linkedin.com/in/sabrina-akter-dev",
+    "github": "https://github.com/sabrinaakter",
+    "portfolio": null,
+    "headline": "Senior Software Engineer at Shohoz Ltd",
+    "summary": "Senior full stack engineer with 6 years of experience designing Node.js and Express microservices, REST APIs and React frontends. Runs PostgreSQL in production and ships with Docker and GitHub Actions CI/CD on AWS.",
+    "skills": [
+      {
+        "name": "REST API",
+        "category": "Backend"
+      },
+      {
+        "name": "Node.js",
+        "category": "Backend"
+      },
+      {
+        "name": "JavaScript",
+        "category": "Programming Language"
+      },
+      {
+        "name": "CI/CD",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "AWS",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Docker",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Express.js",
+        "category": "Backend"
+      },
+      {
+        "name": "Git",
+        "category": "Tools"
+      },
+      {
+        "name": "Microservices",
+        "category": "Backend"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Database"
+      },
+      {
+        "name": "React",
+        "category": "Frontend"
+      },
+      {
+        "name": "MySQL",
+        "category": "Database"
+      },
+      {
+        "name": "TypeScript",
+        "category": "Programming Language"
+      },
+      {
+        "name": "Agile / Scrum",
+        "category": "Methodology"
+      },
+      {
+        "name": "Leadership",
+        "category": "Soft Skill"
+      },
+      {
+        "name": "Next.js",
+        "category": "Frontend"
+      },
+      {
+        "name": "Redis",
+        "category": "Database"
+      },
+      {
+        "name": "SQL",
+        "category": "Database"
+      },
+      {
+        "name": "Unit Testing",
+        "category": "Testing & QA"
+      }
+    ],
+    "total_experience_years": 8,
+    "highest_education": {
+      "degree": "M.Sc.",
+      "level": "Masters",
+      "field": "Computer Science and Engineering",
+      "institution": "University of Dhaka"
+    },
+    "education": [
+      {
+        "degree": "M.Sc.",
+        "level": "Masters",
+        "field": "Computer Science and Engineering",
+        "institution": "University of Dhaka",
+        "start_year": 2019,
+        "end_year": 2021,
+        "grade": null,
+        "is_current": false
+      },
+      {
+        "degree": "B.Sc.",
+        "level": "Bachelors",
+        "field": "Computer Science and Engineering",
+        "institution": "University of Dhaka",
+        "start_year": 2014,
+        "end_year": 2018,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Senior Software Engineer",
+        "company": "Shohoz Ltd",
+        "start_date": "2022-02",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 59
+      },
+      {
+        "title": "Software Engineer",
+        "company": "Kaz Software",
+        "start_date": "2019-01",
+        "end_date": "2022-01",
+        "is_current": false,
+        "duration_months": 37
+      }
+    ],
+    "tags": [],
+    "known_emails": [
+      "sabrina.akter.dev@example.com"
+    ],
+    "resume_ids": [
+      "RES-1006"
+    ],
+    "latest_resume_id": "RES-1006",
+    "locked_fields": [],
+    "created_at": "2026-11-18T09:30:00.000Z",
+    "updated_at": "2026-11-18T09:30:00.000Z"
+  },
+  {
+    "id": "CAN-1006",
+    "full_name": "Tanvir Ahmed",
+    "email": "tanvir.ahmed.eng@example.com",
+    "phone": "+8801912556677",
+    "location": "Uttara, Dhaka, Bangladesh",
+    "linkedin": null,
+    "github": null,
+    "portfolio": null,
+    "headline": "Software Engineer at Pathao Limited",
+    "summary": "Full stack developer with 3 years of experience building Node.js and Express back ends, MySQL databases and JavaScript web apps. Familiar with Agile delivery and Git workflows.",
+    "skills": [
+      {
+        "name": "JavaScript",
+        "category": "Programming Language"
+      },
+      {
+        "name": "Node.js",
+        "category": "Backend"
+      },
+      {
+        "name": "Express.js",
+        "category": "Backend"
+      },
+      {
+        "name": "MySQL",
+        "category": "Database"
+      },
+      {
+        "name": "Agile / Scrum",
+        "category": "Methodology"
+      },
+      {
+        "name": "Git",
+        "category": "Tools"
+      },
+      {
+        "name": "React",
+        "category": "Frontend"
+      },
+      {
+        "name": "CSS",
+        "category": "Frontend"
+      },
+      {
+        "name": "HTML",
+        "category": "Frontend"
+      },
+      {
+        "name": "REST API",
+        "category": "Backend"
+      },
+      {
+        "name": "Java",
+        "category": "Programming Language"
+      },
+      {
+        "name": "jQuery",
+        "category": "Frontend"
+      }
+    ],
+    "total_experience_years": 5.6,
+    "highest_education": {
+      "degree": "B.Sc.",
+      "level": "Bachelors",
+      "field": "Software Engineering",
+      "institution": "Daffodil International University"
+    },
+    "education": [
+      {
+        "degree": "B.Sc.",
+        "level": "Bachelors",
+        "field": "Software Engineering",
+        "institution": "Daffodil International University",
+        "start_year": 2017,
+        "end_year": 2021,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Software Engineer",
+        "company": "Pathao Limited",
+        "start_date": "2022-01",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 60
+      },
+      {
+        "title": "Intern Developer",
+        "company": "Therap BD",
+        "start_date": "2021-06",
+        "end_date": "2021-12",
+        "is_current": false,
+        "duration_months": 7
+      }
+    ],
+    "tags": [],
+    "known_emails": [
+      "tanvir.ahmed.eng@example.com"
+    ],
+    "resume_ids": [
+      "RES-1007"
+    ],
+    "latest_resume_id": "RES-1007",
+    "locked_fields": [],
+    "created_at": "2026-11-20T09:30:00.000Z",
+    "updated_at": "2026-11-20T09:30:00.000Z"
+  },
+  {
+    "id": "CAN-1007",
+    "full_name": "Nusrat Jahan",
+    "email": "nusrat.jahan.code@example.com",
+    "phone": "+8801611998877",
+    "location": "Dhanmondi, Dhaka, Bangladesh",
+    "linkedin": null,
+    "github": null,
+    "portfolio": null,
+    "headline": "Backend Developer at Brain Station 23 Ltd",
+    "summary": "Backend developer with 4 years of experience in Python and Django REST APIs, PostgreSQL and Docker. Has built a few React screens.",
+    "skills": [
+      {
+        "name": "REST API",
+        "category": "Backend"
+      },
+      {
+        "name": "Django",
+        "category": "Backend"
+      },
+      {
+        "name": "Docker",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Database"
+      },
+      {
+        "name": "Python",
+        "category": "Programming Language"
+      },
+      {
+        "name": "React",
+        "category": "Frontend"
+      },
+      {
+        "name": "Git",
+        "category": "Tools"
+      },
+      {
+        "name": "Linux",
+        "category": "DevOps & Cloud"
+      }
+    ],
+    "total_experience_years": 5.8,
+    "highest_education": {
+      "degree": "B.Sc.",
+      "level": "Bachelors",
+      "field": "Computer Science and Engineering",
+      "institution": "North South University"
+    },
+    "education": [
+      {
+        "degree": "B.Sc.",
+        "level": "Bachelors",
+        "field": "Computer Science and Engineering",
+        "institution": "North South University",
+        "start_year": 2016,
+        "end_year": 2020,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Backend Developer",
+        "company": "Brain Station 23 Ltd",
+        "start_date": "2021-03",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 70
+      }
+    ],
+    "tags": [],
+    "known_emails": [
+      "nusrat.jahan.code@example.com"
+    ],
+    "resume_ids": [
+      "RES-1008"
+    ],
+    "latest_resume_id": "RES-1008",
+    "locked_fields": [],
+    "created_at": "2026-11-22T09:30:00.000Z",
+    "updated_at": "2026-11-22T09:30:00.000Z"
+  },
+  {
+    "id": "CAN-1008",
+    "full_name": "Rakib Hasan",
+    "email": "rakib.hasan.web@example.com",
+    "phone": "+8801511445566",
+    "location": "Mohammadpur, Dhaka, Bangladesh",
+    "linkedin": null,
+    "github": null,
+    "portfolio": null,
+    "headline": "Junior Web Designer at Creative IT",
+    "summary": "Web designer with 1 year of experience building WordPress sites with HTML and CSS.",
+    "skills": [
+      {
+        "name": "CSS",
+        "category": "Frontend"
+      },
+      {
+        "name": "HTML",
+        "category": "Frontend"
+      },
+      {
+        "name": "JavaScript",
+        "category": "Programming Language"
+      },
+      {
+        "name": "Figma",
+        "category": "Design"
+      }
+    ],
+    "total_experience_years": 2,
+    "highest_education": {
+      "degree": "Diploma",
+      "level": "Diploma",
+      "field": "Computer Technology",
+      "institution": "Dhaka Polytechnic Institute"
+    },
+    "education": [
+      {
+        "degree": "Diploma",
+        "level": "Diploma",
+        "field": "Computer Technology",
+        "institution": "Dhaka Polytechnic Institute",
+        "start_year": 2020,
+        "end_year": 2024,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Junior Web Designer",
+        "company": "Creative IT",
+        "start_date": "2025-01",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 24
+      }
+    ],
+    "tags": [],
+    "known_emails": [
+      "rakib.hasan.web@example.com"
+    ],
+    "resume_ids": [
+      "RES-1009"
+    ],
+    "latest_resume_id": "RES-1009",
+    "locked_fields": [],
+    "created_at": "2026-11-25T09:30:00.000Z",
+    "updated_at": "2026-11-25T09:30:00.000Z"
+  },
+  {
+    "id": "CAN-1009",
+    "full_name": "Arif Mahmud",
+    "email": "arif.mahmud.ops@example.com",
+    "phone": "+8801711667788",
+    "location": "Banani, Dhaka, Bangladesh",
+    "linkedin": null,
+    "github": "https://github.com/arifmahmud",
+    "portfolio": null,
+    "headline": "DevOps Engineer at bKash Limited",
+    "summary": "DevOps engineer with 5 years of experience running Kubernetes and Docker workloads on AWS, writing Terraform and maintaining CI/CD pipelines with GitHub Actions and Jenkins.",
+    "skills": [
+      {
+        "name": "CI/CD",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Git",
+        "category": "Tools"
+      },
+      {
+        "name": "AWS",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Docker",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Kubernetes",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Terraform",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Linux",
+        "category": "DevOps & Cloud"
+      },
+      {
+        "name": "Bash / Shell Scripting",
+        "category": "Programming Language"
+      },
+      {
+        "name": "Python",
+        "category": "Programming Language"
+      }
+    ],
+    "total_experience_years": 7,
+    "highest_education": {
+      "degree": "B.Sc.",
+      "level": "Bachelors",
+      "field": "Electrical and Electronic Engineering",
+      "institution": null
+    },
+    "education": [
+      {
+        "degree": "B.Sc.",
+        "level": "Bachelors",
+        "field": "Electrical and Electronic Engineering",
+        "institution": null,
+        "start_year": 2015,
+        "end_year": 2019,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "DevOps Engineer",
+        "company": "bKash Limited",
+        "start_date": "2022-01",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 60
+      },
+      {
+        "title": "System Administrator",
+        "company": "Grameenphone",
+        "start_date": "2020-01",
+        "end_date": "2021-12",
+        "is_current": false,
+        "duration_months": 24
+      }
+    ],
+    "tags": [],
+    "known_emails": [
+      "arif.mahmud.ops@example.com"
+    ],
+    "resume_ids": [
+      "RES-1010"
+    ],
+    "latest_resume_id": "RES-1010",
+    "locked_fields": [],
+    "created_at": "2026-10-02T09:30:00.000Z",
+    "updated_at": "2026-10-02T09:30:00.000Z"
+  },
+  {
+    "id": "CAN-1010",
+    "full_name": "Mitu Das",
+    "email": "mitu.das.design@example.com",
+    "phone": "+8801311334455",
+    "location": "Bashundhara, Dhaka, Bangladesh",
+    "linkedin": null,
+    "github": null,
+    "portfolio": "https://Sheba.xyz",
+    "headline": "Product Designer at ShopUp",
+    "summary": "Product designer with 4 years of experience in Figma, design systems, user research and usability testing. Builds wireframes and prototypes and writes basic HTML and CSS.",
+    "skills": [
+      {
+        "name": "User Research",
+        "category": "Design"
+      },
+      {
+        "name": "Wireframing & Prototyping",
+        "category": "Design"
+      },
+      {
+        "name": "Design Systems",
+        "category": "Design"
+      },
+      {
+        "name": "Figma",
+        "category": "Design"
+      },
+      {
+        "name": "CSS",
+        "category": "Frontend"
+      },
+      {
+        "name": "HTML",
+        "category": "Frontend"
+      }
+    ],
+    "total_experience_years": 6,
+    "highest_education": {
+      "degree": "B.Sc.",
+      "level": "Bachelors",
+      "field": "Computer Science and Engineering",
+      "institution": "East West University"
+    },
+    "education": [
+      {
+        "degree": "B.Sc.",
+        "level": "Bachelors",
+        "field": "Computer Science and Engineering",
+        "institution": "East West University",
+        "start_year": 2016,
+        "end_year": 2020,
+        "grade": null,
+        "is_current": false
+      }
+    ],
+    "experience": [
+      {
+        "title": "Product Designer",
+        "company": "ShopUp",
+        "start_date": "2022-01",
+        "end_date": "Present",
+        "is_current": true,
+        "duration_months": 60
+      },
+      {
+        "title": "UI Designer",
+        "company": "Sheba.xyz",
+        "start_date": "2021-01",
+        "end_date": "2021-12",
+        "is_current": false,
+        "duration_months": 12
+      }
+    ],
+    "tags": [],
+    "known_emails": [
+      "mitu.das.design@example.com"
+    ],
+    "resume_ids": [
+      "RES-1011"
+    ],
+    "latest_resume_id": "RES-1011",
+    "locked_fields": [],
+    "created_at": "2026-10-05T09:30:00.000Z",
+    "updated_at": "2026-10-05T09:30:00.000Z"
   }
 ]

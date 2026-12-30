@@ -13,7 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
     profile_updated: ['👤', 'Profile edited'],
     tags_updated: ['🏷️', 'Tags'],
     profiles_merged: ['🔗', 'Profiles merged'],
-    note_added: ['💬', 'Note']
+    note_added: ['💬', 'Note'],
+    talent_pool_added: ['🌱', 'Added to talent pool'],
+    talent_pool_removed: ['🚫', 'Removed from talent pool'],
+    talent_pool_invited: ['🔁', 'Re-matched from talent pool']
   };
   const EDIT_FIELDS = [
     ['full_name', 'Full name'], ['email', 'Email'], ['phone', 'Phone'], ['location', 'Location'],
@@ -27,7 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
     tab: 'overview',
     timelineType: 'All',
     editTags: [],
-    pendingMerge: null
+    pendingMerge: null,
+    // F16: internal notes
+    notes: null,
+    notesCounts: null,
+    notesFilter: 'all',
+    replyTo: null,
+    editingNote: null,
+    confirmDelete: null,
+    noteCountByCandidate: {}
   };
 
   const $ = id => document.getElementById(id);
@@ -43,6 +54,17 @@ document.addEventListener('DOMContentLoaded', () => {
     await loadCandidates();
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
+
+    // F16: switching team member changes which notes are visible
+    if (window.HireIQTeam) {
+      window.HireIQTeam.onChange(() => {
+        loadCandidates();
+        if (modal.classList.contains('active')) {
+          resetNoteState();
+          renderProfile();
+        }
+      });
+    }
   }
 
   /* ---------------- Data ---------------- */
@@ -74,7 +96,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function loadCandidates() {
     const container = $('candidatesContainer');
-    const res = await CandidateAPI.search(state.filters);
+    const [res, counts] = await Promise.all([CandidateAPI.search(state.filters), NoteAPI.counts()]);
+    state.noteCountByCandidate = counts.success ? counts.data : {};
     if (!res.success) {
       container.innerHTML = `<div class="empty-state"><div class="empty-title">Search failed</div><div class="empty-text">${esc(res.message)}</div></div>`;
       return;
@@ -122,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span>💼 ${c.total_experience_years} yrs</span>
               ${edu ? `<span>🎓 ${esc(edu.degree || edu.level)}</span>` : ''}
               <span>📄 ${c.resumes_count} resume${c.resumes_count === 1 ? '' : 's'}</span>
+              ${state.noteCountByCandidate[c.id] ? `<span>💬 ${state.noteCountByCandidate[c.id]} note${state.noteCountByCandidate[c.id] === 1 ? '' : 's'}</span>` : ''}
             </div>
           </div>
         </div>
@@ -149,7 +173,9 @@ document.addEventListener('DOMContentLoaded', () => {
     state.timelineType = 'All';
     state.pendingMerge = null;
     state.duplicates = [];
-    if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`);
+    resetNoteState();
+    const hash = tab === 'overview' ? id : `${id}-${tab}`;
+    if (location.hash !== `#${hash}`) history.replaceState(null, '', `#${hash}`);
     renderProfile();
     modal.classList.add('active');
     const dup = await CandidateAPI.getDuplicates(id);
@@ -173,10 +199,24 @@ document.addEventListener('DOMContentLoaded', () => {
     $('profileAvatar').textContent = initials(p.full_name);
     $('profileName').textContent = p.full_name || 'Unnamed candidate';
     $('profileHeadline').textContent = `${p.id}${p.headline ? ` · ${p.headline}` : ''}`;
+    // F15: show talent pool membership next to the headline
+    if (p.talent_pool && p.talent_pool.status !== 'Removed') {
+      const chip = document.createElement('a');
+      chip.href = '/talent-pool.html';
+      chip.className = 'chip chip-pool';
+      chip.style.marginLeft = '0.5rem';
+      chip.style.textDecoration = 'none';
+      chip.textContent = p.talent_pool.status === 'Active' ? '🌱 In talent pool' : '🔁 Re-engaged from talent pool';
+      $('profileHeadline').appendChild(chip);
+    }
     document.querySelectorAll('.detail-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === state.tab));
-    const renderers = { overview: renderOverview, applications: renderApplications, resumes: renderResumes, timeline: renderTimeline, edit: renderEdit };
+    const count = state.noteCountByCandidate[p.id];
+    $('notesTabCount').hidden = !count;
+    $('notesTabCount').textContent = count || '';
+    const renderers = { overview: renderOverview, applications: renderApplications, resumes: renderResumes, timeline: renderTimeline, edit: renderEdit, notes: renderNotes };
     body.innerHTML = renderers[state.tab](p);
     bindTab();
+    if (state.tab === 'notes' && !state.notes) loadNotes();
   }
 
   function renderOverview(p) {
@@ -405,6 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (state.tab === 'timeline') {
       $('timelineType').addEventListener('change', e => { state.timelineType = e.target.value; renderProfile(); });
     }
+    if (state.tab === 'notes') bindNotes();
     if (state.tab === 'applications') {
       $('btnAddApp').addEventListener('click', async () => {
         const job = $('newAppJob').value;
@@ -417,6 +458,209 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  /* ---------------- F16: Team notes ---------------- */
+
+  function resetNoteState() {
+    state.notes = null;
+    state.notesCounts = null;
+    state.notesFilter = 'all';
+    state.replyTo = null;
+    state.editingNote = null;
+    state.confirmDelete = null;
+  }
+
+  async function loadNotes() {
+    const res = await NoteAPI.list(state.profile.id, state.notesFilter);
+    if (!res.success) {
+      state.notes = [];
+      if (state.tab === 'notes') body.querySelector('#notesList').innerHTML = `<div class="empty-inline">${esc(res.message)}</div>`;
+      return;
+    }
+    state.notes = res.data;
+    state.notesCounts = res.counts;
+    if (state.notesFilter === 'all') state.noteCountByCandidate[state.profile.id] = res.counts.total;
+    if (state.tab === 'notes') renderProfile();
+  }
+
+  function renderNotes(p) {
+    const team = window.HireIQTeam;
+    const me = team ? team.current() : null;
+    const appLabel = id => {
+      const a = p.applications.find(x => x.id === id);
+      return a ? (a.job ? a.job.title : a.job_posting_id) : id;
+    };
+    const counts = state.notesCounts;
+    const filters = [['all', 'All notes'], ['general', 'General'], ...p.applications.map(a => [a.id, appLabel(a.id)])];
+
+    return `
+      <form id="noteForm" class="note-composer" data-composer="new">
+        <div class="composer-who">
+          <span class="note-avatar">${esc(me ? me.initials : '?')}</span>
+          <span class="muted">Writing as <strong>${esc(me ? me.name : 'nobody')}</strong></span>
+        </div>
+        <div class="composer-field">
+          <label class="sr-only" for="noteBody">Note</label>
+          <textarea id="noteBody" class="form-textarea note-input" maxlength="2000" placeholder="Share feedback with the hiring team. Type @ to mention someone."></textarea>
+        </div>
+        <div class="composer-row">
+          <select id="noteApp" class="form-select" aria-label="About which application">
+            <option value="">General note</option>
+            ${p.applications.map(a => `<option value="${esc(a.id)}">About: ${esc(appLabel(a.id))}</option>`).join('')}
+          </select>
+          <div class="visibility" role="radiogroup" aria-label="Who can see this note">
+            <label><input type="radio" name="noteVisibility" value="team" checked> 👥 Hiring team</label>
+            <label><input type="radio" name="noteVisibility" value="private"> 🔒 Only me</label>
+          </div>
+          <span id="noteCounter" class="note-counter">0 / 2000</span>
+          <button type="submit" class="btn-primary">Post note</button>
+        </div>
+        <p class="form-help">Internal only. Candidates never see notes. Private notes are visible only to you and can't mention anyone.</p>
+      </form>
+
+      <div class="notes-filter" role="tablist" aria-label="Filter notes">
+        ${filters.map(([id, label]) => `<button type="button" class="filter-chip ${state.notesFilter === id ? 'active' : ''}" data-note-filter="${esc(id)}">${esc(label)}</button>`).join('')}
+        ${counts ? `<span class="muted notes-summary">${counts.team} team · ${counts.private} private${counts.pinned ? ` · ${counts.pinned} pinned` : ''}</span>` : ''}
+      </div>
+
+      <div id="notesList">
+        ${state.notes === null
+          ? '<div class="empty-inline">Loading notes…</div>'
+          : state.notes.length
+            ? state.notes.map(n => renderNote(n, appLabel)).join('')
+            : '<div class="empty-inline">No notes yet. Start the conversation about this candidate.</div>'}
+      </div>`;
+  }
+
+  function renderNote(n, appLabel, isReply = false) {
+    const team = window.HireIQTeam;
+    const author = n.author || { name: 'Former member', initials: '?', role: '' };
+    if (n.deleted) {
+      return `
+        <article class="note-card deleted">
+          <div class="note-body muted">This note was deleted by ${esc(author.name)}.</div>
+          ${n.replies && n.replies.length ? `<div class="note-replies">${n.replies.map(r => renderNote(r, appLabel, true)).join('')}</div>` : ''}
+        </article>`;
+    }
+    const editing = state.editingNote === n.id;
+    return `
+      <article class="note-card ${n.pinned ? 'pinned' : ''} ${n.visibility === 'private' ? 'private' : ''} ${isReply ? 'reply' : ''}" id="note-${esc(n.id)}">
+        <header class="note-head">
+          <span class="note-avatar">${esc(author.initials)}</span>
+          <div class="note-author">
+            <strong>${esc(author.name)}</strong> <span class="muted">${esc(author.role)}</span>
+            <div class="note-meta">${esc(fmtDateTime(n.created_at))}${n.edited ? ' · edited' : ''}</div>
+          </div>
+          <div class="note-badges">
+            ${n.pinned ? '<span class="note-badge pin">📌 Pinned</span>' : ''}
+            ${n.visibility === 'private' ? '<span class="note-badge priv">🔒 Only you</span>' : ''}
+            ${!isReply && n.application_id ? `<span class="note-badge app">${esc(appLabel(n.application_id))}</span>` : ''}
+          </div>
+        </header>
+        ${editing
+          ? `<form class="note-edit" data-edit-form="${esc(n.id)}">
+               <div class="composer-field"><textarea class="form-textarea note-input" maxlength="2000" data-edit-body>${esc(n.body)}</textarea></div>
+               <div class="note-actions"><button type="submit" class="btn-card btn-card-primary">Save</button><button type="button" class="btn-card" data-note-cancel>Cancel</button></div>
+             </form>`
+          : `<div class="note-body">${team ? team.formatBody(n.body) : esc(n.body)}</div>`}
+        ${!editing ? `
+          <div class="note-actions">
+            ${!isReply && n.visibility === 'team' ? `<button type="button" class="link-btn" data-note-reply="${esc(n.id)}">↩ Reply${n.replies && n.replies.length ? ` (${n.replies.length})` : ''}</button>` : ''}
+            ${n.can_pin ? `<button type="button" class="link-btn" data-note-pin="${esc(n.id)}" data-pinned="${n.pinned}">${n.pinned ? 'Unpin' : '📌 Pin'}</button>` : ''}
+            ${n.can_edit ? `<button type="button" class="link-btn" data-note-edit="${esc(n.id)}">Edit</button>` : ''}
+            ${n.can_edit ? (state.confirmDelete === n.id
+              ? `<span class="confirm-inline">Delete this note? <button type="button" class="btn-card btn-card-danger" data-note-delete-confirm="${esc(n.id)}">Delete</button><button type="button" class="btn-card" data-note-cancel>Keep</button></span>`
+              : `<button type="button" class="link-btn danger" data-note-delete="${esc(n.id)}">Delete</button>`) : ''}
+          </div>` : ''}
+        ${n.replies && n.replies.length ? `<div class="note-replies">${n.replies.map(r => renderNote(r, appLabel, true)).join('')}</div>` : ''}
+        ${state.replyTo === n.id ? `
+          <form class="note-reply-form" data-reply-form="${esc(n.id)}">
+            <div class="composer-field"><textarea class="form-textarea note-input" maxlength="2000" placeholder="Write a reply. Type @ to mention someone." data-reply-body></textarea></div>
+            <div class="note-actions"><button type="submit" class="btn-card btn-card-primary">Reply</button><button type="button" class="btn-card" data-note-cancel>Cancel</button></div>
+          </form>` : ''}
+      </article>`;
+  }
+
+  function bindNotes() {
+    const team = window.HireIQTeam;
+    body.querySelectorAll('.note-input').forEach(t => { if (team) team.attachMentions(t); });
+    const input = $('noteBody');
+    if (input) {
+      input.addEventListener('input', () => { $('noteCounter').textContent = `${input.value.length} / 2000`; });
+    }
+    const focusTarget = body.querySelector('[data-reply-body], [data-edit-body]');
+    if (focusTarget) focusTarget.focus();
+  }
+
+  function warnUnknownMentions(res) {
+    if (res.unknown_mentions && res.unknown_mentions.length) {
+      toast(`No team member called @${res.unknown_mentions.join(', @')}. Nobody was notified for that name.`, 'warning');
+    }
+  }
+
+  async function handleNoteSubmit(form) {
+    const profileId = state.profile.id;
+    if (form.dataset.composer === 'new') {
+      const text = $('noteBody').value.trim();
+      if (!text) return toast('Write something before posting', 'warning');
+      const visibility = form.querySelector('input[name="noteVisibility"]:checked').value;
+      const res = await NoteAPI.create(profileId, { body: text, visibility, application_id: $('noteApp').value || null });
+      if (!res.success) return toast(res.message, 'error');
+      toast(res.message, 'success');
+      warnUnknownMentions(res);
+    } else if (form.dataset.replyForm) {
+      const text = form.querySelector('[data-reply-body]').value.trim();
+      if (!text) return toast('Write a reply first', 'warning');
+      const res = await NoteAPI.create(profileId, { body: text, parent_id: form.dataset.replyForm });
+      if (!res.success) return toast(res.message, 'error');
+      toast('Reply posted', 'success');
+      warnUnknownMentions(res);
+      state.replyTo = null;
+    } else if (form.dataset.editForm) {
+      const text = form.querySelector('[data-edit-body]').value.trim();
+      const res = await NoteAPI.update(form.dataset.editForm, text);
+      if (!res.success) return toast(res.message, 'error');
+      toast('Note updated', 'success');
+      warnUnknownMentions(res);
+      state.editingNote = null;
+    }
+    state.notes = null;
+    await loadNotes();
+    if (window.HireIQTeam) window.HireIQTeam.refreshBell();
+    loadCandidates();
+  }
+
+  async function handleNoteClick(t) {
+    if (t.dataset.noteFilter) {
+      state.notesFilter = t.dataset.noteFilter;
+      state.notes = null;
+      renderProfile();
+      return true;
+    }
+    if (t.dataset.noteReply) { state.replyTo = t.dataset.noteReply; state.editingNote = null; state.confirmDelete = null; renderProfile(); return true; }
+    if (t.dataset.noteEdit) { state.editingNote = t.dataset.noteEdit; state.replyTo = null; state.confirmDelete = null; renderProfile(); return true; }
+    if (t.dataset.noteDelete) { state.confirmDelete = t.dataset.noteDelete; renderProfile(); return true; }
+    if (t.dataset.noteCancel !== undefined) { state.replyTo = null; state.editingNote = null; state.confirmDelete = null; renderProfile(); return true; }
+    if (t.dataset.noteDeleteConfirm) {
+      const res = await NoteAPI.remove(t.dataset.noteDeleteConfirm);
+      if (!res.success) { toast(res.message, 'error'); return true; }
+      toast(res.message, 'success');
+      state.confirmDelete = null;
+      state.notes = null;
+      await loadNotes();
+      loadCandidates();
+      return true;
+    }
+    if (t.dataset.notePin) {
+      const res = await NoteAPI.pin(t.dataset.notePin, t.dataset.pinned !== 'true');
+      if (!res.success) { toast(res.message, 'error'); return true; }
+      toast(res.message, 'success');
+      state.notes = null;
+      await loadNotes();
+      return true;
+    }
+    return false;
+  }
+
   function setupModal() {
     const close = () => {
       modal.classList.remove('active');
@@ -425,12 +669,24 @@ document.addEventListener('DOMContentLoaded', () => {
     $('btnCloseProfile').addEventListener('click', close);
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('active')) close(); });
-    document.querySelectorAll('.detail-tab').forEach(t => t.addEventListener('click', () => { state.tab = t.dataset.tab; renderProfile(); }));
+    document.querySelectorAll('.detail-tab').forEach(t => t.addEventListener('click', () => {
+      state.tab = t.dataset.tab;
+      const hash = state.tab === 'overview' ? state.profile.id : `${state.profile.id}-${state.tab}`;
+      history.replaceState(null, '', `#${hash}`);
+      renderProfile();
+    }));
+    body.addEventListener('submit', e => {
+      const form = e.target.closest('form[data-composer], form[data-reply-form], form[data-edit-form]');
+      if (!form) return;
+      e.preventDefault();
+      handleNoteSubmit(form);
+    });
 
     // Delegated handlers for buttons inside the profile body
     body.addEventListener('click', async e => {
       const t = e.target.closest('button, [data-remove-tag]');
       if (!t) return;
+      if (await handleNoteClick(t)) return;
       if (t.dataset.removeTag !== undefined) {
         state.editTags.splice(+t.dataset.removeTag, 1);
         renderEditTags();
@@ -462,11 +718,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // #CAN-1001 opens a profile; #CAN-1001-notes (etc.) opens it on that tab
   function openFromHash() {
-    const id = decodeURIComponent(location.hash.replace('#', ''));
-    if (/^CAN-\d+$/.test(id) && (!state.profile || state.profile.id !== id || !modal.classList.contains('active'))) {
-      openProfile(id);
+    const m = decodeURIComponent(location.hash.replace('#', '')).match(/^(CAN-\d+)(?:-(applications|resumes|timeline|edit|notes))?$/);
+    if (!m) return;
+    const [, id, tab = 'overview'] = m;
+    if (state.profile && state.profile.id === id && modal.classList.contains('active')) {
+      if (state.tab !== tab) { state.tab = tab; renderProfile(); }
+      if (tab === 'notes') { state.notes = null; loadNotes(); }
+      return;
     }
+    openProfile(id, tab);
   }
 
   /* ---------------- Filters ---------------- */

@@ -103,6 +103,7 @@ class Application {
       related: { application_id: application.id, job_posting_id, resume_id },
       at: timestamp
     });
+    require('./TalentPool').onApplicationOpened(application, { actor }); // F15
     return { application: this.withJob(application), created: true };
   }
 
@@ -131,6 +132,17 @@ class Application {
       actor,
       related: { application_id: app.id, job_posting_id: app.job_posting_id, from, to: stage }
     });
+    if (CLOSED_STAGES.includes(stage)) require('./TalentPool').onApplicationClosed(app, { actor }); // F15
+    return this.withJob(app);
+  }
+
+  /** F6: records how an application was shortlisted (auto or by hand, score, who, when). */
+  static setShortlist(id, info) {
+    const apps = this.getAll();
+    const app = apps.find(a => a.id === id);
+    if (!app) return null;
+    app.shortlist = info;
+    writeCollection(COLLECTION, apps);
     return this.withJob(app);
   }
 

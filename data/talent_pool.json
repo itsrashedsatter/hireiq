@@ -1,0 +1,46 @@
+[
+  {
+    "id": "POOL-1001",
+    "candidate_id": "CAN-1009",
+    "status": "Active",
+    "source": "Rejected",
+    "source_application_id": "APP-1009",
+    "source_job_title": "Junior QA Automation Engineer",
+    "note": null,
+    "do_not_contact": false,
+    "added_by": "M M Tariqul Islam Siam",
+    "added_at": "2026-10-20T11:15:00.000Z",
+    "updated_at": "2026-10-20T11:15:00.000Z",
+    "last_matched_at": null,
+    "history": [
+      {
+        "status": "Active",
+        "at": "2026-10-20T11:15:00.000Z",
+        "by": "M M Tariqul Islam Siam",
+        "note": "Rejected"
+      }
+    ]
+  },
+  {
+    "id": "POOL-1002",
+    "candidate_id": "CAN-1010",
+    "status": "Active",
+    "source": "Withdrawn",
+    "source_application_id": "APP-1010",
+    "source_job_title": "Lead UI/UX Designer",
+    "note": null,
+    "do_not_contact": false,
+    "added_by": "M M Tariqul Islam Siam",
+    "added_at": "2026-10-28T11:15:00.000Z",
+    "updated_at": "2026-10-28T11:15:00.000Z",
+    "last_matched_at": null,
+    "history": [
+      {
+        "status": "Active",
+        "at": "2026-10-28T11:15:00.000Z",
+        "by": "M M Tariqul Islam Siam",
+        "note": "Withdrawn"
+      }
+    ]
+  }
+]

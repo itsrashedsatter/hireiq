@@ -1,0 +1,189 @@
+/* F6 Ranking & Auto-Shortlisting + F15 Talent Pool — M M Tariqul Islam Siam (23101118) */
+
+.match-panel {
+  background: #fff;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+.panel-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.panel-row .form-group { margin: 0; min-width: 0; }
+.panel-row .grow { flex: 1 1 260px; }
+.panel-row .narrow { flex: 0 0 130px; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--neutral-700); cursor: pointer; }
+.threshold-wrap { display: flex; align-items: center; gap: 0.6rem; }
+.threshold-wrap input[type="range"] { flex: 1; accent-color: var(--primary); }
+.threshold-value { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 2.5rem; text-align: right; }
+.rule-note { font-size: 0.78rem; color: var(--neutral-500); }
+
+.notice {
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.85rem;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: #92400e;
+}
+.notice + .notice { margin-top: 0.5rem; }
+.notice-info { background: var(--primary-light); border-color: var(--primary-border); color: #1e40af; }
+
+/* Ranked list */
+.rank-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--neutral-200); border-radius: var(--radius-md); }
+.rank-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 860px; }
+.rank-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--neutral-500);
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--neutral-200);
+  background: var(--neutral-50);
+}
+.rank-table td { padding: 0.75rem; border-bottom: 1px solid var(--neutral-100); vertical-align: top; }
+.rank-table tr:last-child td { border-bottom: none; }
+.rank-table tr.is-below td { background: #fcfcfd; }
+.rank-table tr.is-below .cand-name { color: var(--neutral-600); }
+.rank-table tr.is-closed td { opacity: 0.6; }
+.rank-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--neutral-100);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--neutral-700);
+}
+.rank-1 .rank-num { background: #fef3c7; color: #92400e; }
+.cand-name { font-weight: 600; color: var(--neutral-900); text-decoration: none; }
+.cand-name:hover { text-decoration: underline; }
+.cand-sub { display: block; font-size: 0.78rem; color: var(--neutral-500); margin-top: 0.15rem; }
+
+/* Score bar with the threshold marked */
+.score-cell { min-width: 150px; }
+.score-top { display: flex; align-items: baseline; gap: 0.35rem; }
+.score-big { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-big.high { color: #047857; }
+.score-big.mid { color: #b45309; }
+.score-big.low { color: #b91c1c; }
+.score-bar { position: relative; height: 8px; border-radius: 4px; background: var(--neutral-100); margin-top: 0.35rem; }
+.score-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--primary); }
+.score-fill.high { background: var(--success); }
+.score-fill.mid { background: var(--warning); }
+.score-fill.low { background: var(--danger); }
+.score-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--neutral-800); }
+.breakdown { display: grid; grid-template-columns: repeat(2, auto); gap: 0.1rem 0.6rem; margin-top: 0.4rem; font-size: 0.72rem; color: var(--neutral-500); font-variant-numeric: tabular-nums; }
+
+.skill-miss { background: var(--danger-bg); color: #b91c1c; border: 1px solid var(--danger-border); }
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.tag-list .skill-tag { font-size: 0.72rem; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--neutral-200);
+  background: var(--neutral-50);
+  color: var(--neutral-600);
+  white-space: nowrap;
+}
+.chip-auto { background: var(--success-bg); color: #047857; border-color: var(--success-border); }
+.chip-manual { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
+.chip-review { background: var(--warning-bg); color: #b45309; border-color: var(--warning-border); }
+.chip-pool { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+
+/* Bulk action bar */
+.bulk-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  background: var(--neutral-900);
+  color: #fff;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  margin-top: 0.75rem;
+}
+.bulk-bar .form-input { flex: 1 1 200px; min-width: 0; background: #fff; }
+.bulk-bar .toggle { color: #e2e8f0; }
+.bulk-count { font-weight: 700; }
+
+/* Preview modal lists */
+.preview-group { margin-bottom: 1rem; }
+.preview-group h4 { font-size: 0.85rem; margin: 0 0 0.4rem; color: var(--neutral-700); }
+.preview-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.preview-list li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.85rem; padding: 0.4rem 0.6rem; border-radius: var(--radius-sm); background: var(--neutral-50); }
+.preview-list .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Talent pool */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--neutral-200); margin-bottom: 1rem; }
+.tab-btn {
+  border: none;
+  background: none;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--neutral-500);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.tab-btn:focus-visible, .rank-table input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.opp-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+.opp-card {
+  text-align: left;
+  border: 1px solid var(--neutral-200);
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  display: grid;
+  gap: 0.3rem;
+  font: inherit;
+}
+.opp-card:hover { border-color: var(--primary-border); }
+.opp-card .opp-count { font-size: 1.4rem; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+.opp-card .opp-title { font-weight: 600; color: var(--neutral-800); }
+.opp-card .opp-top { font-size: 0.78rem; color: var(--neutral-500); }
+
+.pool-grid { display: grid; gap: 0.75rem; }
+.pool-card {
+  background: #fff;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.25rem;
+}
+.pool-card .pool-main { min-width: 0; display: grid; gap: 0.45rem; }
+.pool-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.pool-meta { font-size: 0.8rem; color: var(--neutral-500); }
+.pool-side { display: grid; gap: 0.4rem; align-content: start; justify-items: end; }
+.past-apps { font-size: 0.78rem; color: var(--neutral-600); display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; }
+.inline-form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; background: var(--neutral-50); padding: 0.6rem; border-radius: var(--radius-sm); }
+.inline-form .form-input { flex: 1 1 220px; min-width: 0; }
+.pick-list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+.pick-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.45rem 0.6rem; border-radius: var(--radius-sm); background: var(--neutral-50); font-size: 0.85rem; }
+
+@media (max-width: 640px) {
+  .pool-card { grid-template-columns: 1fr; }
+  .pool-side { justify-items: start; grid-auto-flow: column; justify-content: start; }
+  .panel-row .narrow { flex: 1 1 120px; }
+}
+.bulk-bar[hidden] { display: none; }
+.tag-list .skill-tag:not(.skill-hit):not(.skill-miss) { background: var(--neutral-100); border: 1px solid var(--neutral-200); color: var(--neutral-700); }

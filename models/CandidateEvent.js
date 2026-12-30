@@ -23,7 +23,10 @@ const EVENT_TYPES = [
   'profile_updated',
   'tags_updated',
   'profiles_merged',
-  'note_added'
+  'note_added',
+  'talent_pool_added',
+  'talent_pool_removed',
+  'talent_pool_invited'
 ];
 
 class CandidateEvent {

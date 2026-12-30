@@ -426,6 +426,7 @@ class Candidate {
       resumes,
       applications,
       timeline,
+      talent_pool: require('./TalentPool').getForCandidate(id), // F15
       stats: {
         resumes: resumes.length,
         applications: applications.length,
@@ -573,6 +574,9 @@ class Candidate {
     this.saveAll(candidates.filter(c => c.id !== sourceId));
     Application.reassign(sourceId, targetId);
     CandidateEvent.reassign(sourceId, targetId);
+    require('./Note').reassignCandidate(sourceId, targetId); // F16: notes follow the merge
+    require('./TalentPool').reassignCandidate(sourceId, targetId); // F15: talent pool follows the merge
+    require('./MatchScore').forgetCandidate(sourceId); // F6/F15: old scores belong to the removed profile
     CandidateEvent.record({
       candidate_id: targetId,
       type: 'profiles_merged',
