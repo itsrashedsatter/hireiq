@@ -1,0 +1,6 @@
+[
+  { "id": "USR-1", "name": "Rashed Satter", "username": "rashed", "role": "Recruiter", "initials": "RS", "student_id": "24241101" },
+  { "id": "USR-2", "name": "M M Tariqul Islam Siam", "username": "siam", "role": "Recruiter", "initials": "TS", "student_id": "23101118" },
+  { "id": "USR-3", "name": "Mehrab Arefin", "username": "mehrab", "role": "Hiring Manager", "initials": "MA", "student_id": "22301510" },
+  { "id": "USR-4", "name": "Saad Bin Shadi Srabon", "username": "saad", "role": "Interviewer", "initials": "SS", "student_id": "24301191" }
+]

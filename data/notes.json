@@ -1,0 +1,118 @@
+[
+  {
+    "id": "NOTE-1001",
+    "candidate_id": "CAN-1001",
+    "application_id": "APP-1002",
+    "parent_id": null,
+    "author_id": "USR-2",
+    "body": "Applied to our QA role in August and was rejected for limited automation experience. Since then she has led Node.js microservices at Brain Station 23, which fits the full stack role much better.\n@rashed can you share the screening call notes?",
+    "visibility": "team",
+    "mentions": [
+      "USR-1"
+    ],
+    "pinned": true,
+    "edited": false,
+    "deleted": false,
+    "created_at": "2026-11-11T09:05:00.000Z",
+    "updated_at": "2026-11-12T08:15:00.000Z",
+    "pinned_by": "USR-1"
+  },
+  {
+    "id": "NOTE-1002",
+    "candidate_id": "CAN-1001",
+    "application_id": "APP-1002",
+    "parent_id": "NOTE-1001",
+    "author_id": "USR-1",
+    "body": "Screening went well: clear answers on REST design and Docker. Salary expectation is inside the band. @mehrab please confirm the headcount before we book interviews.",
+    "visibility": "team",
+    "mentions": [
+      "USR-3"
+    ],
+    "pinned": false,
+    "edited": false,
+    "deleted": false,
+    "created_at": "2026-11-11T13:40:00.000Z",
+    "updated_at": "2026-11-11T13:40:00.000Z"
+  },
+  {
+    "id": "NOTE-1003",
+    "candidate_id": "CAN-1001",
+    "application_id": "APP-1002",
+    "parent_id": "NOTE-1001",
+    "author_id": "USR-3",
+    "body": "Headcount approved for REQ-101. Go ahead.",
+    "visibility": "team",
+    "mentions": [],
+    "pinned": false,
+    "edited": false,
+    "deleted": false,
+    "created_at": "2026-11-12T08:15:00.000Z",
+    "updated_at": "2026-11-12T08:15:00.000Z"
+  },
+  {
+    "id": "NOTE-1004",
+    "candidate_id": "CAN-1001",
+    "application_id": null,
+    "parent_id": null,
+    "author_id": "USR-2",
+    "body": "Reminder to myself: ask about notice period at Brain Station before the offer stage.",
+    "visibility": "private",
+    "mentions": [],
+    "pinned": false,
+    "edited": false,
+    "deleted": false,
+    "created_at": "2026-11-12T10:30:00.000Z",
+    "updated_at": "2026-11-12T10:30:00.000Z"
+  },
+  {
+    "id": "NOTE-1005",
+    "candidate_id": "CAN-1002",
+    "application_id": "APP-1003",
+    "parent_id": null,
+    "author_id": "USR-4",
+    "body": "Portfolio review: excellent design system work in Figma and solid research process. Weak spot is motion design. @siam we should add a short prototyping task to the interview.",
+    "visibility": "team",
+    "mentions": [
+      "USR-2"
+    ],
+    "pinned": false,
+    "edited": false,
+    "deleted": false,
+    "created_at": "2026-11-13T12:45:00.000Z",
+    "updated_at": "2026-11-13T12:45:00.000Z"
+  },
+  {
+    "id": "NOTE-1006",
+    "candidate_id": "CAN-1002",
+    "application_id": "APP-1003",
+    "parent_id": "NOTE-1005",
+    "author_id": "USR-2",
+    "body": "Agreed. I will prepare a 30-minute prototyping exercise. @saad can you join as second interviewer?",
+    "visibility": "team",
+    "mentions": [
+      "USR-4"
+    ],
+    "pinned": false,
+    "edited": false,
+    "deleted": false,
+    "created_at": "2026-11-13T15:10:00.000Z",
+    "updated_at": "2026-11-13T15:10:00.000Z"
+  },
+  {
+    "id": "NOTE-1007",
+    "candidate_id": "CAN-1003",
+    "application_id": "APP-1004",
+    "parent_id": null,
+    "author_id": "USR-3",
+    "body": "Remote candidate based in the US. @rashed check whether we can hire remotely for this role before moving to screening.",
+    "visibility": "team",
+    "mentions": [
+      "USR-1"
+    ],
+    "pinned": false,
+    "edited": false,
+    "deleted": false,
+    "created_at": "2026-11-14T06:20:00.000Z",
+    "updated_at": "2026-11-14T06:20:00.000Z"
+  }
+]

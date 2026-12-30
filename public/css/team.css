@@ -1,0 +1,230 @@
+/* F16: Hiring Team Collaboration & Internal Notes — styles
+   Builds on css/styles.css. Author: M M Tariqul Islam Siam (23101118) */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Team member switcher + bell (replaces the static profile block) */
+.team-switcher { gap: 0.75rem; }
+.user-select {
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--neutral-900);
+  padding: 0;
+  cursor: pointer;
+  max-width: 200px;
+}
+.user-select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+.bell-wrap { position: relative; }
+.bell-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-200);
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.bell-btn:hover, .bell-btn[aria-expanded="true"] { background: var(--neutral-100); }
+.bell-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+.bell-panel {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  width: min(360px, calc(100vw - 32px));
+  background: #ffffff;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  overflow: hidden;
+}
+.bell-head { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--neutral-100); font-size: 0.88rem; }
+.bell-list { max-height: 360px; overflow-y: auto; }
+.bell-item {
+  width: 100%;
+  display: flex;
+  gap: 0.6rem;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--neutral-100);
+  background: #ffffff;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.83rem;
+  color: var(--neutral-700);
+}
+.bell-item:hover { background: var(--neutral-50); }
+.bell-item.unread { background: var(--primary-light); }
+.bell-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--neutral-100);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.bell-text { display: grid; gap: 0.15rem; min-width: 0; }
+.bell-meta { font-size: 0.74rem; color: var(--neutral-500); }
+.bell-empty { padding: 1.2rem; font-size: 0.85rem; color: var(--neutral-500); text-align: center; }
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.2rem 0.1rem;
+}
+.link-btn:hover { text-decoration: underline; }
+.link-btn.danger { color: var(--danger); }
+
+.tab-count {
+  margin-left: 0.25rem;
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  padding: 0.05rem 0.42rem;
+}
+
+/* Composer */
+.note-composer {
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  background: var(--neutral-50);
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.composer-who { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; }
+.composer-field { position: relative; }
+.note-input { width: 100%; min-height: 80px; resize: vertical; }
+.composer-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.composer-row .form-select { flex: 0 1 240px; min-width: 0; }
+.visibility { display: flex; gap: 0.8rem; font-size: 0.84rem; font-weight: 600; color: var(--neutral-700); }
+.visibility label { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+.note-counter { font-size: 0.75rem; color: var(--neutral-400); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* Mention autocomplete */
+.mention-box {
+  position: absolute;
+  left: 0.5rem;
+  top: calc(100% - 0.25rem);
+  z-index: 50;
+  width: min(320px, 100%);
+  background: #ffffff;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.mention-option {
+  width: 100%;
+  border: none;
+  background: #ffffff;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.mention-option.active, .mention-option:hover { background: var(--primary-light); }
+.mention-avatar, .note-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.mention { background: var(--primary-light); color: var(--primary); font-weight: 700; border-radius: 4px; padding: 0 0.15rem; }
+
+/* Filter chips */
+.notes-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.9rem; }
+.filter-chip {
+  border: 1px solid var(--neutral-300);
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--neutral-600);
+  cursor: pointer;
+}
+.filter-chip.active { background: var(--neutral-900); border-color: var(--neutral-900); color: #ffffff; }
+.notes-summary { margin-left: auto; font-size: 0.78rem; }
+
+/* Note cards */
+.note-card {
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.75rem;
+  background: #ffffff;
+}
+.note-card.pinned { border-color: var(--warning-border); background: #fffdf5; }
+.note-card.private { border-style: dashed; background: var(--neutral-50); }
+.note-card.deleted { background: var(--neutral-50); }
+.note-card.reply { border: none; border-left: 2px solid var(--neutral-200); border-radius: 0; padding: 0.4rem 0 0.4rem 0.85rem; margin: 0.6rem 0 0; background: transparent; }
+.note-head { display: flex; gap: 0.6rem; align-items: flex-start; }
+.note-author { min-width: 0; flex: 1; font-size: 0.86rem; }
+.note-meta { font-size: 0.74rem; color: var(--neutral-400); }
+.note-badges { display: flex; gap: 0.3rem; flex-wrap: wrap; justify-content: flex-end; }
+.note-badge { font-size: 0.7rem; font-weight: 700; border-radius: 999px; padding: 0.12rem 0.5rem; white-space: nowrap; }
+.note-badge.pin { background: var(--warning-bg); color: #b45309; }
+.note-badge.priv { background: var(--neutral-200); color: var(--neutral-700); }
+.note-badge.app { background: var(--primary-light); color: var(--primary); }
+.note-body { margin: 0.5rem 0 0 2.2rem; font-size: 0.9rem; color: var(--neutral-800); line-height: 1.55; overflow-wrap: anywhere; }
+.note-card.reply .note-body { margin-left: 2.2rem; }
+.note-actions { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.45rem 0 0 2.2rem; }
+.note-edit, .note-reply-form { margin: 0.6rem 0 0 2.2rem; display: grid; gap: 0.4rem; }
+.note-edit .note-actions, .note-reply-form .note-actions { margin-left: 0; }
+.note-replies { margin-left: 1.2rem; }
+.confirm-inline { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.8rem; color: var(--danger); font-weight: 600; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .navbar .user-profile.team-switcher { display: flex; position: absolute; top: 0.6rem; right: max(16px, env(safe-area-inset-right, 0px)); }
+  .navbar-container { position: relative; }
+  .team-switcher .user-info, .team-switcher .user-avatar { display: none; }
+  .note-body, .note-actions, .note-edit, .note-reply-form { margin-left: 0; }
+  .note-replies { margin-left: 0.4rem; }
+  .note-counter { margin-left: 0; }
+}

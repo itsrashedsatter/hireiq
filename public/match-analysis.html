@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireIQ — AI Job-Match Scoring &amp; Skill Gap Analysis (F5)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+  <style>
+    .score-ring {
+      min-width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border: 2px solid;
+      padding: 0.25rem 0.5rem;
+    }
+    .score-high {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+    .score-mid {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .score-low {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+    .score-num {
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+    .score-sub {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      opacity: 0.85;
+    }
+    .tag-matched {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .tag-missing {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+      background: var(--neutral-50);
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--neutral-200);
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--neutral-600);
+    }
+    .bar-track {
+      height: 7px;
+      background: var(--neutral-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+    .batch-panel {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .engine-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #ddd6fe;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="brand-section">
+        <a href="/" class="brand-logo">
+          <span>⚡</span> Hire<span>IQ</span>
+        </a>
+        <span class="badge-course">CSE470: Software Engineering</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📊 Job Postings (F2)</a>
+        <a href="/requisitions.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">📋 Job Requisitions (F1)</a>
+        <a href="/match-analysis.html" class="nav-btn active" style="text-decoration:none; display:inline-flex; align-items:center;">🎯 AI Match Scoring (F5)</a>
+        <a href="/email-manager.html" class="nav-btn" style="text-decoration:none; display:inline-flex; align-items:center;">✉️ Email Engine (F13)</a>
+      </nav>
+
+      <div class="user-profile">
+        <div class="user-avatar">RS</div>
+        <div class="user-info">
+          <span class="user-name">Rashed Satter</span>
+          <span class="user-role">ID: 24241101 &bull; Sprint 3 (F5)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">🎯 AI Job-Match Scoring &amp; Skill Gap Analysis</h1>
+        <p class="page-subtitle">TF-IDF cosine similarity + weighted scoring (Skills 50%, TF-IDF 20%, Experience 20%, Education 10%) producing 0–100 scores with green matched and red missing skill tags.</p>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button id="btnOpenCustomMatch" class="btn-primary">
+          <span>🧪</span> Score Custom Resume
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Metrics Row -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Scored Candidates</span>
+          <span id="metricEvaluated" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-blue">🧮</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Average Score</span>
+          <span id="metricAvgScore" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-purple">📈</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Strong Match (&ge;75)</span>
+          <span id="metricStrong" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-green">🟢</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Moderate (50–74)</span>
+          <span id="metricModerate" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-yellow">🟡</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-data">
+          <span class="metric-label">Top Score</span>
+          <span id="metricTopScore" class="metric-value">0</span>
+        </div>
+        <div class="metric-icon-box icon-red">🏆</div>
+      </div>
+    </div>
+
+    <!-- Batch AI Scoring Panel -->
+    <div class="batch-panel">
+      <div>
+        <div style="font-weight:700; color:var(--neutral-900); font-size:0.95rem;">⚡ Run Python scikit-learn TF-IDF Match Engine</div>
+        <div style="font-size:0.82rem; color:var(--neutral-600);">Select a job posting to evaluate all parsed applicant resumes against its F2 weighted skill profile.</div>
+      </div>
+      <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap;">
+        <select id="batchJobSelect" class="filter-select" style="min-width:260px;"></select>
+        <button id="btnRunBatchMatch" class="btn-primary">⚡ Score All Applicants</button>
+      </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filter-card">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="matchSearchInput" class="search-input" placeholder="Search by candidate name, application ID, job title, or skill...">
+      </div>
+
+      <select id="matchJobFilter" class="filter-select">
+        <option value="All">All Job Postings</option>
+      </select>
+
+      <select id="matchScoreFilter" class="filter-select">
+        <option value="">All Score Ranges</option>
+        <option value="75">Strong Matches (&ge; 75)</option>
+        <option value="50">Moderate+ (&ge; 50)</option>
+        <option value="0">All Scores (&ge; 0)</option>
+      </select>
+    </div>
+
+    <!-- Match Results Grid -->
+    <div id="matchesContainer" class="postings-grid"></div>
+  </main>
+
+  <!-- Custom Resume Evaluation Modal -->
+  <div id="customMatchModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">🧪 Evaluate Candidate Resume vs. Job Posting</h3>
+        <button id="btnCloseCustomModal" class="btn-close">&times;</button>
+      </div>
+      <form id="customMatchForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group form-full">
+              <label class="form-label" for="customJobSelect">Target Job Posting *</label>
+              <select id="customJobSelect" class="form-select" required></select>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="presetApplicantSelect">Load Existing Parsed Applicant (Optional)</label>
+              <select id="presetApplicantSelect" class="form-select">
+                <option value="">-- Enter Custom Candidate Manually --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="candName">Candidate Name *</label>
+              <input type="text" id="candName" class="form-input" placeholder="e.g. Ayesha Rahman" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="candExp">Experience (Years) *</label>
+              <input type="number" step="0.5" min="0" max="40" id="candExp" class="form-input" value="4" required>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="candEducation">Education *</label>
+              <input type="text" id="candEducation" class="form-input" placeholder="e.g. B.Sc. in Computer Science" required>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="candSkills">Extracted Skills (Comma-Separated) *</label>
+              <input type="text" id="candSkills" class="form-input" placeholder="e.g. Node.js, Express, PostgreSQL, REST API, Docker" required>
+            </div>
+
+            <div class="form-group form-full">
+              <label class="form-label" for="candResumeText">Resume Summary / Full Text (Vectorized via TF-IDF) *</label>
+              <textarea id="candResumeText" class="form-textarea" placeholder="Paste candidate resume text here for TF-IDF cosine similarity scoring..." required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelCustomModal" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Compute AI Match Score</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Breakdown Details Modal -->
+  <div id="matchDetailsModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 740px;">
+      <div class="modal-header">
+        <h3 class="modal-title">AI Match Score &amp; Skill Gap Breakdown</h3>
+        <button id="btnCloseMatchDetails" class="btn-close">&times;</button>
+      </div>
+      <div id="matchDetailsBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="document.getElementById('matchDetailsModal').classList.remove('active')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <footer class="footer">
+    <p><strong>HireIQ</strong> &mdash; AI-Powered Recruitment &amp; Applicant Tracking System</p>
+    <p style="margin-top: 0.25rem;">CSE470: Software Engineering Project &bull; Group 10 &bull; Feature F5: AI Job-Match Scoring &amp; Skill Gap Analysis (Sprint 3) &bull; MVC Architecture</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/match-analysis.js"></script>
+</body>
+</html>

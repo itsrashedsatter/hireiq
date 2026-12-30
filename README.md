@@ -11,10 +11,10 @@
 
 | Student ID | Name | Role / Focus | GitHub Profile |
 | :---: | :---: | :---: | :---: |
-| 24241101 | Rashed Satter | Member 4  | [@itsrashedsatter](https://github.com/itsrashedsatter) |
 | 24301191 | Saad Bin Shadi Srabon | Member 1 | [@NeatChain9-coder](https://github.com/NeatChain9-coder) |
-| 22301510 | Mehrab Arefin | Member 3 | [@Mehrab-Arefin](https://github.com/Mehrab-Arefin) |
 | 23101118 | M M Tariqul Islam Siam | Member 2 | [@siamknowsnothing](https://github.com/siamknowsnothing) |
+| 22301510 | Mehrab Arefin | Member 3 | [@Mehrab-Arefin](https://github.com/Mehrab-Arefin) |
+| 24241101 | Rashed Satter | Member 4 | [@itsrashedsatter](https://github.com/itsrashedsatter) |
 
 ---
 
@@ -31,6 +31,19 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 
 ---
 
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript (`public/`) |
+| **Backend** | Node.js, Express.js (`server.js`, `routes/`, `controllers/`) |
+| **Data Persistence** | JSON File Store (`config/database.js`, `data/*.json`) |
+| **AI / ML Service (Planned)** | Python, FastAPI, spaCy, scikit-learn |
+| **Email Automation** | Asynchronous Node.js Queue Service (`services/emailService.js`) / Google Apps Script |
+| **Architecture** | MVC (Model-View-Controller) |
+
+---
+
 ## 20 Core Features
 
 | # | Feature | Description | Module |
@@ -38,8 +51,8 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 | 1 | **Job Requisition & Approval Workflow** *(Sprint 2 - Rashed)* | Hiring managers submit vacancy requests with headcount, justification, and budget; HR approves, requests changes, or rejects with a reason. Only approved requisitions can become job postings. | HR / Planning |
 | 2 | **Job Posting Management** *(Sprint 1 - Rashed)* | Recruiters create, edit, publish, pause, and close postings with weighted required skills, salary range, source tags, and automatic deadline closure. | Recruitment |
 | 3 | **Candidate Application Portal** | Candidates browse and filter open roles, submit resumes/cover letters, and track real-time application status. | Portal |
-| 4 | **Resume Parsing & Data Extraction** | AI microservice extracts contact details, skills, education, and experience from resumes using NLP. | AI / Engine |
-| 5 | **AI Job-Match Scoring & Skill Gap Analysis** | Vectorized TF-IDF cosine similarity and custom weighted formula produce a 0–100 match score with skill tags. | AI / Matching |
+| 4 | **Resume Parsing & Data Extraction** *(Sprint 1 - Siam)* | AI microservice extracts contact details, skills, education, and experience from resumes using NLP. | AI / Engine |
+| 5 | **AI Job-Match Scoring & Skill Gap Analysis** *(Sprint 3 - Rashed)* | Vectorized TF-IDF cosine similarity and custom weighted formula produce a 0–100 match score with green matched and red missing skill tags. | AI / Matching |
 | 6 | **Candidate Ranking & Auto-Shortlisting** | Applicants ranked by match score; threshold auto-shortlists qualified candidates with bulk actions. | Screening |
 | 7 | **Blind Screening Mode** | Hides candidate name, photo, gender, and contact info until shortlisting to eliminate bias. | Compliance |
 | 8 | **Applicant Pipeline (Kanban) Management** | Interactive drag-and-drop board enforcing stage transitions (Applied → Screening → Interview → Offer → Hired). | Pipeline |
@@ -48,9 +61,9 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 | 11 | **Candidate Comparison & Decision Support** | Side-by-side matrix of 2–4 candidates comparing scores, skill gaps, experience, and interviewer ratings. | Decision |
 | 12 | **Offer Letter Generation & Response Tracking** | Automated PDF offer letter generation with secure signing/response link for candidates. | Offers |
 | 13 | **Automated Email Notification Engine** *(Sprint 1 - Mehrab)* | Asynchronous queue-based notification dispatcher with customizable templates, variable interpolation, delivery audit trail, 1-click retry, and weekly HR digest. | Automation |
-| 14 | **Candidate Profile, Search & History** | Unified candidate profiles tracking all historical applications, timeline events, and notes. | Talent CRM |
+| 14 | **Candidate Profile, Search & History** *(Sprint 2 - Siam)* | Unified candidate profiles tracking all historical applications, timeline events, and notes. | Talent CRM |
 | 15 | **Talent Pool & Past-Candidate Re-Matching** | Archived talent pool matching previous applicants against newly published job requisitions. | Sourcing |
-| 16 | **Hiring Team Collaboration & Internal Notes** | Team comments, private notes, and @mentions on candidate files visible only to hiring stakeholders. | Collaboration |
+| 16 | **Hiring Team Collaboration & Internal Notes** *(Sprint 3 - Siam)* | Team comments, private notes, and @mentions on candidate files visible only to hiring stakeholders. | Collaboration |
 | 17 | **Recruiter Dashboard & Action Alerts** | KPI metrics, active pipeline summaries, today's interviews, and overdue action items. | Dashboard |
 | 18 | **Recruitment Analytics & Reports** | Time-to-hire, funnel conversion rates, department breakdowns, and CSV export. | Analytics |
 | 19 | **Source Effectiveness & Cost-per-Hire Tracking** | Attribution tracking per source channel (LinkedIn, BDJobs, Referral) against recruitment budget. | Finance |
@@ -62,12 +75,6 @@ The platform bridges hiring managers, recruiters, interview panels, and candidat
 
 Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, **Sprint 2**: 1 feature, **Sprint 3**: 1 feature, **Sprint 4**: 2 features), ordered so that prerequisite features are implemented before dependent features.
 
-### Member 4 – Rashed Satter (ID: 24241101)
-- **Sprint 1**: **F2: Job Posting Management** *(Done)*
-- **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
-- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis**
-- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
-
 ### Member 1 – Saad Bin Shadi Srabon (ID: 24301191)
 - **Sprint 1**: **F3: Candidate Application Portal**
 - **Sprint 2**: **F20: Hiring Audit Trail & Activity Log**
@@ -77,7 +84,7 @@ Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, 
 ### Member 2 – M M Tariqul Islam Siam (ID: 23101118)
 - **Sprint 1**: **F4: Resume Parsing & Data Extraction** *(Done)*
 - **Sprint 2**: **F14: Candidate Profile, Search & History** *(Done)*
-- **Sprint 3**: **F16: Hiring Team Collaboration & Internal Notes**
+- **Sprint 3**: **F16: Hiring Team Collaboration & Internal Notes** *(Done)*
 - **Sprint 4**: **F6: Candidate Ranking & Auto-Shortlisting**, **F15: Talent Pool & Past-Candidate Re-Matching**
 
 ### Member 3 – Mehrab Arefin (ID: 22301510)
@@ -85,6 +92,12 @@ Each member completes **5 features across 4 sprints** (**Sprint 1**: 1 feature, 
 - **Sprint 2**: **F8: Applicant Pipeline (Kanban) Management**
 - **Sprint 3**: **F9: Interview Scheduling & Conflict Detection**
 - **Sprint 4**: **F10: Interview Panel Scorecards & Feedback Consolidation**, **F11: Candidate Comparison & Hiring Decision Support**
+
+### Member 4 – Rashed Satter (ID: 24241101)
+- **Sprint 1**: **F2: Job Posting Management** *(Done)*
+- **Sprint 2**: **F1: Job Requisition & Approval Workflow** *(Done)*
+- **Sprint 3**: **F5: AI Job-Match Scoring & Skill Gap Analysis** *(Done)*
+- **Sprint 4**: **F19: Source Effectiveness & Cost-per-Hire Tracking**, **F18: Recruitment Analytics & Reports**
 
 ---
 
@@ -106,7 +119,16 @@ hireiq/
 │   ├── applications.json         # F14: Candidate ↔ job applications with stage history
 │   ├── candidate_events.json     # F14: Candidate timeline (history) events
 │   ├── id_counters.json          # F4/F14: Last id issued per record type (ids are never reused)
-│   └── skills_taxonomy.json      # F4: Canonical skills + aliases used for skill extraction
+│   ├── skills_taxonomy.json      # F4: Canonical skills + aliases used for skill extraction
+│   ├── parsed_resumes.json       # F5: Parsed resume records used by match scoring
+│   ├── job_match_results.json    # F5: AI job-match & skill gap results
+│   ├── users.json                # F16: Hiring team members (demo users)
+│   ├── notes.json                # F16: Internal notes and replies
+│   └── notifications.json        # F16: @mention and reply notifications
+├── ai_service/
+│   ├── scorer.py                 # F5: Python scikit-learn TF-IDF cosine & weighted scorer
+│   ├── main.py                   # F5: FastAPI microservice wrapper (/match)
+│   └── requirements.txt          # F5: Python AI dependencies
 ├── models/
 │   ├── JobPosting.js             # Model: CRUD, filtering, search, auto-deadline closing
 │   ├── JobSkill.js               # Model: Weighted required skills (weights 1 to 5)
@@ -114,48 +136,65 @@ hireiq/
 │   ├── Resume.js                 # F4 Model: Store, filter, correct, re-parse resumes
 │   ├── Candidate.js              # F14 Model: Profiles, matching, search, edits, merge
 │   ├── Application.js            # F14 Model: Minimal applications + stage history (extended by F3/F8)
-│   └── CandidateEvent.js         # F14 Model: Timeline events (other features can record events)
+│   ├── JobMatchResult.js         # F5 Model: AI match evaluations, metrics & skill gap storage
+│   ├── CandidateEvent.js         # F14 Model: Timeline events (other features can record events)
+│   ├── User.js                   # F16 Model: Team members
+│   ├── Note.js                   # F16 Model: Notes, visibility, replies, pins, @mentions
+│   └── Notification.js           # F16 Model: Notifications per team member
 ├── middleware/
-│   └── currentUser.js            # Who is acting (req.actor), recorded in candidate history
+│   └── currentUser.js            # Who is acting: team member from X-User-Id (F16), requireUser guard
 ├── services/
+│   ├── aiClientService.js        # F5: Bridge between Express controllers & Python AI service
+│   ├── emailService.js           # F13: Asynchronous email queue service
 │   ├── textExtractor.js          # F4: PDF / DOCX / TXT → plain text
 │   └── resumeParser.js           # F4: Information-extraction engine (contact, skills, education, experience)
 ├── controllers/
 │   ├── jobPostingController.js   # Controller: Business logic, validation, status transitions
 │   ├── requisitionController.js  # Controller: Requisition workflow & approval validation
+│   ├── jobMatchController.js     # F5 Controller: Match scoring & batch job evaluation
 │   ├── resumeController.js       # F4 Controller: Upload/parse validation & responses
-│   └── candidateController.js    # F14 Controller: Search, profile, edits, applications, merge
+│   ├── candidateController.js    # F14 Controller: Search, profile, edits, applications, merge
+│   └── collaborationController.js # F16 Controller: Users, notes, notifications
 ├── routes/
 │   ├── jobPostingRoutes.js       # Routes: /api/job-postings
 │   ├── requisitionRoutes.js      # Routes: /api/requisitions
+│   ├── jobMatchRoutes.js         # F5 Routes: /api/job-matches
 │   ├── resumeRoutes.js           # F4 Routes: /api/resumes (multipart upload via multer)
-│   └── candidateRoutes.js        # F14 Routes: /api/candidates, /api/applications
+│   ├── candidateRoutes.js        # F14 Routes: /api/candidates, /api/applications
+│   └── collaborationRoutes.js    # F16 Routes: /api/users, /api/candidates/:id/notes, /api/notes, /api/notifications
 ├── public/
 │   ├── index.html                # View: Recruiter Job Posting Management & Candidate Portal View
 │   ├── requisitions.html         # View: Job Requisition & HR Approval Workflow (F1)
+│   ├── match-analysis.html       # View: AI Job-Match Scoring & Skill Gap Analysis (F5)
 │   ├── email-manager.html        # View: Automated Email Engine Dashboard (F13)
 │   ├── resumes.html              # F4 View: Resume upload, parsed data, review & correct
 │   ├── candidates.html           # F14 View: Candidate search, profile, applications, history
 │   ├── css/
 │   │   ├── styles.css            # View: Responsive styling and UI components
 │   │   ├── resumes.css           # F4 View: Resume parser page styles
-│   │   └── candidates.css        # F14 View: Candidate page styles
+│   │   ├── candidates.css        # F14 View: Candidate page styles
+│   │   └── team.css              # F16 View: Team switcher, bell, notes
 │   └── js/
 │       ├── api.js                # View/Helper: Frontend API service
 │       ├── app.js                # View/Helper: Reactive UI, modals, dynamic skills builder
 │       ├── requisitions.js       # View/Helper: F1 Requisition submission & HR review UI
+│       ├── match-analysis.js     # F5 View/Helper: Score cards, green/red skill tags & modal
 │       ├── resumeApi.js          # F4 View/Helper: Resume API service
 │       ├── resumes.js            # F4 View/Helper: Upload, details modal, corrections
 │       ├── candidateApi.js       # F14 View/Helper: Candidate API service
-│       └── candidates.js         # F14 View/Helper: Filters, profile tabs, stage updates, merge
+│       ├── candidates.js         # F14/F16 View/Helper: Filters, profile tabs, stage updates, merge, notes
+│       ├── team.js               # F16 View/Helper: Team member switcher, notification bell, @mention autocomplete
+│       └── noteApi.js            # F16 View/Helper: Notes API service
 ├── uploads/                      # F4: Uploaded resume files (git-ignored, created at runtime)
 └── test/
     ├── test_f1.js                # Automated verification suite for F1
     ├── test_f2.js                # Automated verification suite for F2
     ├── test_f4.js                # Automated verification suite for F4 (77 checks)
+    ├── test_f5.js                # Automated verification suite for F5
     ├── test_f13.js               # Automated verification suite for F13
     ├── test_f14.js               # Automated verification suite for F14 (84 checks)
     ├── helpers/openJobs.js       # Keeps the seed jobs open during tests (their deadlines pass in real time)
+    ├── test_f16.js               # Automated verification suite for F16 (58 checks)
     ├── helpers/dataSnapshot.js   # Restores data/ after a test run
     └── fixtures/                 # F4: Sample resumes (TXT, DOCX, PDF) with fictional data
 ```
@@ -167,59 +206,21 @@ hireiq/
 
 ---
 
-## Feature 2 (Sprint 1) Highlights: Job Posting Management
+## Feature 5 (Sprint 3) Highlights: AI Job-Match Scoring & Skill Gap Analysis
 
-1. **Requisition-Linked or Standalone Creation**:
-   - Recruiters can select an approved vacancy requisition (e.g., `REQ-101`) to automatically populate title, department, and budget.
-   - Alternatively, recruiters can author standalone postings directly.
-2. **Dynamic Weighted Required Skills Builder**:
-   - Recruiters can add any number of required skills and assign each an importance weight from **1 to 5** (1: Basic / Nice-to-have, 2: Familiar, 3: Competent, 4: Advanced, 5: Critical / Must-have).
-   - These skill weights directly feed into Sprint 3's AI Match Scoring algorithm (F5).
-3. **Application Deadline & Auto-Close Logic**:
-   - Every posting carries an application deadline date.
-   - When the deadline passes, the system **automatically flags and transitions the posting to `Closed` status**, preventing overdue applications while displaying an audit badge.
-4. **Lifecycle Status Management**:
-   - Easy status transitions between `Published` (Active), `Paused` (Temporarily on hold), and `Closed` (Ended).
-5. **Real-time Search & Multi-facet Filtering**:
-   - Instant search across job title, department, skills, and source channels.
-   - Filter by status, department, experience level, and source tag.
-6. **Candidate Career View Toggle**:
-   - Preview mode showing how active openings appear to public applicants.
+**Assigned Member:** Rashed Satter (ID: 24241101) • Member 4
+
+1. **Python `scikit-learn` TF-IDF Cosine Similarity (`ai_service/scorer.py` & `main.py`)**:
+   - Vectorizes resume text and job descriptions using `TfidfVectorizer` (unigrams + bigrams) and computes cosine similarity.
+2. **Custom Weighted Scoring Formula (`0–100`)**:
+   - Combines **Weighted Skills (`50%`)**, **TF-IDF Cosine Similarity (`20%`)**, **Experience (`20%`)**, and **Education (`10%`)**.
+3. **Visual Skill Gap Analysis**:
+   - Compares parsed candidate skills and resume text against `F2` weighted `JobSkill` requirements, rendering **green tags** for matched skills and **red tags** for missing skills.
+4. **Batch Job Scoring & Custom Resume Testing**:
+   - Evaluate all applicants for any job posting in one click or test any custom resume directly from `match-analysis.html`.
 
 ---
 
-## Feature 13 (Sprint 1) Highlights: Automated Email Notification Engine
-
-**Assigned Member:** Mehrab Arefin (ID: 22301510) • Member 3
-
-1. **8 Core Recruitment Event Templates**:
-   - `application_received`: Auto-acknowledgment with application ID and tracking link.
-   - `candidate_shortlisted`: Positive notification with AI match score and next-step briefings.
-   - `interview_invite`: Structured invitation with date, time, mode, panel members, and meeting link.
-   - `interview_updated`: Rescheduling notice with modified timings and conflict notes.
-   - `candidate_rejected`: Respectful rejection notice with talent pool retention option.
-   - `offer_letter`: Formal offer notice with compensation, deadline, and secure signing URL.
-   - `candidate_hired`: Onboarding welcome notice with reporting manager attribution.
-   - `weekly_hr_digest`: High-level operational digest summarizing metrics for HR leadership.
-2. **Template Customizer & Live Variable Preview Engine**:
-   - Admins can customize email subjects and HTML bodies directly from the UI.
-   - Clickable variable pills (`{{candidate_name}}`, `{{job_title}}`, etc.) enable easy variable insertion.
-   - Live rendered preview pane renders substitutions in real time.
-3. **Asynchronous Non-Blocking Queue Processor**:
-   - Integrated in `services/emailService.js`.
-   - Incoming email requests are instantly logged as `Queued` and processed in the background without freezing caller threads.
-4. **Resilient Failure Handling & Automatic Retries**:
-   - Handles network and mailer exceptions gracefully.
-   - Re-attempts delivery up to `max_attempts = 3` before marking permanent failure.
-5. **Delivery Audit Trail & 1-Click Manual Retry**:
-   - Full transactional tracking in `email_logs.json` with delivery timestamps and error stack traces.
-   - 1-Click "Retry" button on the UI allows instant re-dispatch with optional destination correction.
-6. **Scheduled Weekly HR Digest**:
-   - Compiles live data from `JobPosting` metrics and dispatches an executive overview to HR managers.
-7. **Cross-Member Service Integration Layer**:
-   - Teammates trigger notifications via single-line helper methods (`emailService.triggerApplicationReceived({...})`).
-
----
 
 ## Feature 4 (Sprint 1) Highlights: Resume Parsing & Data Extraction
 
@@ -302,7 +303,7 @@ hireiq/
    - *This Application model is intentionally minimal; F3 (Candidate Portal) and F8 (Kanban pipeline) will extend it.*
 4. **Timeline**:
    - Everything that happens to a candidate is recorded with who did it and when: profile created, resumes added/corrected/removed, applications, stage changes, edits, tags and merges. It can be filtered by type.
-   - Other features can add their own events through `CandidateEvent.record()` (F16, planned for Sprint 3, will use this for notes).
+   - Other features can add their own events through `CandidateEvent.record()` (F16 uses this for team notes).
 5. **Tags, duplicates and merge**:
    - Free-form tags (e.g. *Referral*, *Remote*) for grouping candidates.
    - Profiles with the same name, phone or LinkedIn are flagged as **possible duplicates**; merging moves resumes, applications and history into one profile.
@@ -332,6 +333,43 @@ hireiq/
 
 ---
 
+## Feature 16 (Sprint 3) Highlights: Hiring Team Collaboration & Internal Notes
+
+*Owner: M M Tariqul Islam Siam (23101118)* · UI: the **💬 Team Notes** tab in a candidate profile (`/candidates.html`)
+
+1. **Hiring team members**:
+   - The four group members are demo users with roles (Recruiter, Hiring Manager, Interviewer). Pick who you are from the switcher in the top bar; every request carries that choice in the `X-User-Id` header.
+   - *There is no login yet. The header is a stand-in, so a real sign-in can replace it without changing the controllers or models.*
+2. **Internal notes on a candidate**:
+   - Notes are **never shown to candidates**: they are not part of any candidate or resume response, and the notes API refuses requests without a team member (`401`).
+   - **Team** notes are visible to the whole hiring team. **Private** notes (🔒 Only me) are visible only to their author and stay out of the shared history.
+   - A note can be general or about a specific application (job). Filter the list by application.
+3. **Discussion**:
+   - One level of **replies** under a team note.
+   - **@mentions** with autocomplete (`@saad`). Mentioned teammates are notified; unknown names are reported back instead of silently ignored. Mentions are refused in private notes.
+   - Any teammate can **pin** an important team note to the top; only the author can **edit** or **delete** a note. A deleted note with replies stays as "deleted" so the replies still make sense.
+4. **Notifications**: the 🔔 bell shows @mentions and replies to your notes, with unread counts. Opening one jumps to that candidate's notes. Mark one or all as read.
+5. **History integration (F14)**: team notes appear in the candidate's history, and every action (stage changes, edits, notes) now records the real team member who did it. Notes move with a profile when duplicates are merged.
+
+### F16 API Endpoints
+
+All note and notification endpoints need the `X-User-Id` header of a team member.
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| `GET` | `/api/users` | Team members (for the switcher and @mention autocomplete) |
+| `GET` | `/api/users/me` | Current team member and unread notification count |
+| `GET` | `/api/candidates/:id/notes` | Threads visible to you (pinned first). `?application_id=APP-…` or `general` |
+| `POST` | `/api/candidates/:id/notes` | Post `{ body, visibility: team\|private, application_id?, parent_id? }` |
+| `PUT` | `/api/notes/:id` | Edit your note `{ body }` (only newly mentioned people are notified) |
+| `DELETE` | `/api/notes/:id` | Delete your note |
+| `PATCH` | `/api/notes/:id/pin` | Pin or unpin `{ pinned: true\|false }` |
+| `GET` | `/api/notes/counts` | Visible note count per candidate |
+| `GET` | `/api/notifications` | Your notifications (`?unread=true`) |
+| `POST` | `/api/notifications/read` | Mark `{ ids: [...] }` read, or all when no ids |
+
+---
+
 ## Getting Started
 
 ### Prerequisites
@@ -354,6 +392,7 @@ npm start
 Open your browser and navigate to:
 - Recruiter Job Posting Portal (F2): `http://localhost:8000`
 - Job Requisition & Approval Workflow (F1): `http://localhost:8000/requisitions.html`
+- AI Job-Match Scoring & Skill Gap Analysis (F5): `http://localhost:8000/match-analysis.html`
 - Email Engine & Audit Dashboard (F13): `http://localhost:8000/email-manager.html`
 - Resume Parser (F4): `http://localhost:8000/resumes.html`
 - Candidate Profiles & Search (F14): `http://localhost:8000/candidates.html`
@@ -372,6 +411,9 @@ node test/test_f2.js
 # Run Feature 4 (Resume Parsing & Data Extraction) verification
 node test/test_f4.js
 
+# Run Feature 5 (AI Job-Match Scoring & Skill Gap Analysis) verification
+node test/test_f5.js
+
 # Run Feature 13 (Automated Email Notification Engine) verification
 node test/test_f13.js
 ```
@@ -382,6 +424,11 @@ The F4 suite (77 checks) covers the parser engine (contact, skills, education, e
 npm run test:f14   # or: node test/test_f14.js
 ```
 The F14 suite (84 checks) covers search (keywords, every filter, sorting, pagination), profiles and timelines, linking new resumes by email/phone, resubmissions, edits with locked fields, tags, applications and stage changes, syncing with resume corrections/deletions, duplicate detection and merging, metrics, and the safeguards above.
+
+```bash
+npm run test:f16   # or: node test/test_f16.js
+```
+The F16 suite (58 checks) covers team-only access, posting with @mentions (case-insensitive, unknown names, emails ignored), validation, private-note privacy, replies and their notifications, author-only edit/delete, pinning, filters, notification read state, the acting member in candidate history, and notes following a profile merge.
 
 ---
 

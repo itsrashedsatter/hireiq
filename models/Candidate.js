@@ -573,6 +573,7 @@ class Candidate {
     this.saveAll(candidates.filter(c => c.id !== sourceId));
     Application.reassign(sourceId, targetId);
     CandidateEvent.reassign(sourceId, targetId);
+    require('./Note').reassignCandidate(sourceId, targetId); // F16: notes follow the merge
     CandidateEvent.record({
       candidate_id: targetId,
       type: 'profiles_merged',

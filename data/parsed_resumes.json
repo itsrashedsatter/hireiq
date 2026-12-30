@@ -1,0 +1,72 @@
+[
+  {
+    "application_id": "APP-2001",
+    "job_posting_id": "JOB-1001",
+    "candidate_name": "Nadia Rahman",
+    "candidate_email": "nadia.rahman.dev@example.com",
+    "experience_years": 5.5,
+    "education": "B.Sc. in Computer Science & Engineering (BRAC University)",
+    "skills": ["Node.js", "Express.js", "React", "PostgreSQL", "REST API", "Microservices", "Docker", "CI/CD"],
+    "resume_text": "Senior Full Stack Software Engineer with 5.5 years of production experience building high-throughput Node.js and Express microservices, scalable REST APIs, React frontend architectures, PostgreSQL relational schemas, and Docker CI/CD deployment workflows."
+  },
+  {
+    "application_id": "APP-2002",
+    "job_posting_id": "JOB-1001",
+    "candidate_name": "Tanvir Ahmed",
+    "candidate_email": "tanvir.ahmed.eng@example.com",
+    "experience_years": 3.0,
+    "education": "B.Sc. in Software Engineering",
+    "skills": ["Node.js", "Express", "MySQL", "JavaScript", "Git"],
+    "resume_text": "Full Stack Developer with 3 years of experience developing Node.js Express backend APIs, MySQL databases, and JavaScript web applications. Familiar with Agile delivery and Git workflows."
+  },
+  {
+    "application_id": "APP-2003",
+    "job_posting_id": "JOB-1001",
+    "candidate_name": "Farhan Chowdhury",
+    "candidate_email": "farhan.c@example.com",
+    "experience_years": 1.5,
+    "education": "Diploma in Web Design",
+    "skills": ["HTML", "CSS", "WordPress", "Figma"],
+    "resume_text": "Junior Web Designer with 1.5 years of experience creating responsive landing pages with HTML, CSS, WordPress themes, and Figma UI mockups."
+  },
+  {
+    "application_id": "APP-2004",
+    "job_posting_id": "JOB-1002",
+    "candidate_name": "Samira Islam",
+    "candidate_email": "samira.ux@example.com",
+    "experience_years": 6.0,
+    "education": "Master in Human-Computer Interaction",
+    "skills": ["Figma", "Design Systems", "User Research", "Usability Testing", "Wireframing", "Prototyping", "HTML", "CSS"],
+    "resume_text": "Lead UI/UX Designer with 6 years of experience building scalable Figma design systems, conducting user research and usability testing sessions, interactive wireframing and prototyping, and collaborating with engineers using HTML and CSS."
+  },
+  {
+    "application_id": "APP-2005",
+    "job_posting_id": "JOB-1002",
+    "candidate_name": "Rifat Hasan",
+    "candidate_email": "rifat.design@example.com",
+    "experience_years": 3.5,
+    "education": "B.A. in Graphic Design",
+    "skills": ["Figma", "Wireframing", "Adobe Illustrator", "Photoshop"],
+    "resume_text": "Product Designer with 3.5 years of experience creating wireframes, marketing banners, and Figma prototypes for mobile e-commerce products."
+  },
+  {
+    "application_id": "APP-2006",
+    "job_posting_id": "JOB-1003",
+    "candidate_name": "Dr. Ayesha Siddiqua",
+    "candidate_email": "ayesha.ai@example.com",
+    "experience_years": 4.5,
+    "education": "Ph.D. in Artificial Intelligence & NLP",
+    "skills": ["Python", "PyTorch", "spaCy", "NLP", "Scikit-Learn", "TF-IDF", "FastAPI"],
+    "resume_text": "Machine Learning Engineer and AI researcher with 4.5 years of experience building Python and PyTorch models, spaCy Named Entity Recognition (NER) pipelines for resume extraction, Scikit-Learn TF-IDF vectorization, cosine similarity ranking, and FastAPI microservices."
+  },
+  {
+    "application_id": "APP-2007",
+    "job_posting_id": "JOB-1004",
+    "candidate_name": "Mahmudul Karim",
+    "candidate_email": "mahmud.qa@example.com",
+    "experience_years": 2.0,
+    "education": "B.Sc. in Computer Science",
+    "skills": ["Jest", "Mocha", "Playwright", "Cypress", "Git", "GitHub Actions"],
+    "resume_text": "QA Automation Engineer with 2 years of experience writing JavaScript test suites in Jest and Mocha, building end-to-end regression tests with Playwright and Cypress, and maintaining GitHub Actions CI pipelines."
+  }
+]

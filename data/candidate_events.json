@@ -344,5 +344,101 @@
       "resume_id": "RES-1005"
     },
     "at": "2026-11-14T07:40:00.000Z"
+  },
+  {
+    "id": "EVT-1022",
+    "candidate_id": "CAN-1001",
+    "type": "note_added",
+    "title": "M M Tariqul Islam Siam added a note",
+    "details": "Applied to our QA role in August and was rejected for limited automation experience. Since then she has led Node.js mic…",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "note_id": "NOTE-1001",
+      "application_id": "APP-1002"
+    },
+    "at": "2026-11-11T09:05:00.000Z"
+  },
+  {
+    "id": "EVT-1023",
+    "candidate_id": "CAN-1001",
+    "type": "note_added",
+    "title": "Rashed Satter replied to a note",
+    "details": "Screening went well: clear answers on REST design and Docker. Salary expectation is inside the band. @mehrab please con…",
+    "actor": {
+      "id": "USR-1",
+      "name": "Rashed Satter"
+    },
+    "related": {
+      "note_id": "NOTE-1002",
+      "application_id": "APP-1002"
+    },
+    "at": "2026-11-11T13:40:00.000Z"
+  },
+  {
+    "id": "EVT-1024",
+    "candidate_id": "CAN-1001",
+    "type": "note_added",
+    "title": "Mehrab Arefin replied to a note",
+    "details": "Headcount approved for REQ-101. Go ahead.",
+    "actor": {
+      "id": "USR-3",
+      "name": "Mehrab Arefin"
+    },
+    "related": {
+      "note_id": "NOTE-1003",
+      "application_id": "APP-1002"
+    },
+    "at": "2026-11-12T08:15:00.000Z"
+  },
+  {
+    "id": "EVT-1025",
+    "candidate_id": "CAN-1002",
+    "type": "note_added",
+    "title": "Saad Bin Shadi Srabon added a note",
+    "details": "Portfolio review: excellent design system work in Figma and solid research process. Weak spot is motion design. @siam w…",
+    "actor": {
+      "id": "USR-4",
+      "name": "Saad Bin Shadi Srabon"
+    },
+    "related": {
+      "note_id": "NOTE-1005",
+      "application_id": "APP-1003"
+    },
+    "at": "2026-11-13T12:45:00.000Z"
+  },
+  {
+    "id": "EVT-1026",
+    "candidate_id": "CAN-1002",
+    "type": "note_added",
+    "title": "M M Tariqul Islam Siam replied to a note",
+    "details": "Agreed. I will prepare a 30-minute prototyping exercise. @saad can you join as second interviewer?",
+    "actor": {
+      "id": "USR-2",
+      "name": "M M Tariqul Islam Siam"
+    },
+    "related": {
+      "note_id": "NOTE-1006",
+      "application_id": "APP-1003"
+    },
+    "at": "2026-11-13T15:10:00.000Z"
+  },
+  {
+    "id": "EVT-1027",
+    "candidate_id": "CAN-1003",
+    "type": "note_added",
+    "title": "Mehrab Arefin added a note",
+    "details": "Remote candidate based in the US. @rashed check whether we can hire remotely for this role before moving to screening.",
+    "actor": {
+      "id": "USR-3",
+      "name": "Mehrab Arefin"
+    },
+    "related": {
+      "note_id": "NOTE-1007",
+      "application_id": "APP-1004"
+    },
+    "at": "2026-11-14T06:20:00.000Z"
   }
 ]

@@ -6,12 +6,14 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node test/test_f1.js && node test/test_f2.js && node test/test_f4.js && node test/test_f13.js && node test/test_f14.js",
+    "test": "node test/test_f1.js && node test/test_f2.js && node test/test_f4.js && node test/test_f5.js && node test/test_f13.js && node test/test_f14.js && node test/test_f16.js",
     "test:f1": "node test/test_f1.js",
     "test:f2": "node test/test_f2.js",
     "test:f4": "node test/test_f4.js",
+    "test:f5": "node test/test_f5.js",
     "test:f13": "node test/test_f13.js",
-    "test:f14": "node test/test_f14.js"
+    "test:f14": "node test/test_f14.js",
+    "test:f16": "node test/test_f16.js"
   },
   "keywords": [
     "recruitment",

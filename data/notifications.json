@@ -1,0 +1,86 @@
+[
+  {
+    "id": "NTF-1001",
+    "user_id": "USR-1",
+    "type": "mention",
+    "note_id": "NOTE-1001",
+    "candidate_id": "CAN-1001",
+    "actor_id": "USR-2",
+    "actor_name": "M M Tariqul Islam Siam",
+    "message": "M M Tariqul Islam Siam mentioned you: “Applied to our QA role in August and was rejected for limited automation experience. Sinc…”",
+    "read": true,
+    "created_at": "2026-11-11T09:05:00.000Z"
+  },
+  {
+    "id": "NTF-1002",
+    "user_id": "USR-3",
+    "type": "mention",
+    "note_id": "NOTE-1002",
+    "candidate_id": "CAN-1001",
+    "actor_id": "USR-1",
+    "actor_name": "Rashed Satter",
+    "message": "Rashed Satter mentioned you: “Screening went well: clear answers on REST design and Docker. Salary expectation is insid…”",
+    "read": true,
+    "created_at": "2026-11-11T13:40:00.000Z"
+  },
+  {
+    "id": "NTF-1003",
+    "user_id": "USR-2",
+    "type": "reply",
+    "note_id": "NOTE-1002",
+    "candidate_id": "CAN-1001",
+    "actor_id": "USR-1",
+    "actor_name": "Rashed Satter",
+    "message": "Rashed Satter replied to your note: “Screening went well: clear answers on REST design and Docker. Salary expectation is insid…”",
+    "read": true,
+    "created_at": "2026-11-11T13:40:00.000Z"
+  },
+  {
+    "id": "NTF-1004",
+    "user_id": "USR-2",
+    "type": "reply",
+    "note_id": "NOTE-1003",
+    "candidate_id": "CAN-1001",
+    "actor_id": "USR-3",
+    "actor_name": "Mehrab Arefin",
+    "message": "Mehrab Arefin replied to your note: “Headcount approved for REQ-101. Go ahead.”",
+    "read": true,
+    "created_at": "2026-11-12T08:15:00.000Z"
+  },
+  {
+    "id": "NTF-1005",
+    "user_id": "USR-2",
+    "type": "mention",
+    "note_id": "NOTE-1005",
+    "candidate_id": "CAN-1002",
+    "actor_id": "USR-4",
+    "actor_name": "Saad Bin Shadi Srabon",
+    "message": "Saad Bin Shadi Srabon mentioned you: “Portfolio review: excellent design system work in Figma and solid research process. Weak …”",
+    "read": false,
+    "created_at": "2026-11-13T12:45:00.000Z"
+  },
+  {
+    "id": "NTF-1006",
+    "user_id": "USR-4",
+    "type": "mention",
+    "note_id": "NOTE-1006",
+    "candidate_id": "CAN-1002",
+    "actor_id": "USR-2",
+    "actor_name": "M M Tariqul Islam Siam",
+    "message": "M M Tariqul Islam Siam mentioned you: “Agreed. I will prepare a 30-minute prototyping exercise. @saad can you join as second int…”",
+    "read": false,
+    "created_at": "2026-11-13T15:10:00.000Z"
+  },
+  {
+    "id": "NTF-1007",
+    "user_id": "USR-1",
+    "type": "mention",
+    "note_id": "NOTE-1007",
+    "candidate_id": "CAN-1003",
+    "actor_id": "USR-3",
+    "actor_name": "Mehrab Arefin",
+    "message": "Mehrab Arefin mentioned you: “Remote candidate based in the US. @rashed check whether we can hire remotely for this rol…”",
+    "read": false,
+    "created_at": "2026-11-14T06:20:00.000Z"
+  }
+]
